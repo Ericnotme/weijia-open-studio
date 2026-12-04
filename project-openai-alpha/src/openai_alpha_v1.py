@@ -264,9 +264,13 @@ def funding_window(s, sig_ts):
     ints = s.funding_interval[lo:hi]
     if len(ts) < 5:
         return ts, rates, ints, False
-    interval = int(median(ints))
+    interval = mean(ints)
     expected = MIN_HISTORY / float(max(1, interval))
-    covered = len(ts) >= 0.90*expected
+    gaps_ok = all(
+        (ts[j]-ts[j-1])/float(HOUR_MS) <= 1.5*max(ints[j-1],ints[j])
+        for j in range(1,len(ts))
+    )
+    covered = len(ts) >= 0.90*expected and gaps_ok
     return ts, rates, ints, covered
 
 
@@ -505,10 +509,17 @@ def funding_pnl_for_period(weights, entry_idx, exit_idx, series):
         rates=s.funding_rate[lo:hi]
         # Require near-complete settlement coverage over the holding interval.
         if evts:
-            interval=int(median(s.funding_interval[lo:hi]))
-            expected=HOURS_EXPECTED=(exit_idx-entry_idx)/float(max(1,interval))
+            intervals=s.funding_interval[lo:hi]
+            interval=mean(intervals)
+            expected=(exit_idx-entry_idx)/float(max(1,interval))
             if len(evts)<max(1,int(expected*0.80)):
                 return None
+            # Check for missing settlements using each observed event's declared interval.
+            for j in range(1,len(evts)):
+                gap_h=(evts[j]-evts[j-1])/float(HOUR_MS)
+                expected_gap=max(intervals[j-1],intervals[j])
+                if gap_h>1.5*expected_gap:
+                    return None
         else:
             return None
         fp=0.0

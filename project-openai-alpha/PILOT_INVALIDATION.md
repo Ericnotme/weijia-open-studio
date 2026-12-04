@@ -1,12 +1,10 @@
-# Preliminary pilot invalidation record
+# Pilot invalidation record
 
-A preliminary Discovery-only implementation pilot was executed after the v1.0 protocol commit. It is excluded from all research claims and will not be used to select, modify, or remove any factor.
+Two preliminary implementation attempts were run and excluded from all research claims:
 
-Reasons:
-- It did not reproduce the frozen ISO-week grouped bootstrap implementation.
-- It required every intermediate hourly bar to be present, although only entry/exit opens and funding-settlement marks are required for the open-to-open return calculation.
-- Its 2,000-draw p-value resolution was insufficient for ordinary BH-FDR over 450 configurations.
+- **Pilot 1:** used circular fixed-length blocks instead of the frozen ISO-week grouped bootstrap; also required every intermediate hourly candle to be present. Invalid.
+- **Pilot 2 / v1.0.1:** used the correct ISO-week bootstrap but estimated expected funding events from the median funding interval. This falsely degraded 89 configurations when funding intervals transitioned between 8h and 4h. Invalid.
 
-The pilot's coarse run summary was 450 configurations attempted, 361 returned a preliminary result and 89 were marked degraded under the over-strict data rule. These counts are not official discovery results. Its return/p-value table is not published and must not be cited.
+No pilot returns or p-values are used for candidate selection. No factor formula, direction, horizon, universe, cost assumption, or stage gate was changed after these pilots. The v1.0.2 runner handles interval transitions using mean declared intervals plus an adjacent-gap check.
 
-No 2025–2026 validation metrics were calculated in the pilot. The sealed holdout directory was not read. The candidate registry, test matrix, formula directions, horizons, universe definitions, cost assumptions, and stage gates remain unchanged.
+Only the official v1.0.2 Discovery rerun is eligible for publication. Historical Validation has not been evaluated in this project. `data/holdout_sealed/` has not been read.
