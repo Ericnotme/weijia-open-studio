@@ -58,3 +58,7 @@ These are descriptive rankings, not candidates. The leading raw-p configuration,
 The sealed holdout was not read. Historical data are not a pristine blind holdout relative to earlier Gemini-led research. The only genuinely new test is prospective shadow evaluation on data published after 2026-12-04, under a separately frozen protocol. The cocktail/ensemble idea must also be registered as a separate family before any combination is evaluated.
 
 **No live trading, no copy trading, no signals, no investment recommendation.**
+
+## Exploratory sensitivity (not part of the preregistered decision)
+
+If the 269 data-degraded configurations are omitted and BH is recomputed only across the 181 data-valid Validation configurations, the minimum q is approximately **0.4163**. This is a post hoc sensitivity calculation, not the primary registered family correction and not a candidate gate. It indicates that excluding the funding-gap cases would still not produce a q≤0.10 result.
