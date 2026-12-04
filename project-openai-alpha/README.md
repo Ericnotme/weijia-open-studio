@@ -21,3 +21,10 @@ The fixed budget is 30 factor families × 3 holding horizons × 5 universe views
 **Independence caveat:** GPT's hypothesis generation is separate from Gemini's earlier work, but the archive and 2025–2026 history have been examined in previous Gemini-led research. This is not a pristine blind holdout. Any candidate requires prospective shadow evaluation on data published after 2026-12-04.
 
 The raw data archive is not redistributed. Only protocol, derived results, audit metadata, and code are published.
+
+
+## Latest result
+
+- [Discovery Round 1 — v1.0.3](results/v1.0.3/discovery/DISCOVERY_REPORT.md)
+- [All 450 Discovery results (CSV)](results/v1.0.3/discovery/results_450.csv)
+- [Discovery summary chart](results/v1.0.3/discovery/discovery-summary.svg)
