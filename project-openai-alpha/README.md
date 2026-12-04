@@ -45,3 +45,7 @@ Results of Round 1 are preserved verbatim. These registrations are exploratory e
 ## Round 2 — historical run completed
 
 **900 configurations + 18 COCKTAIL combinations; zero stage candidates in both families.** [Full report](round2/REPORT.md) · [all 900 raw rows](round2/outputs/all900/results.csv) · [all 18 cocktail rows](round2/outputs/cocktail/results.csv). Round 1 original results remain unchanged. Shadow remains registered/readiness monitoring only; 0 new observations.
+
+## Round 3 — registered, results pending
+
+[450 positioning-structure configurations](round3/PROTOCOL.md) bring the historical test budget to 1,350. New-source availability assumptions and prospective superiority endpoint are documented. No new result yet.
