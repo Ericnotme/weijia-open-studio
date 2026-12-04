@@ -18,6 +18,9 @@ def check(directory):
         family = next(r["family"] for r in index if r["source_file"] == file)
         if "tests" in obj:
             verdicts = [t["verdict"] for t in obj["tests"]]
+        elif family in {"B04", "B05", "B06", "B07", "B08"}:
+            table = obj["bh_fdr_table_36" if family == "B08" else "bh_fdr_table"]
+            verdicts = [t["final_verdict"] for t in table]
         elif "hypotheses" in obj:
             verdicts = [t["final_verdict"] for h in obj["hypotheses"].values() for t in h["windows"].values()]
         else:
@@ -48,4 +51,4 @@ if __name__ == "__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("report_directory", type=Path)
     check(parser.parse_args().report_directory)
-    print("PASS: nine ledgers, 94 verdicts, 42 OOS periods and 11 holdout rows matched.")
+    print("PASS: 14 ledgers, 169 verdicts, 42 OOS periods and 11 holdout rows matched.")

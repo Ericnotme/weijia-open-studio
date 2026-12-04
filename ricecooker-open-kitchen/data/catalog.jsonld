@@ -52,6 +52,12 @@
       "name": "c2-oos-periods.csv",
       "encodingFormat": "text/csv",
       "contentUrl": "https://raw.githubusercontent.com/Ericnotme/weijia-open-studio/main/ricecooker-open-kitchen/data/c2-oos-periods.csv"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "shadow-snapshot.csv",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://raw.githubusercontent.com/Ericnotme/weijia-open-studio/main/ricecooker-open-kitchen/data/shadow-snapshot.csv"
     }
   ]
 }

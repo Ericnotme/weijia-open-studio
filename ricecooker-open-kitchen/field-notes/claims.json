@@ -1,7 +1,7 @@
 {
   "project": "Ricecooker Open Kitchen — 饭宝重新开锅",
   "as_of": "2026-12-04",
-  "version": "2026-12-04-field-notes",
+  "version": "2026-12-04-mac-snapshot",
   "scope": "single-account aggregates and archived research, no trade signals",
   "claims": [
     {
@@ -93,6 +93,42 @@
       "evidence_type": "live_unverified",
       "source": "TIMELINE.md",
       "limitation_zh": "缺可关联的真实账户材料；缺失值不能填零"
+    },
+    {
+      "id": "research.all-primary",
+      "claim_zh": "12 批研究与两轮 Campaign 的主检验条目",
+      "value": 169,
+      "unit": "primary test rows",
+      "evidence_type": "retrospective_registry",
+      "source": "../data/candidate-index.csv",
+      "limitation_zh": "157 淘汰、9 未定、2 个内部候选、1 个历史准入后被留出拒绝；条目重叠"
+    },
+    {
+      "id": "shadow.completed",
+      "claim_zh": "12 月 2 日快照中 F09 完结的影子持有期",
+      "value": 0,
+      "unit": "completed paper periods",
+      "evidence_type": "public_quote_paper_mark",
+      "source": "../data/shadow-snapshot.csv",
+      "limitation_zh": "有 26 小时的未平仓估值；三种策略同一时段，无真实成交"
+    },
+    {
+      "id": "shadow.clock",
+      "claim_zh": "初始化时 Binance 首份报价回执相对信号整点的间隔",
+      "value": 187.431,
+      "unit": "seconds",
+      "evidence_type": "archived_local_receive_clock",
+      "source": "../audit/mac-snapshot.md",
+      "limitation_zh": "单次初始化；0s 是首份采样的标签，时间以档案本地时钟为准"
+    },
+    {
+      "id": "campaign.replayed",
+      "claim_zh": "由随包冻结实现与缓存重放并匹配的样本外逐期记录",
+      "value": 1016,
+      "unit": "configuration-period rows",
+      "evidence_type": "historical_replay",
+      "source": "../audit/mac-snapshot.md",
+      "limitation_zh": "16 个配置共享观察区间，各条不代表独立试验；外部源的历史可见性未独立认证"
     }
   ]
 }

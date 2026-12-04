@@ -1,0 +1,130 @@
+{
+  "as_of": "2026-12-04",
+  "source_archive": {
+    "bytes": 198405523,
+    "sha256": "859519c085586ad31a0071e6ffa613805a834b0bcc2b3524cc198823b9698ad2",
+    "files": 4695,
+    "git_object_directory_present": false,
+    "reports": 36,
+    "python_files": 91
+  },
+  "python": "3.12.16",
+  "historical_holdout_market_inputs_opened": false,
+  "primary_verdict_counts_by_family": {
+    "B01": {
+      "KILL": 10
+    },
+    "B02": {
+      "INCONCLUSIVE": 6,
+      "KILL": 12
+    },
+    "B03": {
+      "KILL": 19,
+      "INCONCLUSIVE": 3
+    },
+    "B04": {
+      "KILL": 16
+    },
+    "B05": {
+      "KILL": 11
+    },
+    "B06": {
+      "KILL": 6
+    },
+    "B07": {
+      "KILL": 5,
+      "PASS_3YR_READY_FOR_HOLDOUT": 1
+    },
+    "B08": {
+      "KILL": 36
+    },
+    "B09": {
+      "KILL": 6
+    },
+    "B10": {
+      "KILL": 9
+    },
+    "B11": {
+      "KILL": 7
+    },
+    "B12": {
+      "KILL": 6
+    },
+    "C1": {
+      "KILL": 11,
+      "PASS_CANDIDATE": 1
+    },
+    "C2": {
+      "KILL": 3,
+      "PASS_CANDIDATE": 1
+    }
+  },
+  "campaign_replays": {
+    "C1": {
+      "configurations": 12,
+      "oos_config_period_rows": 762,
+      "differing_rows": 0
+    },
+    "C2": {
+      "configurations": 4,
+      "oos_config_period_rows": 254,
+      "differing_rows": 0
+    }
+  },
+  "batch_replays": {
+    "matching_excluding_generation_metadata": [
+      1,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "batch_02_changed_ci_endpoints": 3,
+    "batch_03_changed_ci_endpoints": 4,
+    "max_endpoint_difference_bp_decimal": "0.0001",
+    "batch_03_changed_reason_text": 1,
+    "changed_primary_verdicts": 0
+  },
+  "nonholdout_unit_tests": {
+    "run": 126,
+    "passed": 125,
+    "errors": 1,
+    "error_class": "AttributeError",
+    "module": "tests.test_campaign2_core"
+  },
+  "verified_freeze_manifests": {
+    "B7_2": 2,
+    "AUTO_R3_F09": 6,
+    "shadow": 5
+  },
+  "paper_snapshot": {
+    "init_events": 3,
+    "completed_periods_each": 0,
+    "elapsed_hours": 26,
+    "local_receive_clock_intervals": {
+      "binance": {
+        "first_minus_signal_ms": 187431,
+        "second_minus_first_ms": 61325
+      },
+      "bybit": {
+        "first_minus_signal_ms": 188138,
+        "second_minus_first_ms": 61324
+      }
+    },
+    "authenticated_execution_records": null
+  },
+  "source_member_sha256": {
+    "shadow/rebalance_ledger.jsonl": "49c3243aa233c3b138a82394697de8e102e46d1aa36a5d4a76cfc5890272c90d",
+    "shadow/state.json": "cba67fd2f873a483a49f0c400db81dcd15475b1e30d4211ae9bfc526c9e22ad5",
+    "shadow/runner.py": "0d8c179e435ffb3b1e4781c42dc4bace94ad6cf9728256f669c27f84f9248017",
+    "reference_gate/result.json": "c558963c8a759d49501ac8a61d643004b3348a37de83d4c480ef08f2d36c59de",
+    "docs/饭宝 不同持有时间复算 2026-11-28.txt": "97641f355f3a25be633ae74b5c8f985fe5321937f9052a4fffb66b223114b7e3",
+    "docs/饭宝复盘与小模型研究决策 2026-11-28.txt": "8f8ddd37961745750254b6ef56a145809160e1007ce662af5e6ab84423a2c07f",
+    "reports/halving_clock_audit.md": "08c9dd9568c090c83fdea41e41bc0b3f6e64e61d2c0bb07804a1bed4fb978e7e"
+  }
+}

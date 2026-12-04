@@ -7,3 +7,5 @@
 截至本版制作，未执行这轮社交发帖，未观测搜索产品的自然引用率；原 geo-observations.csv 继续表示观察尚未填入。作者披露的内部更正不得算作公众审稿成绩。
 
 [公开挑战](../ricecooker-open-kitchen/field-notes/CHALLENGE.md) · [18 个可核查选题](../ricecooker-open-kitchen/field-notes/STORY-DESK.md)
+
+**新增待测问题。** 「0 秒的报价离信号整点有多远？」成功标准是读者能区分两次报价间隔与首次报价相对信号时钟的间隔，并能指出样本只有一次初始化。起点：Binance 的两个间隔分别为 187.431 秒和 61.325 秒。仍未分发、未测传播结果。[时钟与聚合证据](../ricecooker-open-kitchen/audit/mac-snapshot.md)

@@ -3,7 +3,7 @@ import csv
 import json
 import re
 from collections import Counter
-from datetime import date
+from datetime import date, datetime
 from decimal import Decimal as D
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -64,14 +64,22 @@ def check_account():
 
 def check_research():
     records = rows("candidate-index.csv")
-    require(len({r["public_id"] for r in records}) == len(records) == 94, "index coverage")
-    require(Counter(r["source_verdict"] for r in records) == {"KILL": 83, "INCONCLUSIVE": 9, "PASS_CANDIDATE": 2}, "all verdicts")
+    require(len({r["public_id"] for r in records}) == len(records) == 169, "index coverage")
+    require(Counter(r["source_verdict"] for r in records) == {"KILL": 157, "INCONCLUSIVE": 9, "PASS_CANDIDATE": 2, "PASS_3YR_READY_FOR_HOLDOUT": 1}, "all verdicts")
     groups = {"C1": "Campaign 1", "C2": "Campaign 2", **{f"B{n:02}": f"Batch {n:02}" for n in (9,10,11,12)}}
     old = {r["research_family"]: r for r in rows("research-families.csv")}
     for key, name in groups.items():
         subset = [r for r in records if r["family"] == key]
         counts = Counter(r["source_verdict"] for r in subset)
         require([len(subset), counts["KILL"], counts["PASS_CANDIDATE"]] == [int(old[name][k]) for k in ("configs", "kill", "pass_candidate")], "old family")
+    snapshot = rows("shadow-snapshot.csv")
+    receipt = json.loads((ROOT / "audit/mac-replay.json").read_text())
+    for family, verdicts in receipt["primary_verdict_counts_by_family"].items():
+        require(Counter(r["source_verdict"] for r in records if r["family"] == family) == verdicts, "family receipt")
+    require({r["public_strategy"] for r in snapshot} == {"F09", "B7_2", "B9_CORE5"} and len(snapshot) == 3, "paper portfolios")
+    for r in snapshot:
+        span = datetime.fromisoformat(r["last_mark_utc"]) - datetime.fromisoformat(r["init_utc"])
+        require(r["completed_periods"] == "0" and span.total_seconds() == 26*3600, "paper snapshot scope")
     c2 = rows("c2-oos-periods.csv")
     dates = [r["entry_date_utc"] for r in c2]
     require(dates == sorted(set(dates)) and len(c2) == 42, "OOS dates")

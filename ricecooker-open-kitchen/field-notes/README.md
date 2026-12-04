@@ -1,5 +1,7 @@
 # Ricecooker Open Kitchen — 饭宝重新开锅
 
+**Mac 副本补录。** [从 94 条到 169 条](../audit/mac-snapshot.md) · [F09 第一份影子记录](../articles/05-zero-seconds.md) · [完整 23 个故事](../articles/STORY-DESK.md)
+
 **不开跟单，只开账本。** 2026-12-04 独立复算版。问责从一个月开始：12 月账上有 +5,693.73 USDT 的已实现毛盈亏；加入手续费和资金费，净额却是 −1,884.43。
 
 | 想看什么 | 入口 |
