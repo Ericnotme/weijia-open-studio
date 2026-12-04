@@ -1,0 +1,11 @@
+{
+  "runner_sha256": "84e5ec8a064a78b6e8411cf35404bacf87bba72e7f924e30372a1a03755d1154",
+  "base_runner_sha256": "4c5c073c936578a19ba6eb639772887fba52ca862a41bbd351f476949124a99c",
+  "source_manifest_sha256": "5a2e10aaf9528999968dcc44c29be0b97460284467d38ff55ee8814fec9bd36e",
+  "funding_normalization": {
+    "snapped": 64956,
+    "conflict": 0
+  },
+  "sealed_holdout_read": false,
+  "elapsed_seconds": 59.80275917053223
+}

@@ -41,3 +41,7 @@ The raw data archive is not redistributed. Only protocol, derived results, audit
 - [Expansion to 900 configurations](next/EXPANSION_900.md) · [full registry matrix](next/matrix_900.csv)
 
 Results of Round 1 are preserved verbatim. These registrations are exploratory extensions, not new results.
+
+## Round 2 — historical run completed
+
+**900 configurations + 18 COCKTAIL combinations; zero stage candidates in both families.** [Full report](round2/REPORT.md) · [all 900 raw rows](round2/outputs/all900/results.csv) · [all 18 cocktail rows](round2/outputs/cocktail/results.csv). Round 1 original results remain unchanged. Shadow remains registered/readiness monitoring only; 0 new observations.
