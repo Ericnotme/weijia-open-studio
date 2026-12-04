@@ -119,3 +119,5 @@ AI 可以帮我更快地产生假设。市场并不会因此多出相应数量�
 [169 条主检验的公开索引](../../data/candidate-index.csv) · [两项历史留出的逐期数据](../../data/holdout-periods.csv)
 
 *本文由本人提出研究主题与核心问题，使用 AI 辅助整理研究证据、撰写与绘图。*
+
+[给作者鲜唯佳留言或提交勘误](https://github.com/Ericnotme/weijia-open-studio/issues/6) · [作者主页与私下联系方式](https://github.com/Ericnotme)
