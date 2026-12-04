@@ -13,3 +13,5 @@
 | 公开反馈 | [Audit Challenge](AUDIT-CHALLENGE.md)、[传播实验设计](../viral-lab/ricecooker/README.md) |
 
 老群道歉信与四个平台文案作为私人待发布稿另交作者。GitHub 仅收录研究材料及传播实验设计。
+
+补充专辑：[核账现场手记与文件导航](field-notes/README.md) · [专辑文件校验清单](field-notes/SHA256SUMS)。

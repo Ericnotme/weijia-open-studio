@@ -1,0 +1,64 @@
+family,reference,unit,archived_verdict,source_basename,source_section
+Campaign 1,"round 1, item 1",configuration,KILL,autonomous_factor_ledger.json,tests
+Campaign 1,"round 1, item 2",configuration,KILL,autonomous_factor_ledger.json,tests
+Campaign 1,"round 1, item 3",configuration,KILL,autonomous_factor_ledger.json,tests
+Campaign 1,"round 1, item 4",configuration,KILL,autonomous_factor_ledger.json,tests
+Campaign 1,"round 2, item 1",configuration,KILL,autonomous_factor_ledger.json,tests
+Campaign 1,"round 2, item 2",configuration,KILL,autonomous_factor_ledger.json,tests
+Campaign 1,"round 2, item 3",configuration,KILL,autonomous_factor_ledger.json,tests
+Campaign 1,"round 2, item 4",configuration,KILL,autonomous_factor_ledger.json,tests
+Campaign 1,"round 3, item 1 / F09",configuration,PASS_CANDIDATE,autonomous_factor_ledger.json,tests
+Campaign 1,"round 3, item 2",configuration,KILL,autonomous_factor_ledger.json,tests
+Campaign 1,"round 3, item 3",configuration,KILL,autonomous_factor_ledger.json,tests
+Campaign 1,"round 3, item 4",configuration,KILL,autonomous_factor_ledger.json,tests
+Campaign 2,"round 1, item 1",configuration,KILL,campaign2_factor_ledger.json,tests
+Campaign 2,"round 1, item 2",configuration,KILL,campaign2_factor_ledger.json,tests
+Campaign 2,"round 1, item 3 / C2-F03",configuration,PASS_CANDIDATE,campaign2_factor_ledger.json,tests
+Campaign 2,"round 1, item 4",configuration,KILL,campaign2_factor_ledger.json,tests
+Batch 01,H01,hypothesis,KILL,batch_01_ledger.json,hypotheses
+Batch 01,H02,hypothesis,KILL,batch_01_ledger.json,hypotheses
+Batch 01,H03,hypothesis,KILL,batch_01_ledger.json,hypotheses
+Batch 01,H04,hypothesis,KILL,batch_01_ledger.json,hypotheses
+Batch 01,H05,hypothesis,KILL,batch_01_ledger.json,hypotheses
+Batch 02,H06,hypothesis,INCONCLUSIVE,batch_02_ledger.json,hypotheses
+Batch 02,H07,hypothesis,INCONCLUSIVE,batch_02_ledger.json,hypotheses
+Batch 02,H08,hypothesis,KILL,batch_02_ledger.json,hypotheses
+Batch 02,H09a,hypothesis,KILL,batch_02_ledger.json,hypotheses
+Batch 02,H09b,hypothesis,KILL,batch_02_ledger.json,hypotheses
+Batch 02,H10,hypothesis,KILL,batch_02_ledger.json,hypotheses
+Batch 03,A01,hypothesis,KILL,batch_03_ledger.json,hypotheses
+Batch 03,A02,hypothesis,INCONCLUSIVE,batch_03_ledger.json,hypotheses
+Batch 03,A03,hypothesis,KILL,batch_03_ledger.json,hypotheses
+Batch 03,A04,hypothesis,KILL,batch_03_ledger.json,hypotheses
+Batch 03,A05,hypothesis,KILL,batch_03_ledger.json,hypotheses
+Batch 03,A06,hypothesis,KILL,batch_03_ledger.json,hypotheses
+Batch 03,A07,hypothesis,KILL,batch_03_ledger.json,hypotheses
+Batch 03,A08,hypothesis,KILL,batch_03_ledger.json,hypotheses
+Batch 09,key rank 01 (sorted),configuration,KILL,batch_09_ledger.json,universe_45_results
+Batch 09,key rank 02 (sorted),configuration,KILL,batch_09_ledger.json,universe_45_results
+Batch 09,key rank 03 (sorted),configuration,KILL,batch_09_ledger.json,universe_45_results
+Batch 09,key rank 04 (sorted),configuration,KILL,batch_09_ledger.json,universe_45_results
+Batch 09,key rank 05 (sorted),configuration,KILL,batch_09_ledger.json,universe_45_results
+Batch 09,key rank 06 (sorted),configuration,KILL,batch_09_ledger.json,universe_45_results
+Batch 10,key rank 01 (sorted),configuration,KILL,batch_10_exogenous_ledger.json,primary_strategies
+Batch 10,key rank 02 (sorted),configuration,KILL,batch_10_exogenous_ledger.json,primary_strategies
+Batch 10,key rank 03 (sorted),configuration,KILL,batch_10_exogenous_ledger.json,primary_strategies
+Batch 10,key rank 04 (sorted),configuration,KILL,batch_10_exogenous_ledger.json,primary_strategies
+Batch 10,key rank 05 (sorted),configuration,KILL,batch_10_exogenous_ledger.json,primary_strategies
+Batch 10,key rank 06 (sorted),configuration,KILL,batch_10_exogenous_ledger.json,primary_strategies
+Batch 10,key rank 07 (sorted),configuration,KILL,batch_10_exogenous_ledger.json,primary_strategies
+Batch 10,key rank 08 (sorted),configuration,KILL,batch_10_exogenous_ledger.json,primary_strategies
+Batch 10,key rank 09 (sorted),configuration,KILL,batch_10_exogenous_ledger.json,primary_strategies
+Batch 11,key rank 01 (sorted),configuration,KILL,batch_11_blueocean_ledger.json,primary_perp_strategies_7
+Batch 11,key rank 02 (sorted),configuration,KILL,batch_11_blueocean_ledger.json,primary_perp_strategies_7
+Batch 11,key rank 03 (sorted),configuration,KILL,batch_11_blueocean_ledger.json,primary_perp_strategies_7
+Batch 11,key rank 04 (sorted),configuration,KILL,batch_11_blueocean_ledger.json,primary_perp_strategies_7
+Batch 11,key rank 05 (sorted),configuration,KILL,batch_11_blueocean_ledger.json,primary_perp_strategies_7
+Batch 11,key rank 06 (sorted),configuration,KILL,batch_11_blueocean_ledger.json,primary_perp_strategies_7
+Batch 11,key rank 07 (sorted),configuration,KILL,batch_11_blueocean_ledger.json,primary_perp_strategies_7
+Batch 12,key rank 01 (sorted),configuration,KILL,batch_12_blueocean_ledger.json,primary_strategies_6
+Batch 12,key rank 02 (sorted),configuration,KILL,batch_12_blueocean_ledger.json,primary_strategies_6
+Batch 12,key rank 03 (sorted),configuration,KILL,batch_12_blueocean_ledger.json,primary_strategies_6
+Batch 12,key rank 04 (sorted),configuration,KILL,batch_12_blueocean_ledger.json,primary_strategies_6
+Batch 12,key rank 05 (sorted),configuration,KILL,batch_12_blueocean_ledger.json,primary_strategies_6
+Batch 12,key rank 06 (sorted),configuration,KILL,batch_12_blueocean_ledger.json,primary_strategies_6

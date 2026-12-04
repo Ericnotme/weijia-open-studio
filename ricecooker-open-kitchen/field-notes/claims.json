@@ -1,0 +1,98 @@
+{
+  "project": "Ricecooker Open Kitchen — 饭宝重新开锅",
+  "as_of": "2026-12-04",
+  "version": "2026-12-04-field-notes",
+  "scope": "single-account aggregates and archived research, no trade signals",
+  "claims": [
+    {
+      "id": "acct.net",
+      "claim_zh": "2022 年单账户已记录 USDT 净已实现额",
+      "value": 6251.86665533,
+      "unit": "USDT",
+      "evidence_type": "account_export",
+      "source": "../data/2022-monthly.csv",
+      "limitation_zh": "不含 BNB 折价、浮动盈亏和资金划转，不能用于推算跟单者结果"
+    },
+    {
+      "id": "acct.fees",
+      "claim_zh": "2022 年 USDT 手续费现金流",
+      "value": -18031.23353285,
+      "unit": "USDT",
+      "evidence_type": "account_export",
+      "source": "../data/2022-monthly.csv",
+      "limitation_zh": "另有 BNB 手续费"
+    },
+    {
+      "id": "acct.peakfall",
+      "claim_zh": "盘中累计峰值至其后低点的已实现损益金额下降",
+      "value": 41730.39,
+      "unit": "USDT",
+      "evidence_type": "account_export",
+      "source": "AUDIT.md",
+      "limitation_zh": "分别在 12 月 4 日和 23 日，不是权益最大回撤"
+    },
+    {
+      "id": "configs.kill",
+      "claim_zh": "指定六批配置的淘汰数",
+      "value": 42,
+      "unit": "of 44 configurations",
+      "evidence_type": "retrospective",
+      "source": "data/candidate-index.csv",
+      "limitation_zh": "不同配置或家族可能重叠"
+    },
+    {
+      "id": "c2.top2",
+      "claim_zh": "C2-F03 收益最高两期贡献",
+      "value": 44.35,
+      "unit": "percent of summed OOS bp",
+      "evidence_type": "historical_out_of_sample",
+      "source": "../data/c2-oos-periods.csv",
+      "limitation_zh": "按收益排名；按日期取最早两期是 11.10%"
+    },
+    {
+      "id": "c2.lag",
+      "claim_zh": "C2-F03 假设 D+3 可用时原报告的 p 值",
+      "value": 0.058,
+      "unit": "p-value",
+      "evidence_type": "reported_sensitivity",
+      "source": "articles/01-one-person-and-ai.md",
+      "limitation_zh": "情景检验；历史实际发布时间未知"
+    },
+    {
+      "id": "f09.holdout",
+      "claim_zh": "F09 三个历史留出双周净基点数之和",
+      "value": 571.3642,
+      "unit": "bp",
+      "evidence_type": "reported_sealed_holdout",
+      "source": "../data/holdout-periods.csv",
+      "limitation_zh": "复核归档数值；未独立证明封存，非前瞻或实盘"
+    },
+    {
+      "id": "b7.holdout",
+      "claim_zh": "B7_2 八个历史留出周净基点数之和",
+      "value": -438.3447,
+      "unit": "bp",
+      "evidence_type": "reported_sealed_holdout",
+      "source": "../data/holdout-periods.csv",
+      "limitation_zh": "保留拒绝裁决；未独立证明封存"
+    },
+    {
+      "id": "forward.score",
+      "claim_zh": "v2 归档快照内评分记录数",
+      "value": 0,
+      "unit": "scores",
+      "evidence_type": "prospective_process",
+      "source": "AUDIT.md",
+      "limitation_zh": "没有可声称的前瞻收益；零评分不代表零收益"
+    },
+    {
+      "id": "later.live",
+      "claim_zh": "本次取得的 2023–2026 饭宝策略实盘收益",
+      "value": null,
+      "unit": "unknown",
+      "evidence_type": "live_unverified",
+      "source": "TIMELINE.md",
+      "limitation_zh": "缺可关联的真实账户材料；缺失值不能填零"
+    }
+  ]
+}

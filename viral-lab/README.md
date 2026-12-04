@@ -28,3 +28,5 @@
 
 
 [饭宝重新开锅：V03 / V05 的审阅实验设计与未发布状态](ricecooker/README.md)
+
+[两道可复算的 V05 审阅题](RICECOOKER-REVIEW.md)配套本轮研究专题。
