@@ -1,0 +1,14 @@
+{
+  "format": "weijia.playtest.v1",
+  "offer": {
+    "body": {
+      "id": "db20cd40-c599-416b-a9fe-842650b7a006",
+      "title": "弈外 · 给棋评发一张红牌",
+      "link": "https://knight-room.weijiaxian.chatgpt.site/contrast.html?lang=zh",
+      "task": "打开「一子之差」第一题，判断白车到 e8 后哪一盘是将死。读完揭晓，挑一句你想删的讲解，写下你的替代说法和能复查的格子。如果原文已足够清楚，也可以写下该保留哪句。",
+      "key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEy8PKdShC06BeCnSbrBJyKeHWsK+T9jUkz7L8hLdtPBH7Rso9gYJatoDSOj1VnA5CuIrFYU8j6DbPPs5ul7ghBg==",
+      "date": "2026-12-04T05:48:28.754Z"
+    },
+    "sig": "ZPrpUG+pyYFEDnH/K2JvGt/orAsKs65td1Vo/07lHshGOhkJyqgzqEzquYGgg312eg7AP3Y5UWrMZqi2LeDOOg=="
+  }
+}

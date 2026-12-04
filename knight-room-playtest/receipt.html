@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>给棋评发一张红牌 · 弈外试玩回执</title><style>
+:root{color-scheme:light;--ink:#172b2b;--sub:#43595b;--line:#c8d3d2;--green:#145a50;--bg:#ecf2f1;--paper:white;--accent:#f0f8c8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Inter","PingFang SC","Microsoft YaHei",sans-serif}main,header>div{width:min(1060px,92%);margin:auto}header{border-bottom:1px solid var(--line);background:white}header>div{display:flex;justify-content:space-between;align-items:center;min-height:64px;gap:1em}.brand{font:700 18px Georgia,serif}.identity{font-size:.88rem;color:var(--sub)}h1{font-family:"STIX Two Text","Songti SC",serif;font-size:clamp(2.3rem,6vw,4.6rem);margin:0;letter-spacing:-.05em;line-height:1.15}h2{font-size:1.23rem;margin:0 0 .8rem}p{margin:.4rem 0 .9rem}.intro{padding:clamp(30px,6vw,75px) 0 20px}.intro p{color:var(--sub);margin-top:12px}.layout{display:grid;grid-template-columns:1.04fr 1fr;gap:clamp(15px,3vw,38px);align-items:start;margin-bottom:40px}.panel,.receipt{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:clamp(18px,3vw,32px)}.receipt{border-top:5px solid var(--green)}.receipt h2{font-size:1.45rem}.stamp{display:inline-block;font-size:.86rem;font-weight:650;background:var(--accent);border-radius:4px;padding:2px 10px;margin-bottom:15px}label{display:block;font-weight:650;margin-top:13px}input,textarea{width:100%;padding:11px 12px;border:1px solid #95aaa8;border-radius:7px;font:inherit;color:var(--ink);background:#fff}textarea{resize:vertical;min-height:84px}button,.file{display:inline-block;font:inherit;font-weight:650;color:var(--green);border:1px solid #9bb2ae;background:#fff;cursor:pointer;border-radius:7px;padding:8px 14px;margin:3px 6px 3px 0}button.primary{background:var(--green);border-color:var(--green);color:white}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #609b90;outline-offset:2px}button:disabled{opacity:.5;cursor:default}[hidden]{display:none!important}.toolbar{display:flex;flex-wrap:wrap;margin-bottom:18px}.hint,small{color:var(--sub);font-size:.9rem}.msg{margin:8px 0;font-weight:650}.error{color:#a72e22}dt{color:var(--sub);font-size:.87rem}dd{margin:0 0 10px;white-space:pre-wrap;overflow-wrap:anywhere}dl{margin:6px 0}hr{border:0;border-top:1px dashed var(--line);margin:18px 0}.stage{font-weight:700;color:var(--green)}.row{margin-top:14px}footer{padding-bottom:32px}.note{color:var(--sub);font-size:.9rem;max-width:78ch}a{color:var(--green);word-break:break-all}@media(max-width:720px){.layout{grid-template-columns:1fr}.intro{padding-bottom:10px}header>div{min-height:54px}.panel,.receipt{padding:18px}}
+</style></head><body><header><div><span class="brand">Weijia Lab</span><span class="identity" id="identity">正在读取本机身份…</span></div></header><main>
+<section class="intro"><h1>给棋评发一张红牌</h1><p>同一辆白车落到 e8，哪盘能将死？先做《一子之差》第一题，再替教练删一句话。</p><p><a href="https://knight-room.weijiaxian.chatgpt.site/contrast.html?lang=zh" target="_blank" rel="noopener">打开棋盘，先猜再揭晓 ↗</a></p></section>
+<div class="toolbar"><button id="round" class="primary">领取本轮任务</button><button id="newTask">新建任务</button><button id="pick">导入并核验回执</button><button id="sample">体验完整示例</button><input id="file" type="file" accept=".json,application/json" hidden></div>
+<p id="msg" class="msg" role="status" aria-live="polite"></p>
+<div class="layout"><section class="panel"><h2 id="formTitle">给玩家一个具体任务</h2><p class="hint" id="instruction"></p>
+<form id="form"><div id="createFields"><label for="title">作品名</label><input id="title" required maxlength="100" placeholder="例如 Knight Room"><label for="link">试玩网址（选填）</label><input id="link" type="url" maxlength="1500" placeholder="https://"><label for="task">体验目标</label><textarea id="task" required maxlength="1200" placeholder="例如：做完一道棋题，看完解释后，说说哪句话最难懂。"></textarea></div>
+<div id="replyFields" hidden><label for="observation">试玩反馈</label><textarea id="observation" maxlength="2000" placeholder="你试了哪一步？看见了什么？"></textarea><label for="evidence">可复核线索</label><input id="evidence" maxlength="650" placeholder="例如题号、局面、画面原文或截图链接"></div>
+<div id="decisionFields" hidden><label for="decision">作者回应</label><textarea id="decision" maxlength="1200" placeholder="例如：已重现，下一版会修改提示。"></textarea></div>
+<div class="row"><button class="primary" id="sign" disabled>签发任务</button></div></form><p class="hint" id="emptyAction" hidden></p></section>
+<section class="receipt" aria-label="回执预览"><span class="stamp" id="stage">尚未签发</span><h2 id="receiptTitle">回执预览</h2><div id="details"><p class="hint">任务、反馈和作者回应会依次出现在这里。</p></div><button id="export" hidden>导出回执文件</button></section></div>
+<footer class="note">回执通过 JSON 文件传递。把文件发给下一位参与者，对方用同一工具导入即可。签名可核验署名密钥及内容完整性；真实身份、实际游玩和反馈质量仍需自行判断。签名身份保存在当前浏览器，请在同一浏览器、同一文件路径完成后续签署。每一步都请导出留存。</footer>
+</main><script>
+"use strict";
+const get=id=>document.getElementById(id);
+const encoder=new TextEncoder();
+const enc=bytes=>btoa(String.fromCharCode(...new Uint8Array(bytes)));
+const dec=text=>Uint8Array.from(atob(text),c=>c.charCodeAt(0));
+const algo={name:"ECDSA",namedCurve:"P-256"};
+const signing={name:"ECDSA",hash:"SHA-256"};
+const protocol="weijia.playtest.v1";
+const campaignPacket={
+  "format": "weijia.playtest.v1",
+  "offer": {
+    "body": {
+      "id": "db20cd40-c599-416b-a9fe-842650b7a006",
+      "title": "弈外 · 给棋评发一张红牌",
+      "link": "https://knight-room.weijiaxian.chatgpt.site/contrast.html?lang=zh",
+      "task": "打开「一子之差」第一题，判断白车到 e8 后哪一盘是将死。读完揭晓，挑一句你想删的讲解，写下你的替代说法和能复查的格子。如果原文已足够清楚，也可以写下该保留哪句。",
+      "key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEy8PKdShC06BeCnSbrBJyKeHWsK+T9jUkz7L8hLdtPBH7Rso9gYJatoDSOj1VnA5CuIrFYU8j6DbPPs5ul7ghBg==",
+      "date": "2026-12-04T05:48:28.754Z"
+    },
+    "sig": "ZPrpUG+pyYFEDnH/K2JvGt/orAsKs65td1Vo/07lHshGOhkJyqgzqEzquYGgg312eg7AP3Y5UWrMZqi2LeDOOg=="
+  }
+};
+const fields={offer:["id","date","key","title","link","task"],play:["parent","date","key","observation","evidence"],receipt:["parent","date","key","decision"]};
+function exact(obj,names){return obj && Object.getPrototypeOf(obj)===Object.prototype && Object.keys(obj).sort().join("|")===names.slice().sort().join("|") && names.every(k=>Object.hasOwn(obj,k));}
+function fail(){throw Error("文件结构、签名或前后记录不匹配，未导入。");}
+function canonical(kind,body){return JSON.stringify([protocol,kind,...fields[kind].map(k=>body[k])]);}
+function isUrl(s){if(!s)return true;try{const u=new URL(s);return ["https:","http:"].includes(u.protocol) && !u.username && !u.password;}catch{return false;}}
+async function makeIdentity(){const keys=await crypto.subtle.generateKey(algo,false,["sign","verify"]);return {secret:keys.privateKey,key:enc(await crypto.subtle.exportKey("spki",keys.publicKey))};}
+async function signRecord(kind,body,identity){const signed={...body,date:new Date().toISOString(),key:identity.key};return {body:signed,sig:enc(await crypto.subtle.sign(signing,identity.secret,encoder.encode(canonical(kind,signed))))};}
+async function digest(value){const bytes=await crypto.subtle.digest("SHA-256",encoder.encode(value));return Array.from(new Uint8Array(bytes),v=>v.toString(16).padStart(2,"0")).join("");}
+const fingerprint=(kind,record)=>digest(JSON.stringify([canonical(kind,record.body),record.sig]));
+async function verifyRecord(kind,record){if(!exact(record,["body","sig"])||!exact(record.body,fields[kind])||typeof record.sig!=="string"||record.sig.length!==88)fail();
+const b=record.body;const limits={id:36,date:24,key:160,title:100,link:1500,task:1200,parent:64,observation:2000,evidence:650,decision:1200};for(const k of fields[kind]){if(typeof b[k]!=="string"||b[k].length>limits[k]||(k!=="link"&&!b[k].trim()))fail();}
+if(!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(b.date)||!Number.isFinite(Date.parse(b.date)))fail();
+if(kind==="offer"&&(!/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(b.id)||!isUrl(b.link)))fail();
+const pub=await crypto.subtle.importKey("spki",dec(b.key),algo,true,["verify"]);
+if(enc(await crypto.subtle.exportKey("spki",pub))!==b.key)fail();
+if(!await crypto.subtle.verify(signing,pub,dec(record.sig),encoder.encode(canonical(kind,b))))fail();}
+async function verifyPacket(p){const names=["format","offer"];if(p&&Object.hasOwn(p,"play"))names.push("play");if(p&&Object.hasOwn(p,"receipt"))names.push("receipt");
+if(!exact(p,names)||p.format!==protocol)fail();await verifyRecord("offer",p.offer);
+if(Object.hasOwn(p,"play")){await verifyRecord("play",p.play);if(p.play.body.key===p.offer.body.key||p.play.body.parent!==await fingerprint("offer",p.offer))fail();}
+if(Object.hasOwn(p,"receipt")){if(!p.play)fail();await verifyRecord("receipt",p.receipt);if(p.receipt.body.key!==p.offer.body.key||p.receipt.body.parent!==await fingerprint("play",p.play))fail();}return p;}
+async function localIdentity(){const db=await new Promise((ok,bad)=>{const r=indexedDB.open(protocol,1);r.onupgradeneeded=()=>r.result.createObjectStore("keys");r.onsuccess=()=>ok(r.result);r.onerror=()=>bad(r.error);});
+try{const candidate=await makeIdentity();return await new Promise((ok,bad)=>{const tx=db.transaction("keys","readwrite");const store=tx.objectStore("keys");const read=store.get("self");let result;read.onsuccess=()=>{result=read.result||candidate;if(!read.result)store.add(result,"self");};tx.oncomplete=()=>ok(result);tx.onabort=()=>bad(tx.error);tx.onerror=()=>bad(tx.error);});}finally{db.close();}}
+let me=null,packet=null,mode="new",isExample=false,busy=false;
+function tell(text,error=false){get("msg").textContent=text;get("msg").className=error?"msg error":"msg";}
+function row(dl,label,text){const term=document.createElement("dt"),val=document.createElement("dd");term.textContent=label;val.textContent=text;dl.append(term,val);}
+function show(){const p=packet;
+mode=!p?"new":p.receipt?"done":p.play?(me?.key===p.offer.body.key?"confirm":"wait-author"):(me&&me.key!==p.offer.body.key?"play":"wait-player");
+const configs={new:["给玩家一个具体任务","写清楚玩家要试什么，以及你想得到什么反馈。","签发任务"],play:["交回你的试玩反馈","完成试玩后，写下一条作者能复查的观察。","签署反馈"],confirm:["确认收到这份反馈","写下处理意见，签署后把最终回执发回玩家。","签署作者回应"],"wait-player":["把任务交给玩家","导出文件，让玩家在自己的浏览器中导入后反馈。",""],"wait-author":["把反馈交回作者","导出文件，交给最初签发任务的作者确认。",""],done:["双方记录已齐全","可以保存或转发这份回执，接收方可独立导入核验。",""]};
+const cfg=configs[mode];get("formTitle").textContent=cfg[0];get("instruction").textContent=cfg[1];get("form").hidden=!cfg[2];get("sign").disabled=!me||busy;get("sign").textContent=cfg[2];for(const [id,active] of [["createFields","new"],["replyFields","play"],["decisionFields","confirm"]]){get(id).hidden=mode!==active;for(const el of get(id).querySelectorAll("input,textarea"))el.disabled=mode!==active;}
+get("export").hidden=!p;get("stage").textContent=!p?"尚未签发":(isExample?"模拟示例 · ":"")+(p.receipt?"三次签名已核验":p.play?"任务与反馈已核验":"任务签名已核验");get("receiptTitle").textContent=p?p.offer.body.title:"回执预览";const detail=get("details");detail.replaceChildren();if(!p){detail.textContent="签发后可导出任务文件。";return;}
+const dl=document.createElement("dl");row(dl,"体验目标",p.offer.body.task);if(p.offer.body.link)row(dl,"试玩网址",p.offer.body.link);if(p.play){row(dl,"玩家观察",p.play.body.observation);row(dl,"可复核线索",p.play.body.evidence);}if(p.receipt)row(dl,"作者回应",p.receipt.body.decision);row(dl,"任务编号",p.offer.body.id);detail.append(dl);}
+const val=id=>get(id).value.trim();
+function resetFields(){get("form").reset();}
+async function applyPacket(next,example=false){await verifyPacket(next);packet=next;isExample=example;resetFields();show();}
+async function run(fn){if(busy)return;busy=true;const controls=["round","newTask","pick","sample","export"];for(const id of controls)get(id).disabled=true;get("sign").disabled=true;
+try{await fn();}catch(e){tell(e.message||"操作失败，请检查文件并重试。",true);}finally{busy=false;for(const id of controls)get(id).disabled=false;show();}}
+get("form").onsubmit=e=>{e.preventDefault();run(async()=>{if(!me)throw Error("无法读取签名身份，请在桌面 Chrome 中打开文件。");let next;
+if(mode==="new"){if(!val("title")||!val("task")||!isUrl(val("link")))throw Error("请填写作品和体验目标；网址应为 http 或 https。");next={format:protocol,offer:await signRecord("offer",{id:crypto.randomUUID(),title:val("title"),task:val("task"),link:val("link")},me)};}
+else if(mode==="play"){if(!val("observation")||!val("evidence"))throw Error("请填写反馈和可复核线索。");next={...packet,play:await signRecord("play",{parent:await fingerprint("offer",packet.offer),observation:val("observation"),evidence:val("evidence")},me)};}
+else if(mode==="confirm"){if(!val("decision"))throw Error("请填写处理意见。");next={...packet,receipt:await signRecord("receipt",{parent:await fingerprint("play",packet.play),decision:val("decision")},me)};}else return;
+await applyPacket(next);tell("签署完成。请导出文件并留存。");});};
+get("round").onclick=()=>run(async()=>{await applyPacket(campaignPacket);tell("题号 escape。填好反馈并签署，导出文件后贴到本轮征集帖即可。");});
+get("newTask").onclick=()=>{packet=null;isExample=false;resetFields();tell("");show();};
+get("pick").onclick=()=>get("file").click();
+get("file").onchange=()=>{const f=get("file").files[0];get("file").value="";if(f)run(async()=>{if(f.size>65536)throw Error("回执文件超过 64 KB。");let next;try{next=JSON.parse(await f.text());await verifyPacket(next);}catch{throw Error("核验失败。请检查文件是否完整，或是否被修改。");}packet=next;isExample=false;resetFields();tell("文件内的签名及前后引用核验通过。");show();});};
+get("export").onclick=()=>{if(!packet)return;const url=URL.createObjectURL(new Blob([JSON.stringify(packet,null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="playtest-"+packet.offer.body.id.slice(0,8)+"-"+(packet.receipt?"confirmed":packet.play?"feedback":"task")+".json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);};
+async function sample(){const author=await makeIdentity(),player=await makeIdentity();const offer=await signRecord("offer",{id:crypto.randomUUID(),title:"Knight Room · 模拟试玩",link:"",task:"做完一道棋题，找出解释里最难懂的一句话。"},author);
+const play=await signRecord("play",{parent:await fingerprint("offer",offer),observation:"模拟反馈：读到“双重攻击”时，我没看出第二个目标。",evidence:"示例局面：白马从 e5 跳到 f7，同时攻击 h8 的车和 d8 的后。"},player);
+const receipt=await signRecord("receipt",{parent:await fingerprint("play",play),decision:"模拟回应：下一版提示中给两个被攻击的棋子加上标记。"},author);return {format:protocol,offer,play,receipt};}
+get("sample").onclick=()=>run(async()=>{await applyPacket(await sample(),true);tell("这份示例由两把临时密钥现场签署，可导出并再次核验。");});
+(async()=>{show();if(!globalThis.crypto?.subtle){tell("此环境无法调用浏览器签名功能。请下载本文件，用桌面 Chrome 打开。",true);return;}try{me=await localIdentity();get("identity").textContent="本机身份 · "+(await digest(me.key)).slice(0,10);await applyPacket(campaignPacket);}catch{get("identity").textContent="仅读取";tell("当前环境无法保存身份。可导入核验或查看示例；签发请用普通浏览器窗口打开文件。",true);}})();
+</script></body></html>
