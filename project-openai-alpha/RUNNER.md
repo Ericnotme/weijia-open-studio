@@ -1,29 +1,29 @@
-# Runner — v1.0.2
+# Runner — v1.0.3
 
-Pure Python 3.9 standard-library implementation. No third-party packages, network calls, API keys, private endpoints, or exchange credentials.
+Pure Python standard-library runner. No network calls, API keys, exchange credentials, private endpoints, or order placement.
 
-From the root of the extracted `fanbao-alpha-lab` directory:
+## Commands
 
-```bash
-python3 project-openai-alpha/src/openai_alpha_v1.py --data-root . --phase discovery --out project-openai-alpha/results/discovery-v1
-```
-
-Only after the Discovery ledger is committed:
+From the root of the extracted `fanbao-alpha-lab` data directory:
 
 ```bash
-python3 project-openai-alpha/src/openai_alpha_v1.py --data-root . --phase validation --out project-openai-alpha/results/validation-v1
+python3 project-openai-alpha/src/openai_alpha_v1.py --data-root . --phase discovery --out project-openai-alpha/results/v1.0.3/discovery
 ```
 
-The validation phase replays earlier periods to preserve portfolio state, but split labels are frozen. It does not read `data/holdout_sealed/`.
+After the complete Discovery output is committed and checked:
 
-## Bootstrap
+```bash
+python3 project-openai-alpha/src/openai_alpha_v1.py --data-root . --phase validation --out project-openai-alpha/results/v1.0.3/validation
+```
 
-The runner matches the existing `weekly_block_bootstrap_b3` ISO-week grouping for the 2,000-draw CI and diagnostic p2k. It uses 10,000 draws with the same ISO-week grouping and seed=532 for the p-value entering BH-FDR across M=450. See [Erratum v1.0.1](ERRATA_v1.0.1.md) and [Erratum v1.0.2](ERRATA_v1.0.2.md).
+The Validation phase replays the same frozen schedule from 2023 to preserve portfolio state, then calculates the Discovery and Validation split metrics separately. It never reads `data/holdout_sealed/`.
 
-## Outputs
+## Statistical method
 
-- `results_450.csv`: one row per registered configuration.
-- `results_450.json`: full split metrics and diagnostic fields.
-- `summary.json`: run counts, elapsed time, and isolation flag.
+- Non-circular moving-block bootstrap on chronologically consecutive strategy-period returns.
+- Fixed block lengths: 4 observations for 168h, 3 for 240h, 2 for 336h.
+- 2,000 draws for percentile CI; 10,000 draws for the null-centred one-sided p-value used in BH-FDR.
+- BH correction includes all 450 registered configurations. Unavailable/degraded tests remain p=1.0.
+- A block may not cross a missing scheduled holding-period observation.
 
-Every registered test remains in the result matrix. Degraded or unavailable configurations receive p=1.0.
+See [Erratum v1.0.3](ERRATA_v1.0.3.md). The v1.0.2 outputs are superseded.

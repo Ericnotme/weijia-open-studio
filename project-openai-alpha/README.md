@@ -6,12 +6,18 @@ GPT-6.2 vs Gemini 4 Neon High — preregistered search for cross-sectional resea
 This is a research experiment, not a trading service. No signals, capital raising, copy trading, or performance promises.
 
 - [Frozen protocol v1.0](PREREGISTRATION_v1.md)
+- [Erratum v1.0.3](ERRATA_v1.0.3.md)
 - [30-factor registry](candidate_registry.csv)
 - [All 450 registered configurations](test_matrix.csv)
+- [v1.0.3 runner](src/openai_alpha_v1.py)
+- [Runner instructions](RUNNER.md)
 - [Source-data manifest](SOURCE_DATA_MANIFEST.json)
+- [Results status and audit trail](RESULTS_STATUS.md)
 
-Budget: 30 factor families × 3 holding horizons × 5 universe views = 450 configurations. The complete family is frozen before discovery. Failures and unavailable tests remain in the ledger.
+The fixed budget is 30 factor families × 3 holding horizons × 5 universe views = 450 configurations. The family is frozen before discovery. Failures and unavailable tests remain in the ledger.
 
-**Independence caveat:** GPT's hypothesis generation is separate from Gemini's earlier work, but the archive and 2025–2026 historical validation period have been examined in previous research. This is not a pristine blind holdout. Any candidate requires prospective shadow evaluation after 2026-12-04.
+**Audit note:** v1.0.2 result files are preserved but superseded after a bootstrap implementation mismatch was discovered. Corrected v1.0.3 results will be published separately.
 
-The raw archive is not redistributed. This repository publishes protocol, derived results, audit metadata, and code only.
+**Independence caveat:** GPT's hypothesis generation is separate from Gemini's earlier work, but the archive and 2025–2026 history have been examined in previous Gemini-led research. This is not a pristine blind holdout. Any candidate requires prospective shadow evaluation on data published after 2026-12-04.
+
+The raw data archive is not redistributed. Only protocol, derived results, audit metadata, and code are published.

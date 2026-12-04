@@ -1,8 +1,24 @@
 {
-  "archive": "fanbao-alpha-lab_副本.zip",
-  "sha256": "859519c085586ad31a0071e6ffa613805a834b0bcc2b3524cc198823b9698ad2",
-  "size_bytes": 198405523,
-  "project_files_excluding_macos_metadata": 4695,
+  "data_root": "fanbao-alpha-lab extracted research data snapshot",
+  "archive_level_sha256": null,
+  "archive_level_sha256_note": "The container copy of the uploaded ZIP was not byte-complete, so no archive-level digest is asserted. The per-file manifest below is the reproducible data fingerprint.",
+  "allowed_csv_files": 3894,
+  "allowed_csv_total_bytes": 166441821,
+  "allowed_csv_sha256_manifest": "5a2e10aaf9528999968dcc44c29be0b97460284467d38ff55ee8814fec9bd36e",
+  "allowed_paths": [
+    "data/history_2023_2025/universe_15/um_klines_1h/",
+    "data/history_2023_2025/universe_15/um_funding/",
+    "data/explore/universe_15/um_klines_1h/",
+    "data/explore/universe_15/um_funding/",
+    "data/val/universe_15/um_klines_1h/",
+    "data/val/universe_15/um_funding/",
+    "data/universe_45_extra/um_klines_1h/",
+    "data/universe_45_extra/um_funding/"
+  ],
+  "forbidden_not_read": [
+    "data/holdout_sealed/"
+  ],
+  "timeframe": "2023-01-01T00:00:00Z/2026-08-31T23:00:00Z",
   "core15": [
     "ADAUSDT",
     "AVAXUSDT",
@@ -51,19 +67,5 @@
     "VETUSDT",
     "WLDUSDT",
     "XLMUSDT"
-  ],
-  "timeframe": "2023-01-01T00:00:00Z/2026-08-31T23:00:00Z",
-  "permitted_paths": [
-    "data/history_2023_2025/universe_15/um_klines_1h/",
-    "data/history_2023_2025/universe_15/um_funding/",
-    "data/explore/universe_15/um_klines_1h/",
-    "data/explore/universe_15/um_funding/",
-    "data/val/universe_15/um_klines_1h/",
-    "data/val/universe_15/um_funding/",
-    "data/universe_45_extra/um_klines_1h/",
-    "data/universe_45_extra/um_funding/"
-  ],
-  "forbidden_not_read": [
-    "data/holdout_sealed/"
   ]
 }

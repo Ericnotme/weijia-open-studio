@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Project OpenAI Alpha v1.0
+Project OpenAI Alpha v1.0.3
 Pure Python 3.9 standard-library runner.
 Reads only the allowlisted public-market data paths in the frozen protocol.
 Never opens data/holdout_sealed/.
@@ -609,6 +609,8 @@ def run_configuration(factor_idx,horizon,universe_id,snapshots,series,phase):
     cutoff_idx=(CUTOFF_TS-START_TS)//HOUR_MS
     last_i=(cutoff_idx-horizon-1) if phase=="discovery" else (N-horizon-2)
     schedule=range(MIN_HISTORY-1,last_i+1,horizon)
+    degraded_at=None
+    degraded_exit=None
     for sig_idx in schedule:
         snap=snapshots.get(sig_idx)
         if snap is None:
@@ -622,8 +624,10 @@ def run_configuration(factor_idx,horizon,universe_id,snapshots,series,phase):
             continue
         r=period_result(weights,prev_drifted,entry_idx,exit_idx,7.0,series)
         if r is None:
-            # Missing held-position data makes this configuration's inference invalid.
-            return {"status":"DEGRADED","periods":[]}
+            degraded_at=START_TS+entry_idx*HOUR_MS
+            degraded_exit=START_TS+exit_idx*HOUR_MS
+            # State cannot be carried past a period with unobserved price/funding cash flows.
+            break
         r["entry_ts"]=START_TS+entry_idx*HOUR_MS
         r["exit_ts"]=START_TS+exit_idx*HOUR_MS
         r["net0"]=r["gross"]+r["funding"]-5.0*r["turnover"]/10000.0
@@ -631,47 +635,104 @@ def run_configuration(factor_idx,horizon,universe_id,snapshots,series,phase):
         r["net7"]=r["net"]
         periods.append(r)
         prev_drifted=r["drifted"]
-    return {"status":"OK","periods":periods}
+    return {
+        "status":"DEGRADED" if degraded_at is not None else "OK",
+        "periods":periods,
+        "degraded_at_ts":degraded_at,
+        "degraded_exit_ts":degraded_exit,
+    }
 
 
-def iso_week_bootstrap(dated_values,horizon_hours):
-    """Match frozen weekly_block_bootstrap_b3 ISO-week grouping and 2k CI.
-    Add 10k draws solely to obtain enough p-value resolution for BH over M=450.
+def moving_block_bootstrap(dated_values,horizon_hours):
     """
-    groups={}
-    for ts_ms,val in dated_values:
-        iso=dt.datetime.fromtimestamp(ts_ms/1000.0,dt.timezone.utc).isocalendar()
-        key=(iso[0],iso[1])
-        groups.setdefault(key,[]).append(val)
-    block_stats=[(math.fsum(vs),len(vs)) for vs in groups.values()]
-    k_blocks=len(block_stats)
-    n=len(dated_values)
-    if n==0 or k_blocks==0:
-        return NAN,NAN,1.0,1.0,k_blocks
+    Non-circular moving-block bootstrap on chronologically ordered, non-overlapping
+    strategy-period returns. Block lengths (4/3/2 observations) span approximately
+    four calendar weeks for 168h/240h/336h holding periods.
+
+    The percentile CI resamples raw observations. The one-sided p-value uses a
+    null-centred series (x - observed_mean) and tests whether the bootstrap mean
+    is at least the observed mean. 2k draws are retained for CI and diagnostic p2k;
+    10k draws provide resolution for BH-FDR across 450 tests.
+    """
+    dated_values=sorted(dated_values,key=lambda x:x[0])
+    vals=[float(v) for _,v in dated_values]
+    n=len(vals)
+    block_len={168:4,240:3,336:2}[horizon_hours]
+    if n<block_len:
+        return NAN,NAN,1.0,1.0,0,block_len
+    # A block may not bridge a missing scheduled holding-period observation.
+    segments=[]
+    current=[]
+    prev_ts=None
+    expected_ms=horizon_hours*HOUR_MS
+    for ts,val in dated_values:
+        if prev_ts is not None and ts-prev_ts!=expected_ms:
+            if current:
+                segments.append(current)
+            current=[]
+        current.append(float(val))
+        prev_ts=ts
+    if current:
+        segments.append(current)
+    blocks=[]
+    for seg in segments:
+        if len(seg)>=block_len:
+            for i in range(len(seg)-block_len+1):
+                blocks.append(seg[i:i+block_len])
+    if not blocks:
+        return NAN,NAN,1.0,1.0,0,block_len
+    obs_mean=mean(vals)
+    centered=[x-obs_mean for x in vals]
+    centered_segments=[]
+    current=[]
+    prev_ts=None
+    for (ts,_),v0 in zip(dated_values,centered):
+        if prev_ts is not None and ts-prev_ts!=expected_ms:
+            if current:
+                centered_segments.append(current)
+            current=[]
+        current.append(v0)
+        prev_ts=ts
+    if current:
+        centered_segments.append(current)
+    centered_blocks=[]
+    for seg in centered_segments:
+        if len(seg)>=block_len:
+            for i in range(len(seg)-block_len+1):
+                centered_blocks.append(seg[i:i+block_len])
+    if len(centered_blocks)!=len(blocks):
+        raise RuntimeError("Bootstrap block construction mismatch")
+    n_blocks=(n+block_len-1)//block_len
     rng=random.Random(SEED)
     boot_means=[]
     nonpos_2k=0
-    nonpos_10k=0
+    exceed_2k=0
+    exceed_10k=0
     for b in range(10000):
-        chosen=rng.choices(block_stats,k=k_blocks)
-        total_s=0.0
-        total_n=0
-        for s_b,n_b in chosen:
-            total_s+=s_b
-            total_n+=n_b
-        bm=total_s/float(total_n)
+        sample=[]
+        null_sample=[]
+        for _ in range(n_blocks):
+            j=rng.randrange(len(blocks))
+            sample.extend(blocks[j])
+            null_sample.extend(centered_blocks[j])
+        sample=sample[:n]
+        null_sample=null_sample[:n]
+        bm=mean(sample)
+        null_bm=mean(null_sample)
         if b<2000:
             boot_means.append(bm)
+            if null_bm>=obs_mean:
+                exceed_2k+=1
             if bm<=0.0:
                 nonpos_2k+=1
-        if bm<=0.0:
-            nonpos_10k+=1
+        if null_bm>=obs_mean:
+            exceed_10k+=1
     boot_means.sort()
     ci_low=boot_means[int(0.025*(2000-1))]
     ci_high=boot_means[int(0.975*(2000-1))]
-    p2=(nonpos_2k+1)/2001.0
-    p10=(nonpos_10k+1)/10001.0
-    return ci_low,ci_high,p2,p10,k_blocks
+    p2=(exceed_2k+1)/2001.0
+    p10=(exceed_10k+1)/10001.0
+    return ci_low,ci_high,p2,p10,len(blocks),block_len
 
 
 def max_drawdown(values):
@@ -692,8 +753,11 @@ def metrics(periods,horizon,split_name,rng):
         return {"n":0,"status":"INCONCLUSIVE"}
     vals=[p["net7"] for p in periods]
     dated=[(p["entry_ts"],p["net7"]) for p in periods]
-    lo,hi,pv2,pv10,nweeks=iso_week_bootstrap(dated,horizon)
+    lo,hi,pv2,pv10,nblocks,block_len=moving_block_bootstrap(dated,horizon)
     cum=math.prod(1.0+x for x in vals)-1.0
+    if nblocks<=0 or not math.isfinite(lo) or not math.isfinite(hi):
+        return {"n":len(periods),"cum_net7":cum,"status":"INCONCLUSIVE",
+                "moving_blocks":nblocks,"block_length_obs":block_len}
     m=mean(vals)
     sd=stdev(vals)
     ann_factor=math.sqrt((365.0*24.0)/horizon)
@@ -712,7 +776,7 @@ def metrics(periods,horizon,split_name,rng):
     yearly={str(y):math.prod(1.0+x for x in rs)-1.0 for y,rs in sorted(by_year.items())}
     return {
         "n":len(periods),"cum_net7":cum,"mean_net7":m,"ci95_low":lo,"ci95_high":hi,
-        "p_one_sided":pv10,"p_one_sided_2k":pv2,"iso_weeks":nweeks,
+        "p_one_sided":pv10,"p_one_sided_2k":pv2,"moving_blocks":nblocks,"block_length_obs":block_len,
         "sharpe_ann":sharpe,"max_dd":mdd,"beta_btc":beta,
         "cum_net15":net15,"top2_positive_share":top2,"yearly":yearly,
         "negative_years":sum(1 for v in yearly.values() if v<0),
@@ -779,25 +843,30 @@ def main():
                 periods=raw["periods"]
                 disc=[p for p in periods if p["exit_ts"]<=CUTOFF_TS]
                 val=[] if args.phase=="discovery" else [p for p in periods if p["entry_ts"]>=CUTOFF_TS]
+                failed=raw["status"]!="OK"
+                fail_exit=raw.get("degraded_exit_ts")
+                discovery_degraded=failed and fail_exit is not None and fail_exit<=CUTOFF_TS
+                validation_degraded=failed and args.phase!="discovery"
                 row={"test_id":"C%02d_H%d_%s"%(factor_idx+1,horizon,universe_id),
                      "factor_id":"C%02d"%(factor_idx+1),"horizon_hours":horizon,
-                     "universe_id":universe_id,"status":raw["status"]}
-                if raw["status"]!="OK":
-                    row["discovery"]={"n":0,"status":"DEGRADED"}
-                    row["validation"]={"n":0,"status":"DEGRADED"}
-                    row["p_discovery"]=1.0
-                    row["p_validation"]=1.0
+                     "universe_id":universe_id,"status":raw["status"],
+                     "degraded_at_ts":raw.get("degraded_at_ts"),
+                     "degraded_exit_ts":raw.get("degraded_exit_ts")}
+                if discovery_degraded:
+                    md={"n":0,"status":"DEGRADED"}
                 else:
-                    # Bootstrap order is deterministic and shared across all configurations.
                     md=metrics(disc,horizon,"discovery",rng)
-                    if args.phase=="discovery":
-                        mv={"n":0,"status":"NOT_RUN"}
-                    else:
-                        mv=metrics(val,horizon,"validation",rng)
-                    row["discovery"]=md
-                    row["validation"]=mv
-                    row["p_discovery"]=md.get("p_one_sided",1.0) if md.get("status")=="OK" else 1.0
-                    row["p_validation"]=mv.get("p_one_sided",1.0) if mv.get("status")=="OK" else 1.0
+                if args.phase=="discovery":
+                    mv={"n":0,"status":"NOT_RUN"}
+                elif validation_degraded:
+                    partial=metrics(val,horizon,"validation_partial",rng) if val else {"n":0}
+                    mv={"n":0,"partial_n":partial.get("n",0),"status":"DEGRADED"}
+                else:
+                    mv=metrics(val,horizon,"validation",rng)
+                row["discovery"]=md
+                row["validation"]=mv
+                row["p_discovery"]=md.get("p_one_sided",1.0) if md.get("status")=="OK" else 1.0
+                row["p_validation"]=mv.get("p_one_sided",1.0) if mv.get("status")=="OK" else 1.0
                 results.append(row)
                 if test_idx%25==0:
                     print("tested",test_idx,"/ 450","elapsed",round(time.time()-t0,1),file=sys.stderr)
@@ -807,7 +876,7 @@ def main():
     # Stage candidate gate; no quota.
     for row in results:
         d=row["discovery"]; v=row["validation"]
-        ok=(args.phase!="discovery" and row["status"]=="OK" and d.get("n",0)>=30 and v.get("n",0)>=30 and
+        ok=(args.phase!="discovery" and row["status"]=="OK" and d.get("status")=="OK" and v.get("status")=="OK" and d.get("n",0)>=30 and v.get("n",0)>=30 and
             d.get("cum_net7",-1)<=float("inf") and d.get("cum_net7",0)>0 and v.get("cum_net7",0)>0 and
             d.get("ci95_low",0)>0 and v.get("ci95_low",0)>0 and
             row.get("q_discovery",1)<=0.10 and row.get("q_validation",1)<=0.10 and
@@ -822,10 +891,10 @@ def main():
     out.mkdir(parents=True,exist_ok=True)
     # Keep all 450 rows, including full split metrics.
     with (out/"results_450.json").open("w",encoding="utf-8") as fh:
-        json.dump(sanitize({"protocol":"v1.0","phase_computed":args.phase,"n_tests":len(results),"results":results}),fh,indent=2,allow_nan=False)
+        json.dump(sanitize({"protocol":"v1.0.3","phase_computed":args.phase,"n_tests":len(results),"results":results}),fh,indent=2,allow_nan=False)
     fields=["test_id","factor_id","horizon_hours","universe_id","status","stage_verdict",
-            "discovery_n","discovery_weeks","discovery_cum_net7","discovery_ci95_low","discovery_p_2k","discovery_p_10k","discovery_q",
-            "validation_n","validation_weeks","validation_cum_net7","validation_ci95_low","validation_p_2k","validation_p_10k","validation_q",
+            "discovery_n","discovery_blocks","discovery_block_length","discovery_cum_net7","discovery_ci95_low","discovery_p_2k","discovery_p_10k","discovery_q",
+            "validation_n","validation_blocks","validation_block_length","validation_cum_net7","validation_ci95_low","validation_p_2k","validation_p_10k","validation_q",
             "validation_sharpe","validation_max_dd","validation_beta_btc","validation_cum_net15",
             "validation_top2_positive_share","validation_negative_years"]
     with (out/"results_450.csv").open("w",newline="",encoding="utf-8") as fh:
@@ -835,7 +904,7 @@ def main():
             w.writerow({
                 "test_id":r["test_id"],"factor_id":r["factor_id"],"horizon_hours":r["horizon_hours"],
                 "universe_id":r["universe_id"],"status":r["status"],"stage_verdict":r["stage_verdict"],
-                "discovery_n":d.get("n",0),"discovery_weeks":d.get("iso_weeks",0),
+                "discovery_n":d.get("n",0),"discovery_blocks":d.get("moving_blocks",0),"discovery_block_length":d.get("block_length_obs",0),
                 "discovery_cum_net7":d.get("cum_net7",""),"discovery_ci95_low":d.get("ci95_low",""),
                 "discovery_p_2k":d.get("p_one_sided_2k",""),"discovery_p_10k":r.get("p_discovery",1),
                 "discovery_q":r.get("q_discovery",1),"validation_n":v.get("n",0),
@@ -852,9 +921,12 @@ def main():
         "status_counts":{},
         "stage_candidate_count":sum(1 for r in results if r["stage_verdict"]=="PASS_STAGE_CANDIDATE"),
         "degraded_count":sum(1 for r in results if r["status"]!="OK"),
+        "discovery_degraded_count":sum(1 for r in results if r["discovery"].get("status")=="DEGRADED"),
+        "validation_degraded_count":sum(1 for r in results if r["validation"].get("status")=="DEGRADED"),
         "phase":args.phase,
         "elapsed_seconds":round(time.time()-t0,2),
-        "holdout_sealed_read":False
+        "holdout_sealed_read":False,
+        "bootstrap":"non-circular moving blocks over consecutive strategy periods; block length 4/3/2; null-centred one-sided p-value; 2000 CI / 10000 FDR draws"
     }
     for r in results:
         summary["status_counts"][r["stage_verdict"]]=summary["status_counts"].get(r["stage_verdict"],0)+1
