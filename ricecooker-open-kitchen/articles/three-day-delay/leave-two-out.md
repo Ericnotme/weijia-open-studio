@@ -72,3 +72,5 @@ print(f"Positive after deleting a pair: {sum(v > 0 for v in pairs)} of {len(pair
 [Full illustrated research narrative in Chinese](README.md) · [Correction history](../../audit/2026-12-04.md)
 
 *I chose the research question and supplied the underlying research archive. AI assisted with drafting and code. The calculations above were checked against the public ledger. The underlying factor formula remains private.*
+
+[Contact Weijia Xian or post a correction](https://github.com/Ericnotme/weijia-open-studio/issues/6) · [Author profile and private contact options](https://github.com/Ericnotme)
