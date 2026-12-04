@@ -908,7 +908,7 @@ def main():
                 "discovery_cum_net7":d.get("cum_net7",""),"discovery_ci95_low":d.get("ci95_low",""),
                 "discovery_p_2k":d.get("p_one_sided_2k",""),"discovery_p_10k":r.get("p_discovery",1),
                 "discovery_q":r.get("q_discovery",1),"validation_n":v.get("n",0),
-                "validation_weeks":v.get("iso_weeks",0),"validation_cum_net7":v.get("cum_net7",""),
+                "validation_blocks":v.get("moving_blocks",0),"validation_block_length":v.get("block_length_obs",0),"validation_cum_net7":v.get("cum_net7",""),
                 "validation_ci95_low":v.get("ci95_low",""),"validation_p_2k":v.get("p_one_sided_2k",""),
                 "validation_p_10k":r.get("p_validation",1),"validation_q":r.get("q_validation",1),
                 "validation_sharpe":v.get("sharpe_ann",""),"validation_max_dd":v.get("max_dd",""),
