@@ -32,3 +32,12 @@ The raw data archive is not redistributed. Only protocol, derived results, audit
 - [Historical Validation Round 1 — v1.0.3](results/v1.0.3/validation/VALIDATION_REPORT.md)
 - [All 450 Validation results (CSV)](results/v1.0.3/validation/results_450.csv)
 - [Validation summary chart](results/v1.0.3/validation/validation-summary.svg)
+
+## Round 2 registrations — 2026-12-04
+
+- [Round 1 public result (Chinese)](ROUND1_PUBLIC_RESULT_CN.md)
+- [Project COCKTAIL (18 fixed configurations)](next/COCKTAIL_PROTOCOL.md)
+- [Prospective Shadow (registered, not yet operational)](next/SHADOW_PROTOCOL.md)
+- [Expansion to 900 configurations](next/EXPANSION_900.md) · [full registry matrix](next/matrix_900.csv)
+
+Results of Round 1 are preserved verbatim. These registrations are exploratory extensions, not new results.
