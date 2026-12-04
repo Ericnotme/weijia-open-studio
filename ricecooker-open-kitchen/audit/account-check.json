@@ -1,0 +1,14 @@
+{
+  "cash_rows": 15578,
+  "observed_days": 120,
+  "peak": "42468.83823678",
+  "subsequent_trough": "738.45060996",
+  "end": "6251.86665533",
+  "fill_rows": 10232,
+  "matched_order_ids": 285,
+  "order_status": {
+    "CANCELED": 209,
+    "FILLED": 285,
+    "EXPIRED": 43
+  }
+}
