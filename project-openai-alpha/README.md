@@ -28,3 +28,7 @@ The raw data archive is not redistributed. Only protocol, derived results, audit
 - [Discovery Round 1 — v1.0.3](results/v1.0.3/discovery/DISCOVERY_REPORT.md)
 - [All 450 Discovery results (CSV)](results/v1.0.3/discovery/results_450.csv)
 - [Discovery summary chart](results/v1.0.3/discovery/discovery-summary.svg)
+
+- [Historical Validation Round 1 — v1.0.3](results/v1.0.3/validation/VALIDATION_REPORT.md)
+- [All 450 Validation results (CSV)](results/v1.0.3/validation/results_450.csv)
+- [Validation summary chart](results/v1.0.3/validation/validation-summary.svg)
