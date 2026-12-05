@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "risk": {
+    "id": "2026-12-05-ecc-migration",
+    "level": "yellow",
+    "asOf": "2026-12-05T09:21:00Z",
+    "reason": "美方披露部分密码系统面临新发现，九名比特币开发者拟在 2027 年 1 月底前提交迁移草案。公开材料尚未展示可独立验证、实际可行的 secp256k1 签名突破。",
+    "sources": [
+      {
+        "title": "美国三部门联合声明",
+        "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/"
+      },
+      {
+        "title": "九位开发者本人联署",
+        "url": "https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166"
+      }
+    ]
+  },
+  "market": {
+    "day": "2026-12-05",
+    "asOf": "2026-12-05T09:21:00Z",
+    "note": "12 月 4 日 UTC，CoinGecko 记录的 BTC 收盘价为 45,365 美元，前日为 52,886 美元。两天相差 14.22%。如果一条老币移动消息出现，先把交易确认、新闻首发和盘口时间统一为 UTC。消息发布前已发生的跌幅，不能全归给这条消息。聚合日收盘也不是你能成交的报价。",
+    "source": "https://www.coingecko.com/en/coins/bitcoin/historical_data",
+    "sourceTitle": "CoinGecko · 两个完整 UTC 日",
+    "ifSpend": "若监测到花费，核对交易确认状态和是否只是找零。看见转账不能断定有人在交易所卖出。",
+    "ifRed": "若密码学转红，先核实受影响的签名、托管方是否正常充提，再看买一卖一之间的差价和可成交数量。屏幕上的最后成交价不保证下一笔也能成交。"
+  }
+}
