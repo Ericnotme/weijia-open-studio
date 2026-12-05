@@ -1,6 +1,6 @@
 date,channel,asset,format,utm_source,utm_medium,utm_campaign,utm_content,post_url,status,impressions,views,likes,replies,shares,saves,link_clicks,qualified_visits,voluntary_completions,qualified_inquiries,notes
 2026-12-05,X,portfolio,founder-post,x,social,lab_2026w50,portfolio,,draft,,,,,,,,,,,
-2026-12-06,TikTok,parallel-lives,photo-or-short-video,tiktok,social,lab_2026w50,parallel_lives,,draft,,,,,,,,,,,
+2026-12-06,TikTok,parallel-lives,photo-post,tiktok,social,lab_2026w50,parallel_lives,,scheduled,,,,,,,,,,,
 2026-12-07,X,yihe,public-challenge,x,social,lab_2026w50,yihe,,draft,,,,,,,,,,,
 2026-12-08,Bilibili,yihe,short-demo,bilibili,video,lab_2026w50,yihe_demo,,draft,,,,,,,,,,,
 2026-12-09,X,swing-blind-test,public-challenge,x,social,lab_2026w50,swing_blind_test,,draft,,,,,,,,,,,
