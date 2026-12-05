@@ -14,3 +14,5 @@
 R01 可在 [42 期输入](../data/c2-oos-periods.csv) 上运行 [核验程序](verify_public.py)。早期 Git 版本继续可读。
 
 同期主档更正已在 [01c30d8](https://github.com/Ericnotme/weijia-open-studio/commit/01c30d842704d99411c1ee06816fc95257a7d444) 合入。本表独立复算直接对照首发版本，保留两条审阅路径。
+
+2026-12-05 增补。[运行器原版报错与修正版 126 项复测](../audit/2026-12-05-runner.md)。
