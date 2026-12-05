@@ -30,3 +30,10 @@
 [饭宝重新开锅：V03 / V05 的审阅实验设计与未发布状态](ricecooker/README.md)
 
 [两道可复算的 V05 审阅题](RICECOOKER-REVIEW.md)配套本轮研究专题。
+
+
+## Active portfolio campaign
+
+- [WEIJIA LAB portfolio marketing sprint — December 2026](campaigns/2026-12-weijia-lab-portfolio/README.md)
+- [Ready-to-use copy](campaigns/2026-12-weijia-lab-portfolio/POSTS.md)
+- [Seven-day tracking ledger](campaigns/2026-12-weijia-lab-portfolio/TRACKING.csv)
