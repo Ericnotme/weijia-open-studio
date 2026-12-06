@@ -1,0 +1,68 @@
+# 鲜唯佳实验室｜博客文章合订本
+
+同一个月收益，月中可能经历完全不同的亏损。听起来更像在接话的爵士乐，也可能只换了四个音的顺序。这里收录鲜唯佳实验室的文章、研究手记和互动作品阅读版。
+
+本版整理于 2026 年 12 月 6 日。研究数字、预测和实验状态以各篇注明的观察日期为准。原站链接保留试听、互动、勘误和后续修订。《窗口还剩四天，悬念却在七月》收录导读及出处。
+
+[原站博客](https://weijia-lab.com/blog/)
+
+## 从三个问题开始
+
+- [同样四个音，为什么一段更像两个人在对话？](articles/05-jazz-jam-why-it-feels-good.md)
+- [AI 承认错误以后，怎样测出它真的改对了？](articles/27-ai-correction-probes.md)
+- [别人说赚了钱，先问收益是怎么算的？](articles/52-returns-and-evidence.md)
+
+## 文章目录
+
+1. [我想给中本聪装个门铃，最后只盯上了 18 个比特币](articles/01-bitcoin-watch-story.md)
+2. [饭宝重新开锅：四万多 USDT，后来去了哪儿？](articles/02-ricecooker-open-kitchen.md)
+3. [验证码五分钟就过期，基因报告呢？](articles/03-harvest-now-decrypt-later.md)
+4. [12 月 23 日，饭宝到底赚了还是亏了？](articles/04-binance-2022-december-23.md)
+5. [为什么爵士 Jam 让人等下一拍？](articles/05-jazz-jam-why-it-feels-good.md)
+6. [青城山联建房 01｜卖管子的人，怎么去青城山修起了房子？](articles/06-qingcheng-joint-building-01.md)
+7. [平行人生：意识上传之后，我过去了吗？](articles/07-parallel-lives.md)
+8. [AI 记得你越多，就越懂你吗？](articles/08-memory-is-not-understanding.md)
+9. [我的 Claude 被要求验证后，我才发现：下载了聊天，不等于找回了自己](articles/09-ai-digital-refuge-01.md)
+10. [为什么我们把 CEO 当偶像，又把辞职写成“毕业公告”？](articles/10-ceo-idol-graduation.md)
+11. [我们给手机做了备份，却未必给健康排过优先级](articles/11-health-attention-not-fate.md)
+12. [我没有找到亚特兰蒂斯，但找回了一批还没做完的问题](articles/12-old-problems-new-eyes.md)
+13. [留给后来的人：知识工作区](articles/13-knowledge-workshop.md)
+14. [发现，不只发生在实验里](articles/14-observations-and-frameworks-2026-11-12.md)
+15. [研究结果与待验证假说目录](articles/15-research-findings-2026-11-12.md)
+16. [先问尺子，再看名次：九组榜单的口径修订](articles/16-nine-rankings-2026-11-12.md)
+17. [窗口还剩四天，悬念却在七月](articles/17-external-review-2026-11-12.md)
+18. [把知识留给后来的人：一份可以纠错的知识目录](articles/18-knowledge-for-the-next-person.md)
+19. [记住一个人，也要允许他改变](articles/19-remember-and-change.md)
+20. [我曾质疑过的七个基本假设](articles/20-seven-basic-assumptions.md)
+21. [把好奇留在桌上：45 个值得继续探索的问题](articles/21-exploration-notebook.md)
+22. [身体还能恢复吗？从修复、衰老动力学到远期决策](articles/22-repair-resilience-and-decisions.md)
+23. [还没用完的好问题](articles/23-questions-still-open.md)
+24. [AI 锐评鲜唯佳，鲜唯佳锐评 AI](articles/24-ai-roasts-weijia.md)
+25. [人和 AI 一起做，会比各自做得更好吗？](articles/25-human-ai-division-of-work.md)
+26. [Swing 的微小时间差：把“松”拆成可以听见的变量](articles/26-swing-is-not-random-timing.md)
+27. [再问一次：把 AI 的错误变成测试](articles/27-ai-correction-probes.md)
+28. [计算机与人脑 现代续篇](articles/28-computer-and-brain-modern.md)
+29. [不必猜中，也能过好](articles/29-living-with-uncertainty.md)
+30. [健康的数学：把食、睡、动、连、闲放回同一个系统](articles/30-health-mathematics.md)
+31. [苹果说我的App不够独特：做出来，为什么还不够？](articles/31-made-but-why-choose-it.md)
+32. [我想把聊天变成作品，但不是把所有人变成素材](articles/32-chats-and-boundaries.md)
+33. [信源消失以后，我才开始问：饭宝的优势究竟属于谁？](articles/33-fanbao-without-the-source.md)
+34. [如果每件好事都要做，我的一天还装得下吗？](articles/34-a-day-has-room-for-what.md)
+35. [我想找的不是一座长寿城市，而是下周还能见到你](articles/35-see-you-next-week.md)
+36. [让 AI 识别证据边界的两项研究提案](articles/36-ai-evidence-boundaries.md)
+37. [从猜中一次到经得起下一次](articles/37-from-prediction-to-validation.md)
+38. [AI怎样帮助人真正理解](articles/38-ai-understanding.md)
+39. [宁德时代的底部，能不能用更少的假设来判断？](articles/39-catl-cycle-bottom.md)
+40. [我们没有找到比特币的底部时钟](articles/40-bitcoin-bottom.md)
+41. [底，在哪里？成都住宅周期的四次追问](articles/41-chengdu-housing-bottom.md)
+42. [Alpha 藏在哪里？](articles/42-alpha.md)
+43. [医院门口](articles/43-hospital-door.md)
+44. [第二步还不知道](articles/44-second-step.md)
+45. [在答案到来之前](articles/45-before-the-answers.md)
+46. [愿你活到不再需要我](articles/46-no-longer-need-me.md)
+47. [一代版本一代神，因子凭什么能活下来？](articles/47-factors.md)
+48. [Hayes 说底部也许已过，周期时钟说的是同一个底吗？](articles/48-hayes-vs-clock.md)
+49. [比特币周期与时间窗，一次看懂](articles/49-guide.md)
+50. [引擎进去了，用户没进去](articles/50-engine-and-entrance.md)
+51. [总分更高，每一项都更好吗？](articles/51-compare-the-conditions.md)
+52. [赚了多少，先把怎么算说清楚](articles/52-returns-and-evidence.md)
