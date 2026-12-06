@@ -1,6 +1,6 @@
 # 带着一个问题来，挑一件作品试试
 
-鲜唯佳 · Weijia Xian ｜ [WEIJIA LAB](https://weijia-lab.com/) ｜ 2026-12-06
+鲜唯佳 · Weijia Xian ｜ [WEIJIA LAB](https://weijia-lab.com/) ｜ [在官网阅读](https://weijia-lab.com/experiments/field-guide/) ｜ 2026-12-06
 
 鲜唯佳的八件可动手体验的作品。两人合解棋谜、八分钟听辨摇摆节奏、用反例检查 AI 回答，或复算月报里看不见的回撤。
 

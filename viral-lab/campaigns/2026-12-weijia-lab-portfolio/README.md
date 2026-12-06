@@ -80,3 +80,5 @@ Planned review: 2026-12-13. Compare platform exposure and interactions with actu
 ## 2026-12-06 · 按问题发现作品
 
 [八个问题与作品入口](../../../field-notes/choose-a-project/README.md)覆盖合作棋谜、听辨、AI 纠错和可复算的回撤等作品。检索基线取自发布前的三条不带作者或作品名的中文查询，每条保存同一网页搜索工具返回的前五项。三个结果列表均未出现官网或作者项目仓库。样本仅反映本次网页检索；AI 助手的实际引用与读者访问量需另行观测。[查看完整查询与 15 个结果网址](search-baseline-20261206.csv)。
+
+[官网发布页](https://weijia-lab.com/experiments/field-guide/)已从独立浏览器打开。官网首页、实验目录和 sitemap 都已包含该地址。页面及 JSON 数据各返回 HTTP 200。按当前 robots.txt 检查，OAI-SearchBot、Googlebot、Bingbot、PerplexityBot 均可抓取此路径。IndexNow 请求包含新页面和实验目录，返回 HTTP 200；收录和实际引用仍待观测。
