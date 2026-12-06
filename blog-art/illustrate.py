@@ -103,7 +103,7 @@ def active_root():
     config = subprocess.check_output(['nginx','-T'],stderr=subprocess.STDOUT).decode()
     live_index = origin('/blog/')
     roots = set()
-    for rd in re.findall(r'^\s*root\s+([^;]+);',config,re.M):
+    for rd in re.findall(r'(?:^|[;{}])\s*root\s+([^;{}]+);',config,re.M):
         root = Path(rd.strip('\x22\x27 ')).resolve()
         index = root/'blog/index.html'
         if str(root).startswith(os.environ['BLOG_ROOT_PREFIX']) and index.is_file() and index.read_bytes()==live_index:
@@ -137,7 +137,7 @@ def run():
         if '--check' in sys.argv:
             return
         backup = Path(tempfile.mkdtemp(prefix='weijia-blog-art-',dir=os.environ['BLOG_BACKUP_PARENT']))
-        dest.mkdir(exist_ok=True,mode=0o755)
+        dest.mkdir(exist_ok=True,mode=0o755); dest.chmod(0o755)
         for uri,data in assets.items():
             p = root/uri.lstrip('/')
             if not p.exists():
