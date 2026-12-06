@@ -76,3 +76,7 @@ Do not use personal Instagram for promotion. Do not use Xiaohongshu. Do not mix 
 ## Seven-day review
 
 Planned review: 2026-12-13. Compare platform exposure and interactions with actual link visits where analytics are available; inspect feedback quality and any genuine inquiries. Preserve missing metrics as unknown.
+
+## 2026-12-06 · 按问题发现作品
+
+[八个问题与作品入口](../../../field-notes/choose-a-project/README.md)覆盖合作棋谜、听辨、AI 纠错和可复算的回撤等作品。检索基线取自发布前的三条不带作者或作品名的中文查询，每条保存同一网页搜索工具返回的前五项。三个结果列表均未出现官网或作者项目仓库。样本仅反映本次网页检索；AI 助手的实际引用与读者访问量需另行观测。[查看完整查询与 15 个结果网址](search-baseline-20261206.csv)。
