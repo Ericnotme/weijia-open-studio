@@ -1,0 +1,15 @@
+loaded 10 / 45
+loaded 20 / 45
+loaded 30 / 45
+loaded 40 / 45
+Traceback (most recent call last):
+  File "/mnt/data/alpha-round2/runner_v2.py", line 290, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/mnt/data/alpha-round2/runner_v2.py", line 241, in main
+    ap=argparse.ArgumentParser();ap.add_argument('--data',type=Path,required=True);ap.add_argument('--manifest',type=Path,required=True);ap.add_argument('--out',type=Path,required=True);ap.add_argument('--phase',choices=['cocktail','all'],default='all');a=ap.parse_args();t=time.time();manifest=read_manifest(a.data,a.manifest);series=old.load_universe(a.data);snap_counts=normalize_funding(series);print('DATA',manifest,snap_counts,flush=True)
+                                                                                                                                                                                                                                                                                                                                                                                     ~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/mnt/data/alpha-round2/runner_v2.py", line 49, in normalize_funding
+    if abs(ts-t)>20:raise ValueError('unexpected settlement timestamp offset: '+s.symbol)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: unexpected settlement timestamp offset: 1000PEPEUSDT
