@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light">
+  <title>Clock · 三年锁 | Holdfast</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 40 40" aria-hidden="true" width="36" height="36">
+      <circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M20 3 A17 17 0 0 1 37 20" fill="none" stroke="#c94d24" stroke-width="5"/>
+      <path d="M20 9 V20 L28 25" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      <circle cx="20" cy="20" r="2.7" fill="currentColor"/>
+    </svg>
+    <strong>Clock</strong><span>三年锁</span>
+  </div>
+  <nav aria-label="页面导航"><a href="#reserve">现金流</a><a href="#replay">历史回放</a><a href="#test">链上验证</a></nav>
+  <span class="status">离线演练 · 无主网</span>
+</header>
+<main>
+  <section id="reserve">
+    <div class="kicker">01　/　HOLDFAST</div>
+    <h1>锁住三年，生活费还够吗？</h1>
+    <p class="lead">先把日常开支和应急金留在锁外。这里用假设金额演练，不连接钱包，不接收比特币。</p>
+    <div class="workspace">
+      <form id="scenario" autocomplete="off">
+        <div class="subhead"><h2>现金流假设 <small>元</small></h2><button type="reset">重置示例</button></div>
+        <label>可支配现金<input type="number" id="total" value="100000" min="0" max="1000000000" step="1" required inputmode="numeric"></label>
+        <label>单笔锁定金额<input type="number" id="lock" value="50000" min="0" max="1000000000" step="1" required inputmode="numeric"></label>
+        <label>每月净现金缺口<input type="number" id="burn" value="1200" min="0" max="1000000000" step="1" required inputmode="numeric"></label>
+        <label>第 12 月突发支出<input type="number" id="shock" value="10000" min="0" max="1000000000" step="1" required inputmode="numeric"></label>
+        <label class="range">假设比特币跌幅 <output id="pct" for="drop">60%</output>
+          <input type="range" id="drop" min="0" max="100" step="1" value="60" aria-label="假设比特币跌幅百分比">
+        </label>
+        <p class="muted">净现金缺口指每月开支超过稳定收入的部分。有结余时填 0，演练不计未来新增储蓄或利息。</p>
+      </form>
+      <div class="projection">
+        <div id="notice" role="alert" hidden></div>
+        <div id="cashResult">
+          <div class="subhead"><h2>第 36 个月的可用现金</h2><span class="micro">36 MONTHS</span></div>
+          <div aria-live="polite">
+            <strong id="net" class="large"></strong>
+            <p id="verdict"></p>
+          </div>
+          <div id="cashGraph" class="plot"></div>
+          <div class="footline"><span>锁定部分跌后账面价值 <b id="residual"></b></span><span>可用于应急 <b>¥0</b></span></div>
+          <p id="limit" class="muted"></p>
+        </div>
+      </div>
+    </div>
+    <div class="policy">
+      <div class="subhead"><h2>三年后的签名权</h2><label class="check"><input type="checkbox" id="buddy"> 加入 90 天同伴共签期</label></div>
+      <ol id="timeline"></ol>
+      <p class="muted" id="rule"></p>
+      <p id="peerRisk" hidden role="status"></p>
+      <p class="muted">日期按今天 UTC 建单估算。锁定至日历三周年，闰日顺延至 3 月 1 日。晚入金会缩短实际锁期。链上最近 11 个区块的时间中位数（MTP）须严格超过相应时点，届时仍需签名，不会自动卖出。</p>
+    </div>
+  </section>
+
+  <section id="replay">
+    <div class="kicker">02　/　REPLAY</div>
+    <h2 class="title">如果当时跌了四成就卖掉？</h2>
+    <p class="lead">回看 7 轮极度恐惧行情。固定持有 1,095 天，与首次日收盘较买价下跌至少 40% 后次日开盘卖出、此后一直持有零息现金作对照。</p>
+    <div id="history">
+      <div class="selection">
+        <label>入场日 <select id="episode" aria-label="选择入场日期"></select></label>
+        <span id="entry"></span>
+      </div>
+      <div class="metrics" aria-live="polite">
+        <div>持有至期末<strong id="end"></strong></div><div>模拟止损策略<strong id="sell"></strong></div><div>盘中最深浮亏<strong id="worst"></strong></div>
+      </div>
+      <div id="historyGraph" class="plot"></div>
+      <div class="legend"><span>持有收益率</span><span id="lineExit">卖出后现金收益率</span><span>盘中低点</span></div>
+      <p id="example"></p>
+      <p class="muted">曲线按每 7 天收盘采样，并补入关键日期。空心点为日内最低价，虚线从假设成交价起算。研究窗口固定为 1,095 天，与日历三周年可能相差一天。</p>
+    </div>
+    <p class="muted">数据来自 <a href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" rel="noopener noreferrer">Alternative.me 恐惧与贪婪指数</a> 与 <a href="https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-candles" target="_blank" rel="noopener noreferrer">Coinbase Exchange BTC-USD 日线</a>。2018-02-01 至 2026-12-10，按 UTC 收盘价计算，未计税费或滑点。</p>
+    <details><summary>筛选规则与局限</summary>
+      <p>取指数 ≤10 的首日及距前一次达标超过 30 天的达标日。首轮缺少完整的前 30 天记录。12 轮信号中有 5 轮尚未满期，只展示其余 7 轮。最后一天收盘才触发时不再卖出。</p>
+      <p>7 轮都集中在 2018 至 2022 年入场，持有区间重叠。同期所有有指数且满期的入场日中，2,130 / 2,137 个持满 1,095 天也会盈利。这些案例无法证明时间锁带来额外收益。持有人也可能需要应急用钱，或卖出后重新入场。</p>
+    </details>
+  </section>
+
+  <section id="test">
+    <div class="kicker">03　/　REGTEST</div>
+    <h2 class="title">让节点检查这把锁</h2>
+    <p class="lead">本机测试用新签名把交易时间改成 0，节点仍会拒绝提前花费。到期后，分别验证单签、双签和同伴失联后的取回。</p>
+    <p class="lead">在本机的隔离测试链上，用无价值的测试币复现提前花费与到期花费。在项目目录运行以下命令，需预先将 Bitcoin Core 31.3 的 bitcoind 和 bitcoin-cli 加入 PATH。</p>
+    <pre><code>python3 demo.py</code></pre>
+    <p>详见项目 <a href="README.md">README.md</a>。钱包原型仅面向 regtest 与 Signet，未经独立安全审计，不支持主网。请勿输入真实助记词或向测试地址转入真实资产。</p>
+  </section>
+</main>
+<footer><span>CLOCK　/　HOLDFAST</span><span>本页不会保存输入，刷新后恢复示例。</span></footer>
+<script src="research/research.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>

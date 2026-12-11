@@ -1,0 +1,14 @@
+{
+  "tested_on_utc": "2026-12-11",
+  "version": "0.1",
+  "python": "3.12.16",
+  "bitcoin_core": "31.3.0",
+  "regtest_end_to_end": "passed",
+  "unit_tests": 10,
+  "cli_integration_tests": 1,
+  "research_tests": 3,
+  "browser_smoke": "passed",
+  "public_signet_end_to_end": "not tested",
+  "mainnet": "unsupported",
+  "independent_security_audit": false
+}

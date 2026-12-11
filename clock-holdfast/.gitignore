@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.psbt
+*.b64
+*.bak
+*.dat
+*.sqlite*
+*.json
+.env*
+.DS_Store
+Clock-Holdfast.html
+!EXPORT-VALIDATION.json
