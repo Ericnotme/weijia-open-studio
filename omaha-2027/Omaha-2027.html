@@ -1,0 +1,1375 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omaha 2027 · 公开选股实验</title>
+<style>
+:root{--bg:#f2f1e9;--paper:#fffef9;--ink:#142e2b;--teal:#026154;--lime:#d5f4a1;--line:#cdd8ce;--soft:#52665f;--rust:#963d21;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.65 system-ui,"PingFang SC","Microsoft Yahei",sans-serif;color:var(--ink)}main,header,footer{max-width:1120px;margin:auto;padding:0 28px}header,nav,.flex,.ticker,.pair{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{height:76px}.brand,.tiny,small,.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}.brand{letter-spacing:1.8px;font-weight:800;font-size:16px;display:flex;gap:12px;align-items:center}.tiny,small{font-size:12px;letter-spacing:.5px;font-weight:600}a{color:var(--teal);text-underline-offset:4px}nav a{font-size:14px;text-decoration:none;padding:5px 3px}nav{gap:20px}section{margin-bottom:22px;padding:28px;background:var(--paper);border:1px solid var(--line);border-radius:18px}h1,h2,h3,p{margin:0}p{margin:8px 0 14px;color:var(--soft)}h2{font-size:22px;line-height:1.35;letter-spacing:-.65px}h3{font-size:16px}.hero{background:#0b3933;color:#fffef8;border:0;position:relative;overflow:hidden;padding:36px}.hero p{color:#d1e6de;margin:10px 0 25px}.hero .tiny{color:var(--lime)}.hero h1{font-size:clamp(24px,4.5vw,50px);letter-spacing:-1px;line-height:1.24;max-width:740px;margin-top:16px}.hero:after{content:"";position:absolute;right:-95px;top:-113px;width:385px;height:385px;border:1px solid #92ccb549;border-radius:50%;box-shadow:0 0 0 38px #0b3933,0 0 0 39px #92ccb533,0 0 0 75px #0b3933,0 0 0 76px #92ccb524;pointer-events:none}.hero>*{position:relative;z-index:1}.tag{border:1px solid #a9cfc883;border-radius:30px;padding:5px 12px;font-size:13px;background:#123f37}.four{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.ticker{padding:15px 16px 13px;background:#184c43;border:1px solid #c7fff136;border-radius:12px;gap:3px}.ticker b{font:700 24px var(--mono)}.ticker span{color:var(--lime);font:600 16px var(--mono)}.ticker small{width:100%;color:#dceee5;font-weight:400;font-family:inherit;font-size:14px}.eyebrow{font:700 12px var(--mono);color:var(--teal);letter-spacing:1px;margin-bottom:8px}.board{margin-top:20px}.stat{border-left:2px solid var(--line);padding:0 14px;display:grid;gap:4px}.stat:first-child{border-color:var(--teal)}.stat strong{font:600 25px var(--mono)}.stat span{font-size:13px;color:var(--soft)}.track{background:#dae5dd;border-radius:999px;height:6px;position:relative;overflow:hidden}.fill{background:var(--teal);height:100%;border-radius:999px}.sub{font-size:13px;color:var(--soft)}.neutral{color:var(--soft)}.good{color:var(--teal)}.warn{color:var(--rust)}.toggle{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0}button,select,input{font:inherit;color:inherit}button,select{border:1px solid #c4d3c7;padding:8px 14px;background:#fafbf6;border-radius:8px;cursor:pointer}button:hover,a:hover{color:#8a4a19}button.on,button.primary{background:var(--teal);border-color:var(--teal);color:white}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #bf7825;outline-offset:2px}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums}th,td{padding:11px 10px;border-bottom:1px solid #e0e6de}th{color:var(--soft);font-size:13px;font-weight:500}td:first-child,th:first-child{text-align:left}tbody tr:last-child td{border:0}tr.top{background:#edf6e5}td.hi{font-weight:750;color:var(--teal)}.num{text-align:right}.panel{display:grid;grid-template-columns:1.4fr 1fr;gap:22px}.panel>*{min-width:0}.sim{background:#f1f5eb;padding:18px;border-radius:13px}.sim p{font-size:14px}.sim input{width:110px;padding:6px 9px;border:1px solid var(--line);border-radius:6px;background:white;font-family:var(--mono)}.sim select{padding:6px 8px}.sim .toggle{margin:10px 0}.sim button{padding:6px 9px;font-size:13px;background:var(--paper)}.out{font-weight:700;color:var(--teal);font-size:17px}.bar{display:flex;align-items:center;justify-content:end;gap:7px}.bar .track{width:50px}.cell{border:1px solid var(--line);padding:12px;border-radius:10px;min-width:0}.cell>select{width:100%;margin-top:8px;background:white}.cell span{font-size:13px;color:var(--soft)}details{border-top:1px solid var(--line);padding:11px 0}summary{cursor:pointer;font-weight:600}summary::marker{color:var(--teal)}details p{font-size:14px}footer{padding-bottom:38px;overflow-wrap:anywhere;color:var(--soft);font-size:12px}.proof{overflow-wrap:anywhere;color:var(--soft);font:12px/1.8 var(--mono)}#detail{margin-top:12px}#chart{margin:12px 0}#chart svg{max-width:100%;width:100%;display:block}.bad{color:var(--rust)}#summary{padding:10px 0 0}.notice{border-left:3px solid #91ab81;padding:4px 12px;font-size:14px}.hidden{display:none}
+@media(max-width:840px){.panel{grid-template-columns:1fr}.four{grid-template-columns:1fr 1fr;gap:12px}.hero:after{opacity:.36}.hero h1{max-width:95%}header{height:auto;padding-top:15px;padding-bottom:15px}.stat strong{font-size:23px}.hero{padding:24px}}
+@media(max-width:540px){body{font-size:14px}main,header,footer{padding-left:12px;padding-right:12px}section,.hero{padding:18px 15px;border-radius:13px;margin-bottom:14px}.hero h1{font-size:28px;margin-top:21px}.ticker{padding:11px 9px}.ticker b{font-size:19px}.ticker span{font-size:13px}.ticker small{font-size:12px}.four{gap:7px}.board{row-gap:18px}.hero p{font-size:14px;margin-bottom:15px}h2{font-size:20px}.tiny{letter-spacing:0;font-size:11px}.tag{font-size:11px}.toggle{gap:5px}.toggle button{padding:7px;font-size:13px}.brand{font-size:15px}nav{gap:12px}nav a{font-size:12px}th,td{font-size:12px;padding:10px 6px}.sub{font-size:12px}.bar .track{display:none}.sim{padding:14px}.panel{gap:12px}.stat{padding:0 8px}.stat strong{font-size:20px}.stat span{font-size:12px}.stat b{font-size:14px}.cell{padding:10px}.proof{font-size:11px}.hero .flex{gap:5px}.hero:after{display:none}}
+</style>
+<header><div class="brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#086153" stroke-width="5"/><path d="M6 25L25 6" stroke="#086153" stroke-width="4"/></svg>OMAHA <span class="neutral">/ 27</span></div><nav><a href="#score">计分簿</a><a href="#lab">选股实验</a><a href="#play">我来选</a></nav></header>
+<main>
+<section class="hero"><div class="flex"><span class="tiny">PROJECT OMAHA　/　2027</span><span id="state" class="tag">规则已锁定</span></div>
+<h1>四家公司，<wbr><span style="white-space:nowrap">能跑赢伯克希尔吗？</span></h1><p>每组最多选一家。删去任意一年仍得第一，才能独占这组的份额。<br>2027 年只做模拟，全年不换股。</p><div id="picks" class="four"></div></section>
+<section id="score"><div class="flex"><div><div class="eyebrow">01　/　SCOREBOARD</div><h2>三条线都要超过</h2></div><span class="sub" id="dateLabel"></span></div>
+<div class="four board" id="board"></div>
+<div id="chart"></div><p class="sub" id="summary"></p>
+<div class="flex sub"><span>2027.01.04　美股收盘建仓</span><span>2027.12.31　收盘结算</span></div><div class="track" style="margin:9px 0 12px"><div class="fill" id="progress"></div></div>
+<div id="past"></div><div class="sub">美元累计净回报，统一扣建仓费 0.10%。股息和拆股按复权收盘价处理。月末观察，期末按市值计。</div></section>
+<section id="lab"><div class="eyebrow">02　/　SELECTION LAB</div><h2>把一年的数据拿掉，谁还能第一？</h2>
+<p>按组内相对排名计分。自由现金流收益率占 50 分，现金流利润率占 30 分，每股收入增速占 20 分。得分不代表上涨概率。</p>
+<div class="toggle" id="groups"></div>
+<div class="panel"><div><div class="scroll" id="matrix"></div><div class="sub" id="explain"></div>
+<div id="detail"></div></div>
+<div class="sim"><h3>改一处价格，看选择会不会变</h3><p>模拟修改 2026 年 11 月 30 日的参考收盘价。不会改动公开组合。</p><div class="pair"><select id="sym" aria-label="模拟证券"></select><label>$ <input aria-label="输入美元股价" type="number" min="0.01" step="0.01" id="px"></label></div>
+<div class="toggle"><button id="shock">试试 $295.59</button><button id="reset">恢复原价</button></div>
+<div class="out" id="decision" aria-live="polite"></div><p id="why"></p><div class="notice" id="insight"></div></div></div>
+<details style="margin-top:17px"><summary>查看本组原始财报、报价和数据口径</summary><div id="source"></div></details></section>
+<section id="play"><div class="eyebrow">03　/　YOUR FOUR</div><h2>你来选，四组共 81 种组合</h2><p>每组挑一家，各占 25%。导出选择，在最新月报中导入就能对分。文件留在你的设备上，无公开时间认证。</p><div id="chooser" class="four"></div>
+<div class="flex" style="margin-top:16px"><span id="match" class="sub" aria-live="polite"></span><div class="flex"><input type="file" accept=".json" id="ownFile" hidden><button id="import">导入组合 ↑</button><button class="primary" id="export">导出我的组合 ↓</button></div></div></section>
+<section><div class="eyebrow">04　/　AUDIT</div><h2>怎样才算输？</h2>
+<p>只要年末净回报没有同时超过三条基准，就记未通过。行情缺失时暂停计分。单年结果不能证明长期能力。伯克希尔自 2026 年起由 Greg Abel 出任 CEO，公司股价也无法代表巴菲特个人的投资水平。</p>
+<details><summary>与上一版、去掉估值的版本相比</summary>
+<p>原版 2027 预测将伯克希尔与含息标普指数各配一半，与两个对照必然打平。保留在独立账本。新版不看价格时会把 GOOGL 换成 MSFT。取消删年检验则仍持相同四只，因此本期无法识别删年规则的收益贡献。</p></details>
+<details><summary>已知局限和锁定记录</summary><p>样本来自主观挑选的 12 家大型美国公司。财报有滞后，部分公司财年不同。四个集中持仓可能大幅落后。仓位只用于公开模拟，不能作为个人投资建议。</p><div class="proof" id="hash"></div></details>
+<div class="flex sub"><a id="protocol" target="_blank" rel="noopener">查看预注册规则 ↗</a><a id="git" target="_blank" rel="noopener">GitHub 代码与计分簿 ↗</a></div>
+</section></main><footer>OMAHA 27.1 · 只读离线快照。新成绩以公开仓库中的最新计分簿为准。</footer>
+<script type="application/json" id="dataset">{
+  "firms": {
+    "AAPL": {
+      "company": "Apple Inc.",
+      "group": "平台与软件",
+      "notes": "财年止于 2023-09-30、2024-09-28、2025-09-27。稀释加权平均股数由千股除以 1000 换算为百万股。",
+      "price": 354,
+      "price_source": "https://stockanalysis.com/stocks/aapl/history/",
+      "rows": [
+        {
+          "capex": 10959,
+          "cfo": 110543,
+          "diluted_m": 15812.547,
+          "revenue": 383285,
+          "year": 2023
+        },
+        {
+          "capex": 9447,
+          "cfo": 118254,
+          "diluted_m": 15408.095,
+          "revenue": 391035,
+          "year": 2024
+        },
+        {
+          "capex": 12715,
+          "cfo": 111482,
+          "diluted_m": 15004.697,
+          "revenue": 416161,
+          "year": 2025
+        }
+      ],
+      "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+      "ticker": "AAPL"
+    },
+    "ABBV": {
+      "company": "AbbVie Inc.",
+      "group": "医药健康",
+      "notes": "2025 Form 10-K，合并利润表及现金流量表。资本支出仅取购置固定资产，未含公司收购或其他投资。",
+      "price": 291.1,
+      "price_source": "https://stockanalysis.com/stocks/abbv/history/",
+      "rows": [
+        {
+          "capex": 777,
+          "cfo": 22839,
+          "diluted_m": 1773,
+          "revenue": 54318,
+          "year": 2023
+        },
+        {
+          "capex": 974,
+          "cfo": 18806,
+          "diluted_m": 1773,
+          "revenue": 56334,
+          "year": 2024
+        },
+        {
+          "capex": 1214,
+          "cfo": 19030,
+          "diluted_m": 1773,
+          "revenue": 61160,
+          "year": 2025
+        }
+      ],
+      "source": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000008/abbv-20251231.htm",
+      "ticker": "ABBV"
+    },
+    "AMD": {
+      "company": "Advanced Micro Devices, Inc.",
+      "group": "半导体",
+      "notes": "财年截至 2023-12-30、2024-12-28、2025-12-27。现金流采用持续经营口径。2025 年另列终止经营的经营现金流 1,216 和设备购置 38，均剔除。",
+      "price": 427.78,
+      "price_source": "https://stockanalysis.com/stocks/amd/history/",
+      "rows": [
+        {
+          "capex": 546,
+          "cfo": 1667,
+          "diluted_m": 1625,
+          "revenue": 22680,
+          "year": 2023
+        },
+        {
+          "capex": 636,
+          "cfo": 3041,
+          "diluted_m": 1637,
+          "revenue": 25785,
+          "year": 2024
+        },
+        {
+          "capex": 974,
+          "cfo": 6493,
+          "diluted_m": 1636,
+          "revenue": 34639,
+          "year": 2025
+        }
+      ],
+      "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+      "ticker": "AMD"
+    },
+    "COST": {
+      "company": "Costco Wholesale Corporation",
+      "group": "日常消费",
+      "notes": "财年分别截至 2023-09-03、2024-09-01、2025-08-31。2023 财年有 53 周，后两年各 52 周。总收入含会员费，稀释加权平均股数由千股换算为百万股。",
+      "price": 1079.73,
+      "price_source": "https://stockanalysis.com/stocks/cost/history/",
+      "rows": [
+        {
+          "capex": 4323,
+          "cfo": 11068,
+          "diluted_m": 444.452,
+          "revenue": 242290,
+          "year": 2023
+        },
+        {
+          "capex": 4710,
+          "cfo": 11339,
+          "diluted_m": 444.759,
+          "revenue": 254453,
+          "year": 2024
+        },
+        {
+          "capex": 5498,
+          "cfo": 13335,
+          "diluted_m": 444.803,
+          "revenue": 275235,
+          "year": 2025
+        }
+      ],
+      "source": "https://www.sec.gov/Archives/edgar/data/909832/000090983225000101/cost-20250831.htm",
+      "ticker": "COST"
+    },
+    "GOOGL": {
+      "company": "Alphabet Inc.",
+      "group": "平台与软件",
+      "notes": "12 月 31 日止财年。使用合并口径，稀释股数取附注 12 的三类股票合计列，避免把 B 类股重复计入。",
+      "price": 295.16,
+      "price_source": "https://stockanalysis.com/stocks/googl/history/",
+      "rows": [
+        {
+          "capex": 32251,
+          "cfo": 101746,
+          "diluted_m": 12722,
+          "revenue": 307394,
+          "year": 2023
+        },
+        {
+          "capex": 52535,
+          "cfo": 125299,
+          "diluted_m": 12447,
+          "revenue": 350018,
+          "year": 2024
+        },
+        {
+          "capex": 91447,
+          "cfo": 164713,
+          "diluted_m": 12230,
+          "revenue": 402836,
+          "year": 2025
+        }
+      ],
+      "source": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+      "ticker": "GOOGL"
+    },
+    "JNJ": {
+      "company": "Johnson & Johnson",
+      "group": "医药健康",
+      "notes": "2025 Form 10-K，合并利润表、现金流量表及附注 21。2023 年营收为持续经营口径，现金流量表未剔除已终止经营的 Kenvue 业务，现金流利润率和跨年增速存在口径差异。资本支出取购建固定资产，不抵减处置收入。",
+      "price": 270.96,
+      "price_source": "https://stockanalysis.com/stocks/jnj/history/",
+      "rows": [
+        {
+          "capex": 4543,
+          "cfo": 22791,
+          "diluted_m": 2560.4,
+          "revenue": 85159,
+          "year": 2023
+        },
+        {
+          "capex": 4424,
+          "cfo": 24266,
+          "diluted_m": 2429.4,
+          "revenue": 88821,
+          "year": 2024
+        },
+        {
+          "capex": 4832,
+          "cfo": 24530,
+          "diluted_m": 2429.4,
+          "revenue": 94193,
+          "year": 2025
+        }
+      ],
+      "source": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000016/jnj-20251228.htm",
+      "ticker": "JNJ"
+    },
+    "KO": {
+      "company": "The Coca-Cola Company",
+      "group": "日常消费",
+      "notes": "财年截至 12 月 31 日。使用净营业收入和原报表经营现金流，保留 2024 年向美国国税局支付的约 60 亿美元税务诉讼保证金、2025 年 fairlife 里程碑款中约 61 亿美元的经营现金流出。资本开支只取购建固定资产现金支出。",
+      "price": 95.94,
+      "price_source": "https://stockanalysis.com/stocks/ko/history/",
+      "rows": [
+        {
+          "capex": 1852,
+          "cfo": 11599,
+          "diluted_m": 4339,
+          "revenue": 45754,
+          "year": 2023
+        },
+        {
+          "capex": 2064,
+          "cfo": 6805,
+          "diluted_m": 4320,
+          "revenue": 47061,
+          "year": 2024
+        },
+        {
+          "capex": 2112,
+          "cfo": 7408,
+          "diluted_m": 4313,
+          "revenue": 47941,
+          "year": 2025
+        }
+      ],
+      "source": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm",
+      "ticker": "KO"
+    },
+    "LLY": {
+      "company": "Eli Lilly and Company",
+      "group": "医药健康",
+      "notes": "2025 Form 10-K，合并经营报表及现金流量表。资本支出取购置固定资产，另列的在研项目购入支出和企业收购支出未计入。",
+      "price": 1394.32,
+      "price_source": "https://stockanalysis.com/stocks/lly/history/",
+      "rows": [
+        {
+          "capex": 3448,
+          "cfo": 4240,
+          "diluted_m": 903.3,
+          "revenue": 34124,
+          "year": 2023
+        },
+        {
+          "capex": 5058,
+          "cfo": 8818,
+          "diluted_m": 904.1,
+          "revenue": 45043,
+          "year": 2024
+        },
+        {
+          "capex": 7841,
+          "cfo": 16813,
+          "diluted_m": 899.3,
+          "revenue": 65179,
+          "year": 2025
+        }
+      ],
+      "source": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000013/lly-20251231.htm",
+      "ticker": "LLY"
+    },
+    "MSFT": {
+      "company": "Microsoft Corporation",
+      "group": "平台与软件",
+      "notes": "6 月 30 日止财年。按现金流量表的 Additions to property and equipment 取正值，股数为稀释加权平均数（百万股）。",
+      "price": 487.2,
+      "price_source": "https://stockanalysis.com/stocks/msft/history/",
+      "rows": [
+        {
+          "capex": 28107,
+          "cfo": 87582,
+          "diluted_m": 7472,
+          "revenue": 211915,
+          "year": 2023
+        },
+        {
+          "capex": 44477,
+          "cfo": 118548,
+          "diluted_m": 7469,
+          "revenue": 245122,
+          "year": 2024
+        },
+        {
+          "capex": 64551,
+          "cfo": 136162,
+          "diluted_m": 7465,
+          "revenue": 281724,
+          "year": 2025
+        }
+      ],
+      "source": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+      "ticker": "MSFT"
+    },
+    "NVDA": {
+      "company": "NVIDIA Corporation",
+      "group": "半导体",
+      "notes": "2023、2024、2025 分别对应该公司截至 2024-01-28、2025-01-26、2026-01-25 的财年，沿用 FY2026 报表拆股后稀释股数。投资现金流合并披露设备和无形资产购置，未含 Groq 单列付款、收购或融资还本。",
+      "price": 152.55,
+      "price_source": "https://stockanalysis.com/stocks/nvda/history/",
+      "rows": [
+        {
+          "capex": 1069,
+          "cfo": 28090,
+          "diluted_m": 24940,
+          "revenue": 60922,
+          "year": 2023
+        },
+        {
+          "capex": 3236,
+          "cfo": 64089,
+          "diluted_m": 24804,
+          "revenue": 130497,
+          "year": 2024
+        },
+        {
+          "capex": 6042,
+          "cfo": 102718,
+          "diluted_m": 24514,
+          "revenue": 215938,
+          "year": 2025
+        }
+      ],
+      "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+      "ticker": "NVDA"
+    },
+    "PG": {
+      "company": "The Procter & Gamble Company",
+      "group": "日常消费",
+      "notes": "财年截至 6 月 30 日。收入取净销售额，稀释加权平均股数取每股收益附注，单位为百万股。",
+      "price": 172.96,
+      "price_source": "https://stockanalysis.com/stocks/pg/history/",
+      "rows": [
+        {
+          "capex": 3062,
+          "cfo": 16848,
+          "diluted_m": 2483.9,
+          "revenue": 82006,
+          "year": 2023
+        },
+        {
+          "capex": 3322,
+          "cfo": 19846,
+          "diluted_m": 2471.9,
+          "revenue": 84039,
+          "year": 2024
+        },
+        {
+          "capex": 3773,
+          "cfo": 17817,
+          "diluted_m": 2454.4,
+          "revenue": 84284,
+          "year": 2025
+        }
+      ],
+      "source": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm",
+      "ticker": "PG"
+    },
+    "TXN": {
+      "company": "Texas Instruments Incorporated",
+      "group": "半导体",
+      "notes": "12 月底结束的财年，资本开支按现金流量表总额。2025 年单列 CHIPS 法案补贴 335 未加回自由现金流。",
+      "price": 284.44,
+      "price_source": "https://stockanalysis.com/stocks/txn/history/",
+      "rows": [
+        {
+          "capex": 5071,
+          "cfo": 6420,
+          "diluted_m": 916,
+          "revenue": 17519,
+          "year": 2023
+        },
+        {
+          "capex": 4820,
+          "cfo": 6318,
+          "diluted_m": 919,
+          "revenue": 15641,
+          "year": 2024
+        },
+        {
+          "capex": 4550,
+          "cfo": 7153,
+          "diluted_m": 913,
+          "revenue": 17682,
+          "year": 2025
+        }
+      ],
+      "source": "https://www.sec.gov/Archives/edgar/data/97476/000009747626000059/txn-20251231.htm",
+      "ticker": "TXN"
+    }
+  },
+  "limits": {
+    "ABBV": 334.73,
+    "GOOGL": 295.59,
+    "NVDA": 529.26,
+    "PG": 311.28
+  },
+  "lock": "8023df87d09b5f62c161c01e9d2e800cd1286480bf90406eed69d40b2a7f25d5",
+  "model": {
+    "books": {
+      "BRK.B": {
+        "BRK.B": 1
+      },
+      "SPY": {
+        "SPY": 1
+      },
+      "equal": {
+        "AAPL": 0.08333333333333333,
+        "ABBV": 0.08333333333333333,
+        "AMD": 0.08333333333333333,
+        "COST": 0.08333333333333333,
+        "GOOGL": 0.08333333333333333,
+        "JNJ": 0.08333333333333333,
+        "KO": 0.08333333333333333,
+        "LLY": 0.08333333333333333,
+        "MSFT": 0.08333333333333333,
+        "NVDA": 0.08333333333333333,
+        "PG": 0.08333333333333333,
+        "TXN": 0.08333333333333333
+      },
+      "no_price": {
+        "AAPL": 0.0,
+        "ABBV": 0.25,
+        "AMD": 0.0,
+        "COST": 0.0,
+        "GOOGL": 0.0,
+        "JNJ": 0.0,
+        "KO": 0.0,
+        "LLY": 0.0,
+        "MSFT": 0.25,
+        "NVDA": 0.25,
+        "PG": 0.25,
+        "TXN": 0.0
+      },
+      "no_veto": {
+        "AAPL": 0.0,
+        "ABBV": 0.25,
+        "AMD": 0.0,
+        "COST": 0.0,
+        "GOOGL": 0.25,
+        "JNJ": 0.0,
+        "KO": 0.0,
+        "LLY": 0.0,
+        "MSFT": 0.0,
+        "NVDA": 0.25,
+        "PG": 0.25,
+        "TXN": 0.0
+      },
+      "omaha": {
+        "AAPL": 0.0,
+        "ABBV": 0.25,
+        "AMD": 0.0,
+        "COST": 0.0,
+        "GOOGL": 0.25,
+        "JNJ": 0.0,
+        "KO": 0.0,
+        "LLY": 0.0,
+        "MSFT": 0.0,
+        "NVDA": 0.25,
+        "PG": 0.25,
+        "TXN": 0.0
+      }
+    },
+    "entry_bps": 10,
+    "hashes": {
+      "PROTOCOL.md": "98ea9ff5380e10597b2ad7416338fb5c5f5c73331cd3159618f7342d29ae4247",
+      "engine.py": "ea98eaf008db3c8b3244fc3accfc13f5cb573b193d000301b99a3c8efd67c679",
+      "inputs.json": "f36261525a9ea16a59a4d5ce8c96aa213662d9d50760ed559ca466585d3f4494",
+      "ledger.py": "9bcdb8a701635d35ced44665d0fa90f4601fbadab26250476cf935944f6e2ce8",
+      "legacy/PROTOCOL.md": "ac84ba8d32693da7a0d18f39a2224992191704dd21b474326710a13109be7d20",
+      "legacy/data/annual.csv": "05717dea83c69189a3841a0653e7a4eef89bd8e5a78c05145fdcc067856edaa4",
+      "legacy/omaha.py": "1b61099735316e8d5ccbf93ee440014329666f66ff024db8acc0fb4a97ee8eb0",
+      "legacy/results/forecast_2027.json": "6f1872d03c988f5bd374c55ce8b179386b49db34c824483abda6cfa4afd16ff8",
+      "legacy/settle.py": "b5ed6a69b398175d8115e6a02799566dfb2e35d680c32d7aa73fc74d4616b119"
+    },
+    "races": [
+      {
+        "group": "平台与软件",
+        "pick": "GOOGL",
+        "scenarios": [
+          {
+            "drop": null,
+            "features": {
+              "AAPL": [
+                0.018777652347,
+                0.258466598126,
+                0.069687885487
+              ],
+              "GOOGL": [
+                0.019536488461,
+                0.205279962265,
+                0.167564579885
+              ],
+              "MSFT": [
+                0.018794294327,
+                0.279007871668,
+                0.15354515468
+              ]
+            },
+            "leaders": [
+              "GOOGL"
+            ],
+            "points": {
+              "AAPL": [
+                0.0,
+                15.0,
+                0.0
+              ],
+              "GOOGL": [
+                50.0,
+                0.0,
+                20.0
+              ],
+              "MSFT": [
+                25.0,
+                30.0,
+                10.0
+              ]
+            },
+            "score": {
+              "AAPL": 15.0,
+              "GOOGL": 70.0,
+              "MSFT": 65.0
+            }
+          },
+          {
+            "drop": 2023,
+            "features": {
+              "AAPL": [
+                0.01927130387,
+                0.257791343501,
+                0.092867384109
+              ],
+              "GOOGL": [
+                0.020051133797,
+                0.19488097712,
+                0.171321536567
+              ],
+              "MSFT": [
+                0.020022602949,
+                0.278184317706,
+                0.149937407769
+              ]
+            },
+            "leaders": [
+              "GOOGL"
+            ],
+            "points": {
+              "AAPL": [
+                0.0,
+                15.0,
+                0.0
+              ],
+              "GOOGL": [
+                50.0,
+                0.0,
+                20.0
+              ],
+              "MSFT": [
+                25.0,
+                30.0,
+                10.0
+              ]
+            },
+            "score": {
+              "AAPL": 15.0,
+              "GOOGL": 70.0,
+              "MSFT": 65.0
+            }
+          },
+          {
+            "drop": 2024,
+            "features": {
+              "AAPL": [
+                0.018192357554,
+                0.248572964817,
+                0.069687885487
+              ],
+              "GOOGL": [
+                0.019401787434,
+                0.203976717621,
+                0.167564579885
+              ],
+              "MSFT": [
+                0.01801376896,
+                0.267421738067,
+                0.15354515468
+              ]
+            },
+            "leaders": [
+              "GOOGL"
+            ],
+            "points": {
+              "AAPL": [
+                25.0,
+                15.0,
+                0.0
+              ],
+              "GOOGL": [
+                50.0,
+                0.0,
+                20.0
+              ],
+              "MSFT": [
+                0.0,
+                30.0,
+                10.0
+              ]
+            },
+            "score": {
+              "AAPL": 40.0,
+              "GOOGL": 70.0,
+              "MSFT": 40.0
+            }
+          },
+          {
+            "drop": 2025,
+            "features": {
+              "AAPL": [
+                0.018869295617,
+                0.269035486059,
+                0.047000019395
+              ],
+              "GOOGL": [
+                0.019156544151,
+                0.216982192055,
+                0.163819673459
+              ],
+              "MSFT": [
+                0.01834651107,
+                0.29141755923,
+                0.157164220326
+              ]
+            },
+            "leaders": [
+              "GOOGL"
+            ],
+            "points": {
+              "AAPL": [
+                25.0,
+                15.0,
+                0.0
+              ],
+              "GOOGL": [
+                50.0,
+                0.0,
+                20.0
+              ],
+              "MSFT": [
+                0.0,
+                30.0,
+                10.0
+              ]
+            },
+            "score": {
+              "AAPL": 40.0,
+              "GOOGL": 70.0,
+              "MSFT": 40.0
+            }
+          }
+        ],
+        "tickers": [
+          "MSFT",
+          "AAPL",
+          "GOOGL"
+        ]
+      },
+      {
+        "group": "半导体",
+        "pick": "NVDA",
+        "scenarios": [
+          {
+            "drop": null,
+            "features": {
+              "AMD": [
+                0.00431099235,
+                0.100675723151,
+                0.231675154231
+              ],
+              "NVDA": [
+                0.016345460924,
+                0.452518056683,
+                0.898972147275
+              ],
+              "TXN": [
+                0.006977195652,
+                0.106662631118,
+                0.006290528193
+              ]
+            },
+            "leaders": [
+              "NVDA"
+            ],
+            "points": {
+              "AMD": [
+                0.0,
+                0.0,
+                10.0
+              ],
+              "NVDA": [
+                50.0,
+                30.0,
+                20.0
+              ],
+              "TXN": [
+                25.0,
+                15.0,
+                0.0
+              ]
+            },
+            "score": {
+              "AMD": 10.0,
+              "NVDA": 100.0,
+              "TXN": 40.0
+            }
+          },
+          {
+            "drop": 2023,
+            "features": {
+              "AMD": [
+                0.005660179027,
+                0.126300180846,
+                0.344199068563
+              ],
+              "NVDA": [
+                0.020967092544,
+                0.457009907321,
+                0.674310835334
+              ],
+              "TXN": [
+                0.00787700951,
+                0.12149289068,
+                0.137919668398
+              ]
+            },
+            "leaders": [
+              "NVDA"
+            ],
+            "points": {
+              "AMD": [
+                0.0,
+                15.0,
+                10.0
+              ],
+              "NVDA": [
+                50.0,
+                30.0,
+                20.0
+              ],
+              "TXN": [
+                25.0,
+                0.0,
+                0.0
+              ]
+            },
+            "score": {
+              "AMD": 25.0,
+              "NVDA": 100.0,
+              "TXN": 25.0
+            }
+          },
+          {
+            "drop": 2024,
+            "features": {
+              "AMD": [
+                0.004749308098,
+                0.104377943849,
+                0.231675154231
+              ],
+              "NVDA": [
+                0.016477043246,
+                0.445618468351,
+                0.898972147275
+              ],
+              "TXN": [
+                0.007600456949,
+                0.112106982928,
+                0.006290528193
+              ]
+            },
+            "leaders": [
+              "NVDA"
+            ],
+            "points": {
+              "AMD": [
+                0.0,
+                0.0,
+                10.0
+              ],
+              "NVDA": [
+                50.0,
+                30.0,
+                20.0
+              ],
+              "TXN": [
+                25.0,
+                15.0,
+                0.0
+              ]
+            },
+            "score": {
+              "AMD": 10.0,
+              "NVDA": 100.0,
+              "TXN": 40.0
+            }
+          },
+          {
+            "drop": 2025,
+            "features": {
+              "AMD": [
+                0.002523489924,
+                0.071349044757,
+                0.128570701341
+              ],
+              "NVDA": [
+                0.011592246982,
+                0.454925794376,
+                1.15377882053
+              ],
+              "TXN": [
+                0.005454120496,
+                0.086388019745,
+                -0.110112378533
+              ]
+            },
+            "leaders": [
+              "NVDA"
+            ],
+            "points": {
+              "AMD": [
+                0.0,
+                0.0,
+                10.0
+              ],
+              "NVDA": [
+                50.0,
+                30.0,
+                20.0
+              ],
+              "TXN": [
+                25.0,
+                15.0,
+                0.0
+              ]
+            },
+            "score": {
+              "AMD": 10.0,
+              "NVDA": 100.0,
+              "TXN": 40.0
+            }
+          }
+        ],
+        "tickers": [
+          "NVDA",
+          "AMD",
+          "TXN"
+        ]
+      },
+      {
+        "group": "医药健康",
+        "pick": "ABBV",
+        "scenarios": [
+          {
+            "drop": null,
+            "features": {
+              "ABBV": [
+                0.037271672257,
+                0.338001946515,
+                0.061113532053
+              ],
+              "JNJ": [
+                0.028789778338,
+                0.215599485728,
+                0.079688395959
+              ],
+              "LLY": [
+                0.003588909675,
+                0.081445652924,
+                0.385120600021
+              ]
+            },
+            "leaders": [
+              "ABBV"
+            ],
+            "points": {
+              "ABBV": [
+                50.0,
+                30.0,
+                0.0
+              ],
+              "JNJ": [
+                25.0,
+                15.0,
+                10.0
+              ],
+              "LLY": [
+                0.0,
+                0.0,
+                20.0
+              ]
+            },
+            "score": {
+              "ABBV": 80.0,
+              "JNJ": 50.0,
+              "LLY": 20.0
+            }
+          },
+          {
+            "drop": 2023,
+            "features": {
+              "ABBV": [
+                0.034534584282,
+                0.303921068453,
+                0.085667625235
+              ],
+              "JNJ": [
+                0.030033258803,
+                0.216258468367,
+                0.060481192511
+              ],
+              "LLY": [
+                0.00506895135,
+                0.110563743717,
+                0.454763046776
+              ]
+            },
+            "leaders": [
+              "ABBV"
+            ],
+            "points": {
+              "ABBV": [
+                50.0,
+                30.0,
+                10.0
+              ],
+              "JNJ": [
+                25.0,
+                15.0,
+                0.0
+              ],
+              "LLY": [
+                0.0,
+                0.0,
+                20.0
+              ]
+            },
+            "score": {
+              "ABBV": 90.0,
+              "JNJ": 40.0,
+              "LLY": 20.0
+            }
+          },
+          {
+            "drop": 2024,
+            "features": {
+              "ABBV": [
+                0.038632466113,
+                0.348732603446,
+                0.061113532053
+              ],
+              "JNJ": [
+                0.028113349318,
+                0.211702670346,
+                0.079688395959
+              ],
+              "LLY": [
+                0.003892016763,
+                0.080430584486,
+                0.385120600021
+              ]
+            },
+            "leaders": [
+              "ABBV"
+            ],
+            "points": {
+              "ABBV": [
+                50.0,
+                30.0,
+                0.0
+              ],
+              "JNJ": [
+                25.0,
+                15.0,
+                10.0
+              ],
+              "LLY": [
+                0.0,
+                0.0,
+                20.0
+              ]
+            },
+            "score": {
+              "ABBV": 80.0,
+              "JNJ": 50.0,
+              "LLY": 20.0
+            }
+          },
+          {
+            "drop": 2025,
+            "features": {
+              "ABBV": [
+                0.038647966375,
+                0.361352167648,
+                0.037114768585
+              ],
+              "JNJ": [
+                0.028222726892,
+                0.218837318471,
+                0.099243476075
+              ],
+              "LLY": [
+                0.001805760912,
+                0.05334263057,
+                0.318812077921
+              ]
+            },
+            "leaders": [
+              "ABBV"
+            ],
+            "points": {
+              "ABBV": [
+                50.0,
+                30.0,
+                0.0
+              ],
+              "JNJ": [
+                25.0,
+                15.0,
+                10.0
+              ],
+              "LLY": [
+                0.0,
+                0.0,
+                20.0
+              ]
+            },
+            "score": {
+              "ABBV": 80.0,
+              "JNJ": 50.0,
+              "LLY": 20.0
+            }
+          }
+        ],
+        "tickers": [
+          "JNJ",
+          "LLY",
+          "ABBV"
+        ]
+      },
+      {
+        "group": "日常消费",
+        "pick": "PG",
+        "scenarios": [
+          {
+            "drop": null,
+            "features": {
+              "COST": [
+                0.01472582005,
+                0.027454784219,
+                0.065399928878
+              ],
+              "KO": [
+                0.015884022789,
+                0.141413754566,
+                0.026701287025
+              ],
+              "PG": [
+                0.03460693815,
+                0.177119921606,
+                0.019868404093
+              ]
+            },
+            "leaders": [
+              "PG"
+            ],
+            "points": {
+              "COST": [
+                0.0,
+                0.0,
+                20.0
+              ],
+              "KO": [
+                25.0,
+                15.0,
+                10.0
+              ],
+              "PG": [
+                50.0,
+                30.0,
+                0.0
+              ]
+            },
+            "score": {
+              "COST": 20.0,
+              "KO": 50.0,
+              "PG": 80.0
+            }
+          },
+          {
+            "drop": 2023,
+            "features": {
+              "COST": [
+                0.01506105093,
+                0.027262906032,
+                0.081566236986
+              ],
+              "KO": [
+                0.012118872773,
+                0.105605354496,
+                0.020352484098
+              ],
+              "PG": [
+                0.035865822002,
+                0.181625057153,
+                0.010066151614
+              ]
+            },
+            "leaders": [
+              "PG"
+            ],
+            "points": {
+              "COST": [
+                25.0,
+                0.0,
+                20.0
+              ],
+              "KO": [
+                0.0,
+                15.0,
+                10.0
+              ],
+              "PG": [
+                50.0,
+                30.0,
+                0.0
+              ]
+            },
+            "score": {
+              "COST": 45.0,
+              "KO": 25.0,
+              "PG": 80.0
+            }
+          },
+          {
+            "drop": 2024,
+            "features": {
+              "COST": [
+                0.015186679934,
+                0.028156195106,
+                0.065399928878
+              ],
+              "KO": [
+                0.018106554802,
+                0.161749836498,
+                0.026701287025
+              ],
+              "PG": [
+                0.032585891621,
+                0.167368384177,
+                0.019868404093
+              ]
+            },
+            "leaders": [
+              "PG"
+            ],
+            "points": {
+              "COST": [
+                0.0,
+                0.0,
+                20.0
+              ],
+              "KO": [
+                25.0,
+                15.0,
+                10.0
+              ],
+              "PG": [
+                50.0,
+                30.0,
+                0.0
+              ]
+            },
+            "score": {
+              "COST": 20.0,
+              "KO": 50.0,
+              "PG": 80.0
+            }
+          },
+          {
+            "drop": 2025,
+            "features": {
+              "COST": [
+                0.013929729287,
+                0.026945251518,
+                0.049475260633
+              ],
+              "KO": [
+                0.017426640791,
+                0.156886072704,
+                0.03308959326
+              ],
+              "PG": [
+                0.035369100827,
+                0.18236632349,
+                0.029765783168
+              ]
+            },
+            "leaders": [
+              "PG"
+            ],
+            "points": {
+              "COST": [
+                0.0,
+                0.0,
+                20.0
+              ],
+              "KO": [
+                25.0,
+                15.0,
+                10.0
+              ],
+              "PG": [
+                50.0,
+                30.0,
+                0.0
+              ]
+            },
+            "score": {
+              "COST": 20.0,
+              "KO": 50.0,
+              "PG": 80.0
+            }
+          }
+        ],
+        "tickers": [
+          "KO",
+          "PG",
+          "COST"
+        ]
+      }
+    ],
+    "sessions": [
+      "2027-01-04",
+      "2027-01-29",
+      "2027-02-26",
+      "2027-03-31",
+      "2027-04-30",
+      "2027-05-28",
+      "2027-06-30",
+      "2027-07-30",
+      "2027-08-31",
+      "2027-09-30",
+      "2027-10-29",
+      "2027-11-30",
+      "2027-12-31"
+    ],
+    "version": "Omaha-27.1"
+  },
+  "multipliers": {
+    "AAPL": 1.0,
+    "ABBV": 1.0,
+    "AMD": 1.0,
+    "COST": 1.0,
+    "GOOGL": 1.0,
+    "JNJ": 1.0,
+    "KO": 1.0,
+    "LLY": 1.0,
+    "MSFT": 1.0,
+    "NVDA": 1.0,
+    "PG": 1.0,
+    "TXN": 1.0
+  },
+  "report": {
+    "history": [],
+    "status": "pending"
+  }
+}
+</script>
+<script>
+'use strict';
+const D=JSON.parse(document.querySelector('#dataset').textContent),P=D.model,H=D.report.history,F=D.firms,last=H.at(-1),$=id=>document.getElementById(id);
+const repo='https://github.com/Ericnotme/weijia-open-studio/tree/project-omaha-2027/omaha-2027';
+$('git').href=repo;$('protocol').href=repo.replace('/tree/','/blob/')+'/PROTOCOL.md';$('hash').textContent='lock.json · SHA-256  '+D.lock;
+const names={MSFT:'微软',AAPL:'苹果',GOOGL:'谷歌母公司',AMD:'超威半导体',NVDA:'英伟达',TXN:'德州仪器',KO:'可口可乐',COST:'开市客',PG:'宝洁',JNJ:'强生',LLY:'礼来',ABBV:'艾伯维'};
+const pct=(x,n=2)=>(x>0?'+':'')+(100*x).toFixed(n)+'%', tags=['全部','删 23','删 24','删 25'];
+const books=[['omaha','Omaha 27'],['BRK.B','伯克希尔 B'],['SPY','标普 500 ETF'],['equal','12 股等权']];
+$('picks').innerHTML=P.races.map(r=>'<div class="ticker"><b>'+r.pick+'</b><span>25%</span><small>'+names[r.pick]+' · '+r.group+'</small></div>').join('');
+$('state').textContent= !last?'已锁定 · 待开赛':H.length<13?'模拟进行中':D.report.status==='pass'?'全年通过':'全年未通过';
+$('dateLabel').textContent=last?'截至 '+last.asof:'尚无收益数据';
+$('board').innerHTML=books.map(([k,n])=>'<div class="stat"><b>'+n+'</b><strong>'+(last?pct(last.nav[k]-1):'—')+'</strong><span>'+(last?'最大回撤 '+pct(last.drawdown[k]):k==='omaha'?'实验组合':k==='equal'?'相同选股池':k)+'</span></div>').join('');
+$('progress').style.width=(Math.max(H.length-1,0)/12*100)+'%';
+$('summary').textContent=last?'引擎在 81 种组合中领先 '+last.peers.ahead+' 种，持平 '+last.peers.tied+' 种，落后 '+last.peers.behind+' 种。去除贡献最大的组后，相对等权差额为 '+pct(last.without_best_group,3)+'。':'成绩将在首次建仓后显示。尚未发生的月份不计为零收益。';
+if(H.length>1){
+const vals=H.flatMap(d=>books.map(([k])=>d.nav[k])),lo=Math.min(1,...vals),hi=Math.max(1,...vals),y=v=>152-132*(v-lo)/Math.max(hi-lo,.00001),x=i=>78+750*i/12;
+let svg='<svg viewBox="0 0 850 205" role="img" aria-label="四个组合的累计净收益曲线">';
+for(let v of [...new Set([hi,1,lo])])svg+='<line x1="78" x2="828" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#d3ddd5"/><text x="1" y="'+(y(v)+4)+'" fill="#456" font-size="14">'+pct(v-1,1)+'</text>';
+books.forEach(([k,n],j)=>{const c=['#036456','#b34c30','#415996','#978123'][j];svg+='<polyline fill="none" stroke="'+c+'" stroke-width="'+(j?2:4)+'" points="'+H.map((d,i)=>x(i)+','+y(d.nav[k])).join(' ')+'"/><text x="'+(75+j*190)+'" y="193" fill="'+c+'" font-size="16">'+n+'</text>'});$('chart').innerHTML=svg+'</svg>';
+}
+if(last)$('past').innerHTML='<details><summary>查看逐期净回报</summary><div class="scroll"><table><tr><th>日期</th>'+books.map(b=>'<th>'+b[1]+'</th>').join('')+'</tr>'+H.map(z=>'<tr><td>'+z.asof+'</td>'+books.map(b=>'<td>'+pct(z.nav[b[0]]-1,3)+'</td>').join('')+'</tr>').join('')+'</table></div></details>';
+let idx=0;
+function table(headers,rows){return '<table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table>'}
+function compute(){
+const r=P.races[idx], t=$('sym').value,v=Number($('px').value),ok=Number.isFinite(v)&&v>0;
+const original=F[t].price, price=ok?v:original;
+const trial=r.scenarios.map(s=>{
+let a=Object.fromEntries(r.tickers.map(k=>[k,[...s.features[k]]]));
+if(price!==original){const rows=F[t].rows.filter(x=>x.year!==s.drop);a[t][0]=Number((rows.reduce((s,x)=>s+(x.cfo-x.capex)/x.diluted_m,0)/rows.length/price).toFixed(12))}
+let scores={}; for(let k of r.tickers){scores[k]=[50,30,20].reduce((sum,w,j)=>sum+r.tickers.filter(p=>k!==p).reduce((u,p)=>u+(a[k][j]>a[p][j]?w/2:a[k][j]===a[p][j]?w/4:0),0),0)}
+const leaders=r.tickers.filter(k=>scores[k]===Math.max(...Object.values(scores)));
+return {a,scores,leaders};});
+const chosen=trial.every(q=>q.leaders.length===1&&q.leaders[0]===trial[0].leaders[0])?trial[0].leaders[0]:null;
+$('matrix').innerHTML=table(['代码',...tags],r.tickers.map(k=>'<tr class="'+(chosen===k?'top':'')+'"><td><b>'+k+'</b></td>'+trial.map(q=>'<td class="'+(q.leaders.includes(k)?'hi':'')+'">'+q.scores[k]+'</td>').join('')+'</tr>'));
+$('explain').textContent=(original===price?'原始输入':'模拟价格')+' · 每列绿色数字代表该次第一。23、24、25 为删去的年份。';
+$('detail').innerHTML='<b class="sub">使用三年数据的指标</b><div class="scroll">'+table(['代码','现金流收益率','利润率','每股收入增速'],r.tickers.map(k=>'<tr><td>'+k+'</td>'+trial[0].a[k].map(x=>'<td>'+(100*x).toFixed(3)+'%</td>').join('')+'</tr>'))+'</div>';
+$('decision').textContent=!ok?'请输入正数':chosen?'组内独胜 · '+chosen+' 25%':'放弃单选 · 三家各 8.33%';
+$('why').textContent=!ok?'表格暂按原价显示。':'四次第一依次为 '+trial.map(q=>q.leaders.join(' / ')).join('、')+'。';
+$('insight').textContent=t==='GOOGL'?'原价 $295.16 时，删去 2023 年后，谷歌的现金流收益率只比微软高约 0.00285 个百分点。涨到 $295.59，第一就换人。':D.limits[t]?'只提高这一只的参考价，从 $'+original.toFixed(2)+' 到 $'+D.limits[t].toFixed(2)+'，刚好使其失去整组份额。这是模型的敏感点，不是目标价。':'原始参考价为 $'+original.toFixed(2)+'。把这个数改高，观察排名需要多大变化才会翻转。';
+}
+function reset(){let t=$('sym').value;$('px').value=F[t].price.toFixed(2);$('shock').textContent=D.limits[t]?'试试 $'+D.limits[t].toFixed(2):'参考价提高 20%';compute()}
+$('sym').onchange=reset;$('reset').onclick=reset;$('px').oninput=compute;
+$('shock').onclick=()=>{const t=$('sym').value;$('px').value=D.limits[t]?D.limits[t].toFixed(2):(F[t].price*1.2).toFixed(2);compute()};
+function change(i){
+idx=i;const r=P.races[i];[...$('groups').children].forEach((b,j)=>{b.classList.toggle('on',i===j);b.setAttribute('aria-pressed',i===j)});
+$('sym').innerHTML=r.tickers.map(k=>'<option>'+k+'</option>').join('');$('sym').value=r.pick;reset();
+$('source').innerHTML=r.tickers.map(k=>{const f=F[k];return '<h3>'+k+' · '+names[k]+'　<a class="sub" target="_blank" rel="noopener" href="'+f.source+'">10-K ↗</a>　<a class="sub" target="_blank" rel="noopener" href="'+f.price_source+'">$'+f.price.toFixed(2)+' ↗</a></h3><div class="scroll">'+table(['年度','营收','经营现金流','资本开支','稀释股数'],f.rows.map(x=>'<tr><td>'+x.year+'</td><td>'+x.revenue+'</td><td>'+x.cfo+'</td><td>'+x.capex+'</td><td>'+x.diluted_m+'</td></tr>'))+'</div><p>单位为百万美元、百万股。'+f.notes+'</p>'}).join('')}
+$('groups').innerHTML=P.races.map(r=>'<button>'+r.group+'</button>').join('');[...$('groups').children].forEach((b,i)=>b.onclick=()=>change(i));change(0);
+$('chooser').innerHTML=P.races.map((r,i)=>'<label class="cell"><span>'+r.group+'</span><select>'+r.tickers.map(t=>'<option value="'+t+'">'+t+' · '+names[t]+'</option>').join('')+'</select></label>').join('');
+const my=()=>[...$('chooser').querySelectorAll('select')].map(s=>s.value);
+function match(){let line='你的组合与引擎重合 '+my().filter((t,i)=>t===P.races[i].pick).length+ ' / 4 家。';if(last){const v=my().reduce((a,t)=>a+D.multipliers[t]*.25,0)*(1-P.entry_bps/10000);line+=' 本期个人净回报 '+pct(v-1,3)+'，相对引擎差额 '+((v-last.nav.omaha)*100).toFixed(3)+' 个百分点。'}$('match').textContent=line}
+$('import').onclick=()=>$('ownFile').click();
+$('ownFile').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{
+ if(f.size>5000)throw Error();
+ const d=JSON.parse(await f.text()),w=d.weights;
+ if(d.model_sha256!==D.lock||d.kind!=='local-only'||Object.keys(w).length!==4)throw Error();
+ const a=P.races.map(r=>r.tickers.filter(t=>w[t]===.25));
+ if(!a.every(xs=>xs.length===1))throw Error();
+ [...$('chooser').querySelectorAll('select')].forEach((s,i)=>s.value=a[i][0]);match();
+ }catch{$('match').textContent='文件与本期不匹配，或未按四组各选一家。'}e.target.value='';
+}
+$('chooser').onchange=match;match();
+$('export').onclick=()=>{const b=new Blob([JSON.stringify({kind:'local-only',model_sha256:D.lock,local_time:new Date().toISOString(),weights:Object.fromEntries(my().map(t=>[t,.25]))},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='my-omaha-2027.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+</script></html>

@@ -1,0 +1,390 @@
+{
+  "date": "2026-11-30",
+  "units": "USD millions, diluted shares in millions, USD price",
+  "firms": [
+    {
+      "ticker": "MSFT",
+      "company": "Microsoft Corporation",
+      "group": "平台与软件",
+      "source": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+      "notes": "6 月 30 日止财年。按现金流量表的 Additions to property and equipment 取正值，股数为稀释加权平均数（百万股）。",
+      "price": 487.2,
+      "price_source": "https://stockanalysis.com/stocks/msft/history/",
+      "rows": [
+        {
+          "year": 2023,
+          "revenue": 211915,
+          "cfo": 87582,
+          "capex": 28107,
+          "diluted_m": 7472
+        },
+        {
+          "year": 2024,
+          "revenue": 245122,
+          "cfo": 118548,
+          "capex": 44477,
+          "diluted_m": 7469
+        },
+        {
+          "year": 2025,
+          "revenue": 281724,
+          "cfo": 136162,
+          "capex": 64551,
+          "diluted_m": 7465
+        }
+      ]
+    },
+    {
+      "ticker": "AAPL",
+      "company": "Apple Inc.",
+      "group": "平台与软件",
+      "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+      "notes": "财年止于 2023-09-30、2024-09-28、2025-09-27。稀释加权平均股数由千股除以 1000 换算为百万股。",
+      "price": 354,
+      "price_source": "https://stockanalysis.com/stocks/aapl/history/",
+      "rows": [
+        {
+          "year": 2023,
+          "revenue": 383285,
+          "cfo": 110543,
+          "capex": 10959,
+          "diluted_m": 15812.547
+        },
+        {
+          "year": 2024,
+          "revenue": 391035,
+          "cfo": 118254,
+          "capex": 9447,
+          "diluted_m": 15408.095
+        },
+        {
+          "year": 2025,
+          "revenue": 416161,
+          "cfo": 111482,
+          "capex": 12715,
+          "diluted_m": 15004.697
+        }
+      ]
+    },
+    {
+      "ticker": "GOOGL",
+      "company": "Alphabet Inc.",
+      "group": "平台与软件",
+      "source": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+      "notes": "12 月 31 日止财年。使用合并口径，稀释股数取附注 12 的三类股票合计列，避免把 B 类股重复计入。",
+      "price": 295.16,
+      "price_source": "https://stockanalysis.com/stocks/googl/history/",
+      "rows": [
+        {
+          "year": 2023,
+          "revenue": 307394,
+          "cfo": 101746,
+          "capex": 32251,
+          "diluted_m": 12722
+        },
+        {
+          "year": 2024,
+          "revenue": 350018,
+          "cfo": 125299,
+          "capex": 52535,
+          "diluted_m": 12447
+        },
+        {
+          "year": 2025,
+          "revenue": 402836,
+          "cfo": 164713,
+          "capex": 91447,
+          "diluted_m": 12230
+        }
+      ]
+    },
+    {
+      "ticker": "NVDA",
+      "company": "NVIDIA Corporation",
+      "group": "半导体",
+      "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+      "notes": "2023、2024、2025 分别对应该公司截至 2024-01-28、2025-01-26、2026-01-25 的财年，沿用 FY2026 报表拆股后稀释股数。投资现金流合并披露设备和无形资产购置，未含 Groq 单列付款、收购或融资还本。",
+      "price": 152.55,
+      "price_source": "https://stockanalysis.com/stocks/nvda/history/",
+      "rows": [
+        {
+          "year": 2023,
+          "revenue": 60922,
+          "cfo": 28090,
+          "capex": 1069,
+          "diluted_m": 24940
+        },
+        {
+          "year": 2024,
+          "revenue": 130497,
+          "cfo": 64089,
+          "capex": 3236,
+          "diluted_m": 24804
+        },
+        {
+          "year": 2025,
+          "revenue": 215938,
+          "cfo": 102718,
+          "capex": 6042,
+          "diluted_m": 24514
+        }
+      ]
+    },
+    {
+      "ticker": "AMD",
+      "company": "Advanced Micro Devices, Inc.",
+      "group": "半导体",
+      "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+      "notes": "财年截至 2023-12-30、2024-12-28、2025-12-27。现金流采用持续经营口径。2025 年另列终止经营的经营现金流 1,216 和设备购置 38，均剔除。",
+      "price": 427.78,
+      "price_source": "https://stockanalysis.com/stocks/amd/history/",
+      "rows": [
+        {
+          "year": 2023,
+          "revenue": 22680,
+          "cfo": 1667,
+          "capex": 546,
+          "diluted_m": 1625
+        },
+        {
+          "year": 2024,
+          "revenue": 25785,
+          "cfo": 3041,
+          "capex": 636,
+          "diluted_m": 1637
+        },
+        {
+          "year": 2025,
+          "revenue": 34639,
+          "cfo": 6493,
+          "capex": 974,
+          "diluted_m": 1636
+        }
+      ]
+    },
+    {
+      "ticker": "TXN",
+      "company": "Texas Instruments Incorporated",
+      "group": "半导体",
+      "source": "https://www.sec.gov/Archives/edgar/data/97476/000009747626000059/txn-20251231.htm",
+      "notes": "12 月底结束的财年，资本开支按现金流量表总额。2025 年单列 CHIPS 法案补贴 335 未加回自由现金流。",
+      "price": 284.44,
+      "price_source": "https://stockanalysis.com/stocks/txn/history/",
+      "rows": [
+        {
+          "year": 2023,
+          "revenue": 17519,
+          "cfo": 6420,
+          "capex": 5071,
+          "diluted_m": 916
+        },
+        {
+          "year": 2024,
+          "revenue": 15641,
+          "cfo": 6318,
+          "capex": 4820,
+          "diluted_m": 919
+        },
+        {
+          "year": 2025,
+          "revenue": 17682,
+          "cfo": 7153,
+          "capex": 4550,
+          "diluted_m": 913
+        }
+      ]
+    },
+    {
+      "ticker": "JNJ",
+      "company": "Johnson & Johnson",
+      "group": "医药健康",
+      "source": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000016/jnj-20251228.htm",
+      "notes": "2025 Form 10-K，合并利润表、现金流量表及附注 21。2023 年营收为持续经营口径，现金流量表未剔除已终止经营的 Kenvue 业务，现金流利润率和跨年增速存在口径差异。资本支出取购建固定资产，不抵减处置收入。",
+      "price": 270.96,
+      "price_source": "https://stockanalysis.com/stocks/jnj/history/",
+      "rows": [
+        {
+          "year": 2023,
+          "revenue": 85159,
+          "cfo": 22791,
+          "capex": 4543,
+          "diluted_m": 2560.4
+        },
+        {
+          "year": 2024,
+          "revenue": 88821,
+          "cfo": 24266,
+          "capex": 4424,
+          "diluted_m": 2429.4
+        },
+        {
+          "year": 2025,
+          "revenue": 94193,
+          "cfo": 24530,
+          "capex": 4832,
+          "diluted_m": 2429.4
+        }
+      ]
+    },
+    {
+      "ticker": "LLY",
+      "company": "Eli Lilly and Company",
+      "group": "医药健康",
+      "source": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000013/lly-20251231.htm",
+      "notes": "2025 Form 10-K，合并经营报表及现金流量表。资本支出取购置固定资产，另列的在研项目购入支出和企业收购支出未计入。",
+      "price": 1394.32,
+      "price_source": "https://stockanalysis.com/stocks/lly/history/",
+      "rows": [
+        {
+          "year": 2023,
+          "revenue": 34124,
+          "cfo": 4240,
+          "capex": 3448,
+          "diluted_m": 903.3
+        },
+        {
+          "year": 2024,
+          "revenue": 45043,
+          "cfo": 8818,
+          "capex": 5058,
+          "diluted_m": 904.1
+        },
+        {
+          "year": 2025,
+          "revenue": 65179,
+          "cfo": 16813,
+          "capex": 7841,
+          "diluted_m": 899.3
+        }
+      ]
+    },
+    {
+      "ticker": "ABBV",
+      "company": "AbbVie Inc.",
+      "group": "医药健康",
+      "source": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000008/abbv-20251231.htm",
+      "notes": "2025 Form 10-K，合并利润表及现金流量表。资本支出仅取购置固定资产，未含公司收购或其他投资。",
+      "price": 291.1,
+      "price_source": "https://stockanalysis.com/stocks/abbv/history/",
+      "rows": [
+        {
+          "year": 2023,
+          "revenue": 54318,
+          "cfo": 22839,
+          "capex": 777,
+          "diluted_m": 1773
+        },
+        {
+          "year": 2024,
+          "revenue": 56334,
+          "cfo": 18806,
+          "capex": 974,
+          "diluted_m": 1773
+        },
+        {
+          "year": 2025,
+          "revenue": 61160,
+          "cfo": 19030,
+          "capex": 1214,
+          "diluted_m": 1773
+        }
+      ]
+    },
+    {
+      "ticker": "KO",
+      "company": "The Coca-Cola Company",
+      "group": "日常消费",
+      "source": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm",
+      "notes": "财年截至 12 月 31 日。使用净营业收入和原报表经营现金流，保留 2024 年向美国国税局支付的约 60 亿美元税务诉讼保证金、2025 年 fairlife 里程碑款中约 61 亿美元的经营现金流出。资本开支只取购建固定资产现金支出。",
+      "price": 95.94,
+      "price_source": "https://stockanalysis.com/stocks/ko/history/",
+      "rows": [
+        {
+          "year": 2023,
+          "revenue": 45754,
+          "cfo": 11599,
+          "capex": 1852,
+          "diluted_m": 4339
+        },
+        {
+          "year": 2024,
+          "revenue": 47061,
+          "cfo": 6805,
+          "capex": 2064,
+          "diluted_m": 4320
+        },
+        {
+          "year": 2025,
+          "revenue": 47941,
+          "cfo": 7408,
+          "capex": 2112,
+          "diluted_m": 4313
+        }
+      ]
+    },
+    {
+      "ticker": "PG",
+      "company": "The Procter & Gamble Company",
+      "group": "日常消费",
+      "source": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm",
+      "notes": "财年截至 6 月 30 日。收入取净销售额，稀释加权平均股数取每股收益附注，单位为百万股。",
+      "price": 172.96,
+      "price_source": "https://stockanalysis.com/stocks/pg/history/",
+      "rows": [
+        {
+          "year": 2023,
+          "revenue": 82006,
+          "cfo": 16848,
+          "capex": 3062,
+          "diluted_m": 2483.9
+        },
+        {
+          "year": 2024,
+          "revenue": 84039,
+          "cfo": 19846,
+          "capex": 3322,
+          "diluted_m": 2471.9
+        },
+        {
+          "year": 2025,
+          "revenue": 84284,
+          "cfo": 17817,
+          "capex": 3773,
+          "diluted_m": 2454.4
+        }
+      ]
+    },
+    {
+      "ticker": "COST",
+      "company": "Costco Wholesale Corporation",
+      "group": "日常消费",
+      "source": "https://www.sec.gov/Archives/edgar/data/909832/000090983225000101/cost-20250831.htm",
+      "notes": "财年分别截至 2023-09-03、2024-09-01、2025-08-31。2023 财年有 53 周，后两年各 52 周。总收入含会员费，稀释加权平均股数由千股换算为百万股。",
+      "price": 1079.73,
+      "price_source": "https://stockanalysis.com/stocks/cost/history/",
+      "rows": [
+        {
+          "year": 2023,
+          "revenue": 242290,
+          "cfo": 11068,
+          "capex": 4323,
+          "diluted_m": 444.452
+        },
+        {
+          "year": 2024,
+          "revenue": 254453,
+          "cfo": 11339,
+          "capex": 4710,
+          "diluted_m": 444.759
+        },
+        {
+          "year": 2025,
+          "revenue": 275235,
+          "cfo": 13335,
+          "capex": 5498,
+          "diluted_m": 444.803
+        }
+      ]
+    }
+  ]
+}
