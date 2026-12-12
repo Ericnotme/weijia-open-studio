@@ -69,12 +69,12 @@
     ]
   },
   "market": {
-    "day": "2026-12-12",
-    "asOf": "2026-12-11T16:54:19Z",
-    "note": "北京时间12月12日复核：CoinGecko 最新完整 UTC 日线为12月10日（北京时间12月11日08:00结束），BTC/USD 聚合收盘46,900美元，较12月9日50,425美元下跌约7.0%。ChartExchange 的 Coinbase BTC/USD 同一 UTC 日线收盘46,882.95美元，最高50,437.22美元、最低46,651.01美元（https://chartexchange.com/symbol/crypto-btcusd/historical/?exchange=coinbase）。两个收盘口径相差17.05美元；聚合指数不是特定场所成交记录。CoinGecko 的12月11日 UTC 收盘尚未公布。下跌与日内波幅均不能证明签名失效或老币被盗出售。",
+    "day": "2026-12-13",
+    "asOf": "2026-12-12T16:54:19Z",
+    "note": "北京时间12月13日复核：CoinGecko 最新完整 UTC 日线为12月11日（北京时间12月12日08:00结束），BTC/USD 聚合收盘46,947美元，较12月10日46,900美元上涨约0.10%。ChartExchange 所列 Coinbase 同日 UTC 收盘46,934.52美元，日内最低45,617.02美元、最高47,432.32美元；与聚合收盘相差12.48美元。12月12日16:26:48 UTC，ChartExchange 所列 Coinbase 最新报价48,173.88美元（https://chartexchange.com/symbol/crypto-btcusd/historical/?exchange=coinbase），属于未完成交易日的时点报价，不是日结；CoinGecko 当日收盘仍为 N/A。价格上涨、下跌或场所间价差均不能证明或排除签名失效。",
     "source": "https://www.coingecko.com/en/coins/bitcoin/historical_data",
-    "sourceTitle": "CoinGecko · 12月10日 UTC 完整日线；ChartExchange · Coinbase 同日成交行情交叉参照",
-    "ifSpend": "若老币移动，先核对链上交易的区块高度、确认状态和区块时间，再区分链上转账与交易所成交。即使转账发生在12月10日 UTC，46,900美元的聚合收盘也不是该笔转账的卖出价格；需要相应场所的实际成交时间、数量与价格记录。",
-    "ifRed": "若技术风险转红，先核对独立验证所涉及的签名类型及适用范围，再比较同一 UTC 时间、同一交易对的各场所成交及买卖价差、可成交深度。12月10日 Coinbase 日线与聚合收盘的差异说明报价口径不同；历史日线不能证明当前流动性、盗币或协议失效。"
+    "sourceTitle": "CoinGecko · 12月11日 UTC 完整日线；ChartExchange · Coinbase 同日行情及12月12日16:26:48 UTC 报价",
+    "ifSpend": "若老币移动，核对交易是否已进入主链区块及其确认数、区块时间，并确认是否有独立的实际成交记录。12月11日 Coinbase 日内高低价相差1,815.30美元，即使已知转账日期也不足以确定成交价；链上确认不能证明发生出售或盗取。",
+    "ifRed": "若技术风险转红，先确认独立验证所涉及的签名及受影响范围，再在同一 UTC 时点核对各交易场所实际成交、买卖价差与可成交深度。12月12日16:26:48 UTC 的单场所报价只是快照，不能替代后续成交记录或完整 UTC 日线，也不能证明全市场流动性或密码学安全。"
   }
 }
