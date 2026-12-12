@@ -4,6 +4,8 @@
 
 [官网 · 带着问题选作品](https://weijia-lab.com/experiments/field-guide/) · [GitHub 版](field-notes/choose-a-project/README.md) · [鲜唯佳的 WEIJIA LAB 官网](https://weijia-lab.com/)。两个人可以合解一道棋谜，一个人可以做一次 Swing 听辨，或用三行净值核对回撤。
 
+[音乐惊奇度分析器 · Harmonic surprisal](https://weijia-lab.com/research/music-surprisal/?utm_source=github&utm_medium=referral&utm_campaign=lab_entry&utm_content=studio) · 试听八段和弦，比较模型的预期与实际走向。
+
 - weijia-lab：个人网站代码版，保留页面与互动；文章、照片、PDF、邮箱及艺术展内容已排除，视觉素材使用明确标记的 SVG 占位图。
 - decision-lab-luck-and-judgment：决策模拟器
 - healthspan-cn-research-hh：健康寿命研究界面
@@ -36,7 +38,7 @@
 测试范围见各目录 EXPORT-VALIDATION.json。未做本次浏览器视觉验收；测试不代表临床、投资收益或真人学习效果验证。
 
 作品目录：https://github.com/Ericnotme/Ericnotme/blob/main/WORKS.md
-个人网站：https://weijia-lab.weijiaxian.chatgpt.site/
+[个人网站 · Weijia Lab](https://weijia-lab.com/?utm_source=github&utm_medium=referral&utm_campaign=lab_entry&utm_content=studio)
 微信：xwj1357930380
 X：https://x.com/EricXianWeiJia
 Instagram：https://www.instagram.com/xianweijia/
