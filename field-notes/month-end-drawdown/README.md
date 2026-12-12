@@ -13,6 +13,8 @@
 
 ## 自己算一遍
 
+在[最大回撤与回本涨幅计算器](https://weijia-lab.com/tools/drawdown/?utm_source=github&utm_medium=referral&utm_campaign=lab_entry&utm_content=drawdown)（[English](https://weijia-lab.com/tools/drawdown/en/?utm_source=github&utm_medium=referral&utm_campaign=lab_entry&utm_content=drawdown_en)）里输入 `100 80 100`，再删掉中间的 `80`，看看最大回撤从多少变成了多少。
+
 最大回撤衡量从此前高点到后来低点的最大跌幅。以下例子假设净值为正，中间没有出入金。用 Python 3 直接运行即可。
 
 ```python
@@ -35,4 +37,4 @@ for name, values in {"A": [100, 100, 100], "B": [100, 80, 100]}.items():
 
 问出这句话就够开始了：「这条最大回撤是用哪一种频率的、已经处理过出入金的净值序列算出来的？」另外记下费用怎么扣、比较基准是什么。作者只提供月度数据时，可以准确地写「按月末净值估算」。
 
-[交互计算器](https://weijia-lab.com/blog/reader-guide/#returns) · [原文《赚了多少，先把怎么算说清楚》](https://weijia-lab.com/blog/returns-and-evidence/) · [另一项有数据与方法的复核：假设数据晚到三天](https://github.com/Ericnotme/weijia-open-studio/blob/main/ricecooker-open-kitchen/articles/three-day-delay/README.md)
+[读者指南里的收益实验](https://weijia-lab.com/blog/reader-guide/#returns) · [原文《赚了多少，先把怎么算说清楚》](https://weijia-lab.com/blog/returns-and-evidence/) · [另一项有数据与方法的复核：假设数据晚到三天](https://github.com/Ericnotme/weijia-open-studio/blob/main/ricecooker-open-kitchen/articles/three-day-delay/README.md)
