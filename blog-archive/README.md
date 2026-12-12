@@ -66,3 +66,4 @@
 50. [引擎进去了，用户没进去](articles/50-engine-and-entrance.md)
 51. [总分更高，每一项都更好吗？](articles/51-compare-the-conditions.md)
 52. [赚了多少，先把怎么算说清楚](articles/52-returns-and-evidence.md)
+53. [这笔钱，咱们先说清楚｜租房、代买和送礼之前](articles/53-before-paying.md)
