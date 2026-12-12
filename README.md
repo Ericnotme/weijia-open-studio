@@ -26,7 +26,7 @@
 - strategy-lab：策略研究工具
 - starhaven-card-shop：星港卡牌店
 
-- [Clock · 三年锁 / Holdfast](clock-holdfast/) 提供比特币时间锁实验、同伴共签和离线现金流演练。仅限测试币，已在隔离 regtest 验证，未审计，不支持主网。
+- [Clock · 三年锁 / Holdfast](clock-holdfast/) 提供比特币时间锁实验、同伴共签和离线现金流演练。仅限测试币，已在隔离 regtest 验证，未审计，不支持主网。[中文新手指南](clock-holdfast/QUICKSTART.zh-CN.md)
 - clock-lock：浏览器源码版，保留原 MIT 与第三方许可，不含 iOS 签名和生产配置
 
 部分模块（并非完整产品）：
