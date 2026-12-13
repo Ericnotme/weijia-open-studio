@@ -1,6 +1,6 @@
 # Weijia Open Studio · 鲜唯佳的开放实验室
 
-原创网页工具的清洁源码集合。当前发布 19 个独立项目，另有 2 个部分模块示例；其余源码仍在分批整理与上传，并非全部作品。
+原创网页工具的清洁源码集合。当前发布 20 个独立项目，另有 2 个部分模块示例；其余源码仍在分批整理与上传，并非全部作品。
 
 [官网 · 带着问题选作品](https://weijia-lab.com/experiments/field-guide/) · [GitHub 版](field-notes/choose-a-project/README.md) · [鲜唯佳的 WEIJIA LAB 官网](https://weijia-lab.com/)。两个人可以合解一道棋谜，一个人可以做一次 Swing 听辨，或用三行净值核对回撤。
 
@@ -26,6 +26,7 @@
 - strategy-lab：策略研究工具
 - starhaven-card-shop：星港卡牌店
 
+- [潮汐港 · Tideport](tideport/) 用比特币模拟钱包经营港口，追踪船长口信与每笔找零。支持本地只读快照，无真实收付。[直接试玩](https://weijia-lab.com/games/tideport/) · [28 秒预告](https://weijia-lab.com/games/tideport/trailer.mp4)
 - [Clock · 三年锁 / Holdfast](clock-holdfast/) 提供比特币时间锁实验、同伴共签和离线现金流演练。仅限测试币，已在隔离 regtest 验证，未审计，不支持主网。[中文新手指南](clock-holdfast/QUICKSTART.zh-CN.md)
 - clock-lock：浏览器源码版，保留原 MIT 与第三方许可，不含 iOS 签名和生产配置
 

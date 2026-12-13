@@ -1,0 +1,1653 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: 'self'; media-src 'self'; connect-src 'none'; font-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none';">
+<meta name="referrer" content="no-referrer">
+<title>潮汐港 Tideport · 会记住你的比特币模拟钱包 | WEIJIA LAB</title>
+<meta name="description" content="用一个比特币模拟钱包经营 14 天的港口。船长相互捎信，你能追溯每一笔找零，也能用本地只读快照试算费用。无真实收付。">
+<link rel="canonical" href="https://weijia-lab.com/games/tideport/">
+<meta property="og:title" content="潮汐港 · 一个会记住你的港口">
+<meta property="og:description" content="一封求助信救下一艘船，三天后，五艘船却进不了港。你能改写结局吗？">
+<meta property="og:url" content="https://weijia-lab.com/games/tideport/">
+<meta property="og:image" content="https://weijia-lab.com/games/tideport/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>* {box-sizing:border-box}
+:root {color-scheme:dark;--base:#0d1727;--panel:#152336;--edge:#30445a;--text:#f5f3e7;--dim:#a0b4c8;--gold:#ffcd66;--aqua:#74dfc4;--orange:#ff9d77;--font:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+body {margin:0;background:radial-gradient(ellipse at top,#192d45 0%,#0d1829 58%,#0b1523 100%);background-attachment:fixed;color:var(--text);font:1rem/1.5 var(--font);min-height:100vh}
+button,input,select {font:inherit;color:inherit}
+button,select {cursor:pointer}
+button {border:0;background:none;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;transition:background-color .13s,border-color .13s,color .13s,transform .13s}
+button:disabled {cursor:default;opacity:.39}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible {outline:3px solid var(--aqua);outline-offset:3px}
+button:not(:disabled):active {transform:translateY(2px)}
+button:hover:not(:disabled) {color:white}
+small,.minor {font-size:.84rem;color:var(--dim)}
+.wrap {width:min(1430px,94%); margin:auto}
+.row,.team {display:flex;align-items:center;gap:10px}
+.team {justify-content:space-between}
+.rel {position:relative}
+.num,.amt, .delta {font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.025em}
+h1,h2,h3,p {margin:0}
+h1 {font-size:1.55rem;font-weight:750}
+h2 {font-size:1.1rem;font-weight:680}
+h3 {font-size:1rem}
+p {line-height:1.7}
+svg {flex:none;vertical-align:middle}
+.gold {color:var(--gold)}.mint {color:var(--aqua)}.warn {color:var(--orange)}.dim {color:var(--dim)}
+header {background:#0d192af7;border-bottom:1px solid #2a394d}
+.top {min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.logo {display:flex;align-items:center;gap:12px;font-weight:850;font-size:1.38rem;line-height:1.15;letter-spacing:.12em;white-space:nowrap}
+.logo small{display:block;color:var(--gold);font:750 .77rem/1.2 var(--mono);letter-spacing:.23em;margin-top:4px}
+#mark {display:flex}
+nav {display:flex;gap:clamp(1rem,3vw,3.3rem);align-self:stretch}
+nav button {color:#afc1d2;gap:9px;position:relative;padding:2px 4px}
+nav button.active,nav button.active:hover {color:var(--gold)}
+nav button.active:after {content:"";height:3px;position:absolute;bottom:0;left:0;right:0;background:var(--gold);box-shadow:0 -2px 16px #ffbf4329}
+.pill {display:inline-flex;align-items:center;font-size:.86rem;border-radius:20px;border:1px solid #37605f;gap:8px;color:var(--aqua);background:#122f37;padding:6px 12px;line-height:1.4;white-space:nowrap}
+.dot {height:7px;width:7px;background:var(--aqua);border-radius:99px}
+.icon {width:35px;height:35px;color:var(--dim);border-radius:8px;flex-shrink:0}
+.icon:not(:disabled):hover {background:#ffffff0d}
+.tools {gap:5px}
+.tools .pill {margin-right:10px}
+main {padding:clamp(16px,2.4vh,30px) 0 22px}
+.board {display:grid;grid-template-columns:minmax(0,2.43fr) minmax(326px,1fr);gap:20px;align-items:stretch}
+.panel,.world {border:1px solid var(--edge);border-radius:15px;background:var(--panel);box-shadow:0 5px 14px #050b162b,inset 0 1px 0 #ffffff04}
+.world {position:relative;overflow:hidden;background:#47799b;border-color:#52687a;isolation:isolate;aspect-ratio:540 / 264}
+canvas {display:block;width:100%;height:100%;image-rendering:pixelated}
+.hud {position:absolute;top:16px;left:17px;right:17px;pointer-events:none}
+.hud span,.label,.overlay {background:#0d1c30e8;color:#fff8e6;box-shadow:0 2px 0 #0b162673,inset 0 0 0 1px #fff2bc40;border-radius:8px;display:inline-flex;align-items:center;gap:8px;padding:8px 12px;font-size:.92rem;line-height:1.25;font-weight:600;pointer-events:auto}
+.hud b {color:var(--gold);font-family:var(--mono);font-size:1rem}
+.hud i {width:1px;height:15px;background:#8693a5;opacity:.55}
+.hud button {min-height:37px}
+.label {position:absolute;transform:translate(-50%,-50%);padding:5px 10px;gap:6px;font-size:.86rem;box-shadow:0 2px 0 #141c34a8,inset 0 0 0 1px #faeabc83;white-space:nowrap}
+.label:after {content:"";position:absolute;bottom:-5px;left:calc(50% - 5px);border-left:5px solid transparent;border-right:5px solid transparent;border-top:5px solid #102034}
+.label button {display:contents}
+.label:not(:disabled):active {transform:translate(-50%,-44%)}
+.label:hover,.label.on {background:#254d50;color:var(--aqua)!important;box-shadow:0 0 0 2px var(--aqua)}
+.label b {font-family:var(--mono);font-size:1rem}
+.location0 {left:14.4%;top:22%}.location1 {left:47.1%;top:34%}.location2 {left:77.6%;top:44%}
+.seaBtn {position:absolute;right:16px;bottom:14px;padding:7px 11px;color:#fff6d9;font-size:.88rem}
+.column {display:flex;flex-direction:column;gap:16px;min-width:0}
+.column>.panel.grow {flex:1}
+.supply {padding:18px 20px 20px;display:flex;flex-direction:column;justify-content:center}
+.speaker {display:flex;align-items:center;gap:14px}
+.speaker .avatar {display:grid;place-items:end center;width:54px;height:54px;background:linear-gradient(#477a87,#253e56);border:1px solid #628392;border-radius:11px;flex:none;overflow:hidden}
+.speaker h2 {font-size:1rem;color:var(--gold);margin-bottom:3px}
+.speaker p {line-height:1.5;font-size:.97rem}
+.speaker .txt {flex:auto}
+.speaker .link {white-space:nowrap;align-self:flex-start}
+.link {font-size:.89rem;font-weight:600;color:#b7ccdd;gap:6px}
+.link:hover {color:var(--gold)!important}
+.cards {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:17px}
+.card {text-align:left;align-items:stretch;justify-content:center;gap:11px;border:1px solid #36506a;border-radius:10px;background:#1b2c42;padding:15px;flex-direction:column;min-width:0;position:relative}
+.card:not(:disabled):hover,.secondary:not(:disabled):hover {background:#233952;border-color:#64809b}
+.card.on,.card.on:hover:not(:disabled) {border-color:var(--gold);background:#343234;box-shadow:inset 0 0 0 1px #ffcd662e}
+.card .pic {display:flex;align-items:center;gap:11px;white-space:nowrap}
+.card .num {font-size:1.02rem}
+.card strong {font-size:1rem}
+.card .box {display:grid;place-items:center;width:23px;height:23px;border-radius:6px;border:1px solid #49617a;color:#e4edff;background:#2b425b}
+.card.on .box {color:#1b2236;border-color:var(--gold);background:var(--gold)}
+.card .cost {display:flex;justify-content:space-between;gap:4px;font-size:.9rem;color:#d6e1ee;font-weight:500;align-items:center}
+.cost b {color:var(--gold);font-family:var(--mono);font-weight:600}
+.pad {padding:clamp(17px,1.55vw,25px)}
+.balance {position:relative;overflow:hidden;background:linear-gradient(125deg,#192d45,#162539)}
+.amt {display:flex;align-items:baseline;font-weight:700;font-size:clamp(2.25rem,3.2vw,3.15rem);line-height:1.2;margin:9px 0 19px;gap:10px;white-space:nowrap}
+.amt small {color:var(--gold);font-size:1rem;letter-spacing:0}
+.amt.long {font-size:1.72rem}
+.track {display:flex;overflow:hidden;height:8px;border-radius:3px;background:#273d53;gap:3px}
+.track i {display:block;transition:width .35s}
+.distrib {display:grid;grid-template-columns:1fr 1fr;margin-top:12px;gap:10px}
+.distrib small {display:flex;align-items:center;gap:7px;font-size:.89rem}
+.distrib small:before {content:"";width:7px;height:7px;background:var(--aqua);border-radius:2px}
+.distrib>div+div small:before {background:#9299f9}
+.distrib b {display:block;margin-top:3px;font-size:1.1rem}
+.actions {display:flex;gap:9px;flex-wrap:wrap}
+.actions>* {flex:1;white-space:nowrap}
+.balance .actions {margin-top:20px}
+.secondary,.primary,.outline {min-height:43px;font-size:.94rem;border-radius:8px;padding:9px 14px;white-space:nowrap}
+.secondary {color:#e5edfa;background:#23374e;border:1px solid #385069}
+.outline {color:var(--gold);background:#ffce7310;border:1px solid #cba15c65}
+.primary {background:linear-gradient(#ffda78,#ffc355);color:#251e20;border:1px solid #ffd881;box-shadow:inset 0 2px #ffeca3,0 3px 0 #b27532;font-weight:750}
+.primary:hover:not(:disabled) {background:#ffe09a;color:#2b2030}
+.wide {width:100%}
+.check {display:flex;flex-direction:column;gap:16px}
+.check .detail {display:grid;gap:11px;margin-top:auto}
+.bill {font-size:.96rem;line-height:1.4;color:#c0ccda}
+.bill b {color:#eef2f6;font-weight:500}
+hr {border:none;border-top:1px solid var(--edge);margin:0}
+.total {font-size:1.06rem;font-weight:600}
+.total .num {font-size:1.2rem}
+.switch {gap:7px;font-size:.87rem;color:var(--dim);font-weight:500;white-space:nowrap}
+.switch i {position:relative;border-radius:12px;width:30px;height:17px;background:#415873}
+.switch i:before {content:"";position:absolute;left:3px;top:3px;width:11px;height:11px;background:#e6f2fa;border-radius:12px;transition:left .12s}
+.switch.on i {background:#58c3ae}.switch.on i:before {left:16px;background:#0e2c30}
+.check .primary {min-height:51px;font-size:1.04rem}
+.next {border-radius:9px;background:#0f1d30;padding:12px 14px;display:grid;gap:7px;font-size:.91rem}
+.foot {display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;font-size:.84rem;color:var(--dim);flex-wrap:wrap}
+.foot .row {gap:16px}
+.foot button {font-size:.87rem}
+.sheet {max-width:1100px;margin:0 auto;display:grid;gap:17px}
+.sheet>.panel,.section {display:grid;gap:18px}
+.twin {display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tile {background:#0f1c2d;border:1px solid #283e55;border-radius:10px;padding:15px 17px}
+.tile p,.info p {font-size:.95rem;color:#bfd0e0}
+.list {display:grid;gap:9px}
+.ledger {display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr));max-height:420px;overflow:auto;padding:3px}
+.coin {display:flex;text-align:left;align-items:center;justify-content:flex-start;gap:12px;min-width:0}
+.coin b,.coin small {display:block}
+.coin.on,.secondary.on {box-shadow:inset 0 0 0 1px var(--aqua);border-color:var(--aqua);color:var(--aqua)}
+.coin.active {background:#284054}
+.between {display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.legend {display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.legend button {font-size:.9rem;min-height:38px}
+.big {font-size:1.7rem;line-height:1.25;font-weight:750}
+.statline {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.statline strong {font-size:1.3rem;display:block;margin-top:6px;overflow-wrap:anywhere}
+.labs {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.scenario {background:#101d2e;border:1px solid var(--edge);border-radius:10px;padding:16px;display:grid;gap:12px}
+.scenario select {width:100%}
+.scenario .secondary {padding:7px;font-size:.88rem;min-height:35px}
+.highlight {border:1px solid #497668;background:#15353a;padding:15px 18px;border-radius:9px;display:grid;gap:6px}
+.note {font-size:.9rem;color:var(--dim);line-height:1.6}
+input:not([type=range]),select {padding:12px 15px;border:1px solid #496078;border-radius:8px;background:#0c1b2c;min-width:0;max-width:100%;font-size:1rem;outline-offset:3px}
+select {appearance:none;padding:10px 36px 10px 13px;background-image:linear-gradient(45deg,transparent 50%,#99b1cc 50%),linear-gradient(135deg,#99b1cc 50%,transparent 50%);background-position:calc(100% - 17px) 50%,calc(100% - 11px) 50%;background-size:6px 6px,6px 6px;background-repeat:no-repeat}
+input[type=range] {width:100%;accent-color:var(--gold);margin:7px 0;cursor:pointer}
+label.field {display:grid;gap:7px;font-weight:600}
+.field input {width:100%}
+dialog {width:min(530px,93vw);color:var(--text);max-height:88vh;max-height:88dvh;background:#16263a;border:1px solid #435974;border-radius:16px;padding:0;box-shadow:0 15px 90px #02071282}
+dialog::backdrop {background:#030914a6;backdrop-filter:blur(5px)}
+dialog #content {display:grid;gap:16px}
+dialog h2 {font-size:1.2rem}
+dialog .primary {min-height:46px}
+#toast {bottom:26px;position:fixed;z-index:8;left:50%;transform:translate(-50%,14px);width:max-content;max-width:91vw;opacity:0;pointer-events:none;transition:all .18s;padding:12px 20px;border-radius:9px;background:#203c46;color:#d9ffef;box-shadow:0 6px 17px #0a172481;border:1px solid #619584}
+#toast.show {opacity:1;transform:translate(-50%,0)}
+.info {display:grid;gap:6px}
+.log {border-left:3px solid #68cbbb;display:grid;gap:9px}
+.log small {line-height:1.7}.tag {font-family:var(--mono);font-size:.86rem;border-radius:6px;padding:3px 8px;background:#2c4058;color:#dbe9f6}
+#err {font-size:.9rem;color:var(--orange)}
+#err:empty {display:none}
+@media(max-width:1170px){
+ .wrap{width:95%}.board{gap:14px;grid-template-columns:minmax(0,2.2fr) minmax(295px,1fr)}.column{gap:14px}
+ .card{padding:10px}.card .pic{gap:7px}.cards{gap:9px}.card .cost{font-size:.83rem}
+ .pad,.supply{padding:16px}.check{gap:13px}.check .detail{gap:10px}.amt{margin:6px 0 12px}.balance .actions{margin-top:14px}
+ .speaker p{font-size:.94rem}.speaker{gap:10px}.card .box{width:19px;height:19px}
+ .balance .secondary{font-size:.9rem;padding:8px}.next{padding:11px}
+}
+@media(max-width:980px){
+ nav{gap:16px}.logo{gap:7px;font-size:1.22rem}.top{gap:10px}.tools .pill{margin-right:1px}nav button{gap:5px;font-size:.94rem}.tools{gap:1px}
+ .card .pic svg{width:28px;height:28px}.card .pic{gap:6px}.card .num{font-size:.9rem}.card strong{font-size:.95rem}
+ .hud{top:9px;left:9px;right:9px}.hud span,.hud button{padding:6px 9px;gap:6px;font-size:.85rem;min-height:30px}
+ .label{font-size:.8rem;padding:4px 7px}
+ .board{grid-template-columns:minmax(0,2.1fr) minmax(275px,1fr);gap:12px}
+ .supply,.pad{padding:13px}.cards{gap:7px}.card{padding:9px;gap:5px}.card .cost{flex-wrap:wrap}.card .pic{flex-wrap:wrap}
+ .speaker .link svg{display:none}.speaker .avatar{width:44px;height:44px}
+ .check{gap:10px}.check .primary{min-height:45px}.balance .actions{gap:6px}.distrib{margin-top:8px}
+ .ledger{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:840px){
+ .wrap{width:94%}.top{flex-wrap:wrap;gap:0;min-height:auto;padding-top:12px}.tools{gap:5px}
+ nav{order:3;justify-content:space-around;flex-basis:100%;height:50px;gap:6px;margin-top:4px}
+ nav button{font-size:.96rem;gap:7px}
+ .board{display:flex;flex-direction:column;gap:13px}.column{gap:13px}.right{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+ .card .cost{font-size:.86rem}.card{padding:13px;gap:10px}.cards{gap:10px}
+ .speaker .avatar{width:48px;height:48px}.speaker .link svg{display:inline}
+ .pad,.supply{padding:17px}.amt{margin:11px 0 17px}.labs{grid-template-columns:1fr 1fr}.check{gap:12px}
+ .check .detail {gap:9px}.distrib{margin-top:13px}.balance .actions{margin-top:19px}
+ .twin{grid-template-columns:1fr}.sheet{gap:12px}.legend{gap:6px}
+ .foot{margin-top:12px}.location0{top:24%}
+}
+@media(max-width:600px){
+ .wrap{width:94%}.top{padding-top:9px}.logo{font-size:1.15rem}.logo small{font-size:.7rem}.logo svg{width:36px;height:36px}.tools .pill{font-size:.78rem;padding:5px 9px}.tools{gap:2px}
+ nav{height:46px}nav button{font-size:.88rem;gap:5px;padding:2px 0}nav svg{width:16px}
+ main{padding-top:12px}.world{aspect-ratio:1.78}.label{font-size:.75rem;padding:3px 6px;gap:4px}.label b{font-size:.8rem}.location0{top:33%}.location2{top:46%}.location1{top:36%}
+ .hud span,.hud button,.seaBtn{padding:5px 8px;font-size:.76rem;min-height:26px;gap:5px}.hud b{font-size:.84rem}
+ .hud svg,.seaBtn svg{width:16px;height:16px}.seaBtn{bottom:8px;right:9px}
+ .column,.board{gap:10px}.board .panel,.world{border-radius:11px}
+ .supply,.pad {padding:13px}.speaker{gap:10px}.speaker .avatar{width:42px;height:42px}.speaker .avatar svg{width:41px;height:41px}
+ .speaker .link{font-size:.82rem;position:absolute;right:14px;top:13px}.supply{position:relative}.speaker h2{font-size:.92rem}.speaker p{font-size:.89rem}
+ .cards{gap:7px;margin-top:13px}.card{padding:9px 8px;gap:5px}.card .pic{gap:4px}.card .pic svg{width:23px;height:23px}.card strong{font-size:.91rem}
+ .card .cost{display:grid;gap:3px;font-size:.81rem}.card .box{width:17px;height:17px}.card .box svg{width:14px}.cost .num{font-size:.9rem}
+ .right{display:contents}.balance{position:relative}.balance .amt{font-size:1.6rem;letter-spacing:-.04em;line-height:1.3;margin:6px 0 9px}.balance .amt.long{font-size:1.28rem}
+ .balance .actions{position:absolute;right:13px;top:43px;gap:5px;margin:0}
+ .balance .secondary{padding:6px 10px;font-size:.86rem;min-height:33px}.balance .actions svg{display:none}.distrib{margin-top:8px}
+ .distrib>div{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.distrib b{font-size:.97rem;margin:0}.distrib small{font-size:.85rem}
+ .check{gap:12px}.check .detail{gap:7px}
+ .ledger{grid-template-columns:1fr;max-height:310px}.statline{gap:6px}.statline .tile{padding:10px}.statline strong{font-size:1rem}
+ .labs{gap:8px}.scenario{padding:12px;gap:9px}.big{font-size:1.4rem}
+ .tile{padding:12px}.section,.sheet>.panel{gap:13px}.foot{gap:10px;font-size:.8rem}
+ .legend button {padding:8px 10px}.legend{gap:7px}.legend select{max-width:100%}.foot .row{gap:12px}
+ .icon{width:32px;height:32px}h1{font-size:1.32rem}.minor,.note{font-size:.84rem}
+}
+@media(max-width:390px){.balance .actions .secondary{padding:5px 7px}.card .pic svg{display:none}.speaker .link svg{display:none}.balance .amt{font-size:1.39rem}nav button{font-size:.82rem}.distrib>div{gap:5px}.tools .pill{padding:5px 8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* Keep enlarged figures readable on narrow devices. */
+.team .num,.tile .num {overflow-wrap:anywhere;min-width:0;text-align:right}
+.tile.statline .num,.statline .tile .num {text-align:left}
+#report .highlight b {overflow-wrap:anywhere}
+.card .cost > * {white-space:nowrap}
+.card .cost {flex-wrap:wrap}
+.balance .actions > button {min-width:0;gap:5px;padding-left:8px;padding-right:8px}
+.hud button,.hud span {white-space:nowrap}
+.label {background:#102031eb}
+@media(max-width:600px){.balance:has(.long) .actions{position:static;margin-top:12px}
+.balance .actions > button{padding-left:7px;padding-right:7px}
+.balance .actions{top:42px}
+.wallet td{min-width:0}.team .num {font-size:.94rem}.scenario .num{overflow-wrap:anywhere}}
+@media(max-width:350px){.balance .actions{position:static;margin-top:12px}nav button svg{display:none}.card{padding:8px 7px}.card .box{width:16px;height:16px}.hud span,.hud button{font-size:.72rem}}
+.dispatch{display:flex;align-items:center;justify-content:space-between;color:var(--dim);font-size:.84rem;line-height:1.5;gap:10px;padding-top:12px}
+.dispatch button,.dispatch a{color:var(--aqua);text-decoration:none;font-weight:600}
+.dispatch button:first-child{color:var(--gold)}.dispatch .row{gap:20px}
+.dispatch a:hover,.dispatch button:hover{text-decoration:underline;text-underline-offset:4px}
+#modal:has(video){width:min(980px,94vw)}
+#modal video{display:block;width:100%;border-radius:9px;aspect-ratio:16/9;background:#060f1d}
+.cargo{display:flex;flex-wrap:wrap;gap:12px}
+.cargo span{display:inline-flex;align-items:center;gap:6px;font-size:.91rem}
+.tides{display:grid;grid-template-columns:repeat(14,1fr);gap:5px}
+.tides button{display:grid;gap:5px;background:#0e1c2e;border:1px solid var(--edge);border-radius:7px;padding:7px 2px;justify-items:center}
+.tides button[aria-pressed=true]{border-color:var(--aqua);background:#1d3b46}
+.tides span{height:32px;display:flex;align-items:end;gap:3px}
+.tides i{width:10px;background:var(--gold);border-radius:2px}
+.tides i+i{background:var(--aqua)}
+.tides small{font-size:.77rem}
+@media(max-width:780px){.dispatch .wideOnly{display:none}.dispatch .row{gap:11px}.dispatch{font-size:.79rem;gap:5px}.tides{grid-template-columns:repeat(7,1fr)}}
+@media(max-width:385px){.dispatch{font-size:.73rem}.dispatch .row{gap:8px}.tides i{width:7px}.tides small{font-size:.68rem}.tides{gap:3px}}
+</style></head>
+<body>
+<header><div class="wrap top">
+<div class="logo"><span id="mark"></span><div>潮汐港<small>TIDEPORT</small></div></div>
+<nav id="nav" aria-label="主菜单"></nav>
+<div class="row tools"><button class="pill" data-act="import"><i class="dot"></i>只读快照</button><button class="icon" id="sound" data-act="sound" title="开关音效" aria-label="开关音效"></button><button class="icon" data-act="help" id="how" title="玩法与说明" aria-label="玩法与说明"></button></div>
+</div></header>
+<div class="wrap dispatch"><span>比特币模拟钱包 <span class="wideOnly">· 14 天港口经营 · 无真实收付</span></span><div class="row"><button data-act="lab:3">船长的口信</button><button data-act="film">▶ 预告片</button><a href="https://github.com/Ericnotme/weijia-open-studio/tree/main/tideport" target="_blank" rel="noreferrer noopener">源码 ↗</a></div></div>
+<main class="wrap" id="main"></main>
+<dialog id="modal"><div class="pad" id="content"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>请下载文件并用浏览器打开，启用 JavaScript 即可游玩。无需联网。</noscript>
+<script>/* Tideport. Integer satoshi ledger and deterministic harbor simulation.
+   This module has no I/O, signing, address handling or blockchain connection. */
+const Port = (() => {
+  "use strict";
+  const DAYS = 14, TARGET = 34, MAX = 2100000000000000;
+  const goods = [
+    { name:"灯油", place:"灯塔", unit:"桶", action:"补充灯油", price:1200, size:4, cap:8, gift:"油", icon:"oil", tint:"#ffbd58" },
+    { name:"船材", place:"船坞", unit:"份", action:"修理拖船", price:2100, size:6, cap:12, gift:"木", icon:"wood", tint:"#f7a174" },
+    { name:"口粮", place:"集市", unit:"袋", action:"购入口粮", price:1500, size:6, cap:12, gift:"粮", icon:"fish", tint:"#7edcce" }
+  ];
+  const names = "白鹭 青鸟 海盐 晚星 琥珀 银湾 浪花 鲸歌 南风 远山 绯帆 云雀 晨露 逐月 北辰 云雀岛 灯鱼 金桂 雪松 信风 苍梧 星螺 月见 素帆".split(" ");
+  const ship = id => names[id]+"号";
+  const sum = a=>a.reduce((n,x)=>n+x,0);
+  const values = coins => sum(coins.map(c=>c.v));
+  const free = s => s.coins.filter(c=>c.until<=s.day);
+  const clone = s => JSON.parse(JSON.stringify(s));
+  function hash(n) {
+    n = Math.imul(n ^ n >>> 16, 0x7feb352d);
+    n = Math.imul(n ^ n >>> 15, 0x846ca68b);
+    return (n ^ n >>> 16) >>> 0;
+  }
+  function weather(seed,day) {
+    const r=hash(seed*73+day*119);
+    const kind=day===1?1:day===2?0:day===3?2:[0,0,1,0,2,1,0,0][r%8];
+    const rate=day===1?2:day===2?4:day===3?19:day%5===0?1:[2,3,6,8,13,17,22,3,2,4][(r>>>5)%10];
+    return {kind, title:["晴朗","晨雾","大风"][kind], oil:kind===1?2:1, wood:kind===2?2:1, rate};
+  }
+  function spawn(s){
+    // Vessels turned away wait once. Regulars return after three days.
+    const line=s.queue.filter(b=>!b.wait).map(b=>({id:b.id,wait:true}));
+    const due=s.visits.map((_,id)=>id).filter(i=>s.due[i]>0&&s.due[i]<=s.day).sort((a,b)=>s.due[a]-s.due[b]||a-b);
+    for (const id of due) {
+      if(line.length>=5) break;
+      line.push({id,wait:false}); s.due[id]=0;
+    }
+    const fresh = s.day===1 ? 3 : 1+hash(s.seed*31+s.day)%3;
+    const start=s.day===1?0:hash(s.seed+s.day*91)%names.length;
+    for (let k=0,j=0;k<names.length&&j<fresh&&line.length<5;k++){
+      const id=(start+k)%names.length;
+      if(!s.due[id]&&!line.some(b=>b.id===id)&&!s.visits[id]){
+        line.push({id,wait:false}); j++;
+      }
+    }
+    s.queue=line;
+  }
+
+  // Only captains who have actually shared a queue can talk to one another.
+  // A letter replaces one cargo slot. No new goods or money are created.
+  function messages(s,missed,need) {
+    const sent=[],day=s.day;
+    if(!s.social)return sent;
+    for(const {id:a} of s.queue)for(const {id:b} of s.queue){
+      if(a!==b)s.ties[a][b]=(s.ties[a][b]||0)+1;
+    }
+    for(const {id:from} of missed){
+      const friends=Object.keys(s.ties[from]).map(Number)
+        .filter(to=>s.due[to]>day&&s.due[to]<=day+4&&!s.mail[to]&&to%3!==need)
+        .sort((a,b)=>s.ties[from][b]-s.ties[from][a]||s.due[a]-s.due[b]||a-b);
+      if(friends.length){
+        const to=friends[0],letter={day,from,to,need,expires:day+4,met:s.ties[from][to]};
+        sent.push(letter);s.mail[to]=letter;
+      }
+    }
+    return sent;
+  }
+  // Append-only coin origins survive spends. Never used for snapshots.
+  function ancestry(s,id){
+    const reached=new Set(),stack=[id];
+    while(stack.length){
+      const k=stack.pop(),c=s.origins?.[k];
+      if(!c||reached.has(k))continue;
+      reached.add(k);stack.push(...c.parents);
+    }
+    return [...reached].map(k=>s.origins[k]).sort((a,b)=>b.id-a.id);
+  }
+  function mint(s,v,source,until=0,parents=[],fee=0,paid=0) {
+    if(!Number.isSafeInteger(v)||v<=0||v>MAX||!Number.isSafeInteger(until)) throw Error("金额或日期不合法");
+    const c={id:s.serial++,v,source,until,day:s.day};
+    s.coins.push(c);
+    if(s.origins)s.origins[c.id]={...c,parents:[...parents],fee,paid};
+  }
+  function init(seed=137,social=false) {
+    let s={seed,day:1,stock:[0,0,3],serial:1,coins:[],queue:[],visits:names.map(()=>0),due:names.map(()=>0),
+      served:0,lost:0,fees:0,receipts:0,aid:0,spent:0,extra:0,log:[],custom:false,batch:true,smart:false};
+    if(social)Object.assign(s,{social:true,ties:names.map(()=>({})),mail:{},origins:{}});
+    [10000,6500,4500,2000,1000].forEach(v=>mint(s,v,"港务金"));
+    mint(s,8000,"钟楼",5); mint(s,10000,"钟楼",10);
+    spawn(s);
+    return s;
+  }
+  // P2WPKH-like model: fixed overhead + per-input + per-output. A change
+  // policy of 300 sats is part of the game, not a relay rule or a quote.
+  const bytes=(ins,outs)=>11+68*ins+31*outs;
+  function quote(coins,payments,rate) {
+    if(!payments.length) return {ok:true,fee:0,change:0,ids:[],value:0,bytes:0};
+    const value=sum(payments);
+    const ordered=coins.slice().sort((a,b)=>b.v-a.v||a.id-b.id);
+    let pool=0, ids=[];
+    for(const c of ordered){
+      if(c.v<=68*rate) break;
+      pool+=c.v; ids.push(c.id);
+      const change=pool-value-rate*bytes(ids.length,payments.length+1);
+      if(change>=300) return {ok:true,fee:pool-value-change,change,ids,value,bytes:bytes(ids.length,payments.length+1)};
+      if(pool>=value+rate*bytes(ids.length,payments.length)) return {ok:true,fee:pool-value,change:0,ids,value,bytes:bytes(ids.length,payments.length)};
+    }
+    const gap=Math.max(0,value+rate*bytes(ids.length,payments.length)-pool);
+    return {ok:false,ids:[],fee:0,change:0,value,gap,uneconomic:coins.filter(c=>c.v<=68*rate).length};
+  }
+  function deduct(s,q){
+    if(!q.ok)throw Error("预算不足");
+    s.coins=s.coins.filter(c=>!q.ids.includes(c.id));
+    if(q.change) mint(s,q.change,"找零",0,q.ids,q.fee,q.value);
+    s.fees+=q.fee;s.spent+=q.value;
+  }
+  function plan(s,choices,batch=s.batch,rate=weather(s.seed,s.day).rate) {
+    const items=goods.map((g,i)=>i).filter(i=>choices.includes(i)&&s.stock[i]<goods[i].cap);
+    const n={...s,coins:s.coins.slice(),origins:null},parts=[];
+    const costs=items.map(i=>goods[i].price);
+    const rows=batch&&costs.length?[costs]:costs.map(v=>[v]);
+    for(const row of rows){
+      const q=quote(free(n),row,rate);
+      if(!q.ok) return {ok:false,items,value:sum(costs),fee:0,blocked:q,rate,parts:[]};
+      parts.push(q);deduct(n,q);
+    }
+    return {ok:true,items,value:sum(costs),fee:sum(parts.map(p=>p.fee)),rate,parts,total:sum(costs)+sum(parts.map(p=>p.fee))};
+  }
+  function consolidate(s,ids){
+    const coins=free(s).filter(c=>ids.includes(c.id)), rate=weather(s.seed,s.day).rate;
+    const fee=rate*bytes(coins.length,1);
+    const v=values(coins)-fee;
+    return {ok:coins.length===ids.length&&ids.length>=2&&v>=300,fee,v};
+  }
+  function transaction(state,op) {
+    const s=clone(state),d=s.day,rate=weather(s.seed,d).rate, ids=op.ids||[];
+    const old=values(s.coins);
+    const coins=free(s).filter(c=>ids.includes(c.id));
+    if(d>DAYS) throw Error("本季已结束");
+    let title,detail,fee=0;
+    if(op.kind==="receive"){
+      if(!Number.isSafeInteger(op.v)||op.v<300||op.v>10000000||![1,4,12,24].includes(op.count)||op.v<op.count*300||s.coins.length+op.count>400)throw Error("请检查金额和笔数，每笔至少 300 聪，最多持有 400 笔");
+      const v=Math.floor(op.v/op.count);
+      for(let i=0;i<op.count;i++)mint(s,v+(i<op.v%op.count?1:0),"模拟收款");
+      title="模拟收款"; detail="收到 "+op.count+" 笔模拟资金。";s.custom=true;s.extra+=op.v;
+    } else if(op.kind==="send"){
+      if(!Number.isSafeInteger(op.v)||op.v<300||op.v>MAX) throw Error("请输入至少 300 聪的整数");
+      const q=quote(free(s),[op.v],rate);
+      deduct(s,q);fee=q.fee;
+      title="模拟转出";detail="城外支出 "+op.v+" 聪，动用 "+q.ids.length+" 笔，找零 "+q.change+" 聪。";
+    } else if(op.kind==="combine"){
+      const q=consolidate(s,ids);if(!q.ok)throw Error("归集后至少保留 300 聪");
+      s.coins=s.coins.filter(c=>!ids.includes(c.id));s.fees+=q.fee;mint(s,q.v,"归集",0,ids,q.fee);
+      fee=q.fee;title="归集零钱";detail="将 "+ids.length+" 笔合为一笔 "+q.v+" 聪的余额。";
+    } else if(op.kind==="lock"){
+      if(!coins.length||coins.length!==ids.length||!Number.isSafeInteger(op.until)||op.until<=d||op.until>DAYS)throw Error("请选可用资金和有效到期日");
+      for(const c of coins)c.until=op.until;
+      title="钟楼封存";detail=values(coins)+" 聪将在第 "+op.until+" 天开始时可用。";
+    } else throw Error("无法识别操作");
+    s.log.unshift({day:d,title,detail,fee,delta:values(s.coins)-old,close:values(s.coins)});
+    return s;
+  }
+  function next(state,choices,batch=state.batch,forcedRate){
+    if(state.day>DAYS)throw Error("本季已结束");
+    const s=clone({...state,log:[]}), d=s.day, w=weather(s.seed,d);
+    const old=values(s.coins),p=plan(s,choices,batch,forcedRate);
+    if(!p.ok)throw Error("可用金额不足，请调整补给");
+    for(const part of p.parts)deduct(s,part);
+    for(const i of p.items)s.stock[i]=Math.min(goods[i].cap,s.stock[i]+goods[i].size);
+    const light=s.stock[0]>=w.oil;
+    if(light&&s.queue.length)s.stock[0]-=w.oil;
+    const limit=light?s.queue.length:w.kind===0?1:0;
+    let served=[],gifts=[],lost=[],answered=[],expired=[],cause="",need=-1;
+    if(s.social)for(const m of Object.values(s.mail)){
+      if(m.expires<d){expired.push(m);delete s.mail[m.to]}
+    }
+    for(const b of s.queue){
+      if(served.length>=limit){need=0;cause="灯油不足";break}
+      if(s.stock[1]<w.wood){need=1;cause="船材不足";break}
+      if(!s.stock[2]){need=2;cause="口粮不足";break}
+      s.stock[1]-=w.wood;s.stock[2]--;
+      s.served++;served.push(b.id);
+      const note=s.mail?.[b.id],i=note?note.need:b.id%3;
+      if(note){
+        answered.push({...note,unloaded:s.stock[i]<goods[i].cap});
+        delete s.mail[b.id];
+      }
+      if(s.visits[b.id]>0&&s.stock[i]<goods[i].cap) {
+        // A returning ship unloads its cargo before the next tow starts.
+        s.stock[i]++;s.aid++;gifts.push({id:b.id,i});
+      }
+      s.visits[b.id]++;s.due[b.id]=d+3;
+      mint(s,1000,ship(b.id));s.receipts+=1000;
+    }
+    const missed=s.queue.slice(served.length);
+    lost=missed.filter(b=>b.wait).map(b=>b.id);
+    const sent=messages(s,missed,need);
+    s.lost+=lost.length;
+    s.queue=missed.filter(b=>!b.wait);
+    s.day++;
+    const unlock=values(s.coins.filter(c=>c.until===s.day));
+    const record={day:d,sent,answered,expired,title:"接待 "+served.length+" / "+state.queue.length+" 艘",served,gifts,light,missed:missed.length,lost,cause,
+      unlock,items:p.items,fee:p.fee,rate:p.rate,batch,value:p.value,delta:values(s.coins)-old,close:values(s.coins),
+      inputs:sum(p.parts.map(k=>k.ids.length)),change:sum(p.parts.map(k=>k.change))};
+    s.log=[record,...state.log];
+    if(s.day<=DAYS)spawn(s);
+    return s;
+  }
+  // Choose a minimal restock from this morning's publicly visible conditions.
+  function suggest(s) {
+    const w=weather(s.seed,s.day),n=s.queue.length, need=[w.oil,w.wood*n,n];
+    const items=[0,1,2].filter(i=>s.stock[i]<need[i]&&s.stock[i]<goods[i].cap);
+    if(plan(s,items).ok) return items;
+    let best=[],count=next(s,[]).served,cost=0;
+    for(let mask=1;mask<8;mask++) {
+      const use=items.filter(i=>mask&(1<<i)),q=plan(s,use);
+      if(q.ok){const v=next(s,use).served; if(v>count||v===count&&q.total<cost){count=v;cost=q.total;best=use}}
+    }
+    return best;
+  }
+  function factorial(s,a=0,b=1,days=1){
+    const runs=[[],[a],[b],[a,b]].map(items=>{
+      const q=plan(s,items);
+      if(!q.ok)return {items,ok:false};
+      let n=next(s,items);
+      for(let i=1;i<days&&n.day<=DAYS;i++)n=next(n,suggest(n));
+      return {items,ok:true,count:n.served-s.served,cost:q.total,fee:n.fees-s.fees,delta:values(n.coins)-values(s.coins),gifts:n.aid-s.aid};
+    });
+    return {runs,interaction:runs.every(r=>r.ok)?runs[3].count-runs[1].count-runs[2].count+runs[0].count:null};
+  }
+  function splitTest(k,rate){
+    const s=init();s.coins=[];
+    for(let i=0;i<k;i++)mint(s,24000/k,"实验");
+    const q=plan(s,[0,1],true,rate);
+    const n=next(s,q.ok?[0,1]:[],true,rate);
+    return {q,count:n.served,after:values(n.coins)};
+  }
+  function parseSnapshot(txt) {
+    if(typeof txt!=="string"||txt.length>4000000)throw Error("请选择小于 4 MB 的 JSON 文件");
+    let raw;
+    try{raw=JSON.parse(txt)}catch{throw Error("请使用有效的 JSON 数组，不要选择钱包备份文件")}
+    if(!Array.isArray(raw)||!raw.length||raw.length>5000)throw Error("需要 1 至 5,000 笔未花费输出");
+    const seen=new Set(),confirmed=[],pending=[];let total=0;
+    const core=Object.hasOwn(raw[0]||{},"amount");
+    for(const row of raw) {
+      if(!row||typeof row!=="object"||typeof row.txid!=="string"||!/^[0-9a-f]{64}$/i.test(row.txid)||!Number.isSafeInteger(row.vout)||row.vout<0||row.vout>4294967295)throw Error("交易编号或输出序号有误，请只选未花费输出列表");
+      const key=row.txid.toLowerCase()+":"+row.vout;
+      if(seen.has(key))throw Error("文件包含重复的输出，已停止读取");seen.add(key);
+      if(core===Object.hasOwn(row,"value")||core!==Object.hasOwn(row,"amount"))throw Error("缺少金额或金额单位不统一");
+      let sat,ok;
+      if(core){
+        const a=row.amount;
+        if(typeof a!=="number"||!Number.isFinite(a)||a<0||a>21000000||!Number.isSafeInteger(row.confirmations)||row.confirmations<0) throw Error("请检查 Bitcoin Core 金额或确认数");
+        sat=Math.round(a*1e8);
+        if(sat/1e8!==a)throw Error("比特币金额超出聪的精度");
+        ok=row.confirmations>0;
+      } else {
+        sat=row.value;
+        if(typeof row.status?.confirmed!=="boolean")throw Error("缺少 Esplora 确认状态");
+        ok=row.status.confirmed;
+      }
+      if(!Number.isSafeInteger(sat)||sat<0||sat>MAX-total)throw Error("金额超出范围");
+      total+=sat;(ok?confirmed:pending).push(sat);
+    }
+    return {confirmed,pending,kind:core?"Bitcoin Core":"Esplora"};
+  }
+  function stress(vals,rate) {
+    const threshold=rate*68,large=vals.filter(v=>v>threshold),stuck=vals.filter(v=>v<=threshold);
+    return {threshold,n:large.length,stuck:sum(stuck),net:Math.max(0,sum(large)-rate*bytes(large.length,1))};
+  }
+
+  // A replay changes one decision only, then both policies react to their own
+  // holdings. Snapshot amounts are used by value, never as keys or game saves.
+  function season(mergeDay=0,amounts=null) {
+    let s=init(137),rows=[];
+    if(amounts!==null){
+      s.coins=[];s.serial=1;
+      for(const v of amounts)if(v>0)mint(s,v,"副本");
+    }
+    let merge=null;
+    for(let d=1;d<=DAYS;d++){
+      const rate=weather(s.seed,d).rate;
+      const morning=free(s);
+      if(mergeDay===d){
+        const ids=morning.filter(c=>c.v<3000).map(c=>c.id);
+        const trial=consolidate(s,ids);
+        merge={...trial,n:ids.length,rate};
+        if(trial.ok)s=transaction(s,{kind:"combine",ids});
+      }
+      const stock=[...s.stock],available=free(s);
+      const costs=stress(available.map(c=>c.v),rate),items=suggest(s),n=next(s,items),log=n.log[0];
+      rows.push({day:d,open:values(morning),sats:values(available),net:costs.net,n:available.length,stuck:available.length-costs.n,
+        served:log.served.length,arrivals:s.queue.length,cum:n.served,cost:log.fee+(mergeDay===d&&merge?.ok?merge.fee:0),
+        stock,choices:items,rate,close:values(n.coins),lost:n.lost,aid:n.aid});
+      s=n;
+    }
+    return {merge,rows,served:s.served,fees:s.fees,final:values(s.coins)};
+  }
+
+
+  // Hold the morning order fixed across branches. If unaffordable,
+  // skip the basket and expose the skip, never borrow silently.
+  function signalTrial(seed=137,skip=4,good=1,policy) {
+    let a=init(seed,false),b=init(seed,true);
+    const rows=[];
+    for(let d=1;d<=DAYS;d++){
+      let use=policy?policy[d-1]:suggest(a);
+      if(!policy&&d===skip)use=use.filter(i=>i!==good);
+      const settle=s=>{
+        const ok=plan(s,use).ok;
+        const nextState=next(s,ok?use:[]);
+        const r=nextState.log[0];
+        return [nextState,{...r,ok,total:nextState.served,stock:[...nextState.stock]}];
+      };
+      let silent,letters;
+      [a,silent]=settle(a);[b,letters]=settle(b);
+      rows.push({day:d,use,silent,letters});
+    }
+    return {rows,a,b};
+  }
+  return {ancestry,signalTrial,season,init,weather,plan,quote,free,values,sum,next,suggest,transaction,consolidate,factorial,splitTest,goods,ship,DAYS,TARGET,parseSnapshot,stress};
+})();
+if(typeof module!=="undefined"&&module.exports)module.exports=Port;
+</script><script>/* Hand-drawn pixel scenery. Logical pixels are never smoothed. */
+const Harbor = (() => {
+  "use strict";
+  const W=540,H=264, sea=144;
+  let c,R;
+  const pos=n=>Math.round(n);
+  const rect=(x,y,w,h,color)=>{if(w<=0||h<=0)return;c.fillStyle=color;c.fillRect(pos(x),pos(y),pos(w),pos(h))};
+  const dot=(x,y,col)=>rect(x,y,1,1,col);
+  const line=(x,y,a,b,col,w=1)=>{
+    let d=Math.max(Math.abs(a-x),Math.abs(b-y),1);for(let i=0;i<=d;i++)rect(x+(a-x)*i/d,y+(b-y)*i/d,w,w,col)
+  };
+  const disc=(x,y,r,col,ratio=1)=>{
+    for(let j=-Math.floor(r*ratio);j<=Math.floor(r*ratio);j++){
+      let n=Math.round(Math.sqrt(Math.max(0,r*r-j*j/(ratio*ratio))));
+      rect(x-n,y+j,2*n+1,1,col);
+    }
+  };
+  const poly=(points,col)=>{
+    let yy=points.map(p=>p[1]);
+    for(let y=Math.min(...yy);y<=Math.max(...yy);y++){
+      const xs=[];
+      for(let i=0;i<points.length;i++){
+        const [x1,y1]=points[i],[x2,y2]=points[(i+1)%points.length];
+        if((y1<=y&&y2>y)||(y2<=y&&y1>y))xs.push(x1+(x2-x1)*(y-y1)/(y2-y1))
+      }
+      xs.sort((a,b)=>a-b);
+      for(let i=0;i<xs.length;i+=2)rect(pos(xs[i]),y,pos(xs[i+1])-pos(xs[i])+1,1,col)
+    }
+  };
+  const ink="#192542",dark="#22365a",bark="#523448",wood="#a66042",oak="#d78646",gold="#ffd674",foil="#fff4b9",red="#dc5036";
+  function rand(seed){let z=seed;return n=>{z=(Math.imul(z,1664525)+1013904223)>>>0;return Math.floor(z*n/4294967296)}}
+  const pick=a=>a[R(a.length)];
+  function bands(y,h,colors){
+    for(let i=0;i<h;i++){
+      let idx=i/h*(colors.length-1), k=Math.floor(idx),u=idx-k;
+      let channel=j=>parseInt(colors[k].slice(j,j+2),16)*(1-u)+parseInt(colors[k+1].slice(j,j+2),16)*u;
+      rect(0,y+i,W,1,'rgb('+[0,2,4].map(j=>pos(channel(j))).join(',')+')')
+    }
+  }
+  function cloud(x,y,size){
+    const pts=[];
+    for(let i=0;i<14;i++){
+      const t=i/13, r=2+Math.floor((size/6+R(6))*Math.sin(Math.PI*t));
+      pts.push([x+pos(t*size),y-R(3)-pos(r*.5),r]);
+    }
+    for(const [dy,col] of [[-2,"#fff2bf"],[0,"#ffcf9b"],[4,"#f4abab"]]){
+      for(const [a,b,r] of pts)disc(a,b+dy,r,col,.65);
+      rect(x-7+R(11),y+dy,size+5,2,col);
+    }
+    for(let i=0;i<12;i++)rect(x+R(size+24)-15,y+R(8)+2,R(22)+3,1,pick(["#ffd397","#ffe3a9","#fff2bd"]))
+  }
+  function ridge(y,amp,phase,front,edge,shine) {
+    let last=y;
+    for(let x=0;x<W;x++){
+      let yy=Math.floor(y+amp*(Math.sin(x/23+phase)*.49+Math.cos(x/13+phase*2)*.3+Math.sin(x/54)*.44+Math.sin(x/6)*.12)+R(3)/2);
+      rect(x,yy,1,sea-yy+1,front);
+      if(yy<last)rect(x,yy,1,R(5)+1,edge);
+      if(R(7)===0)line(x,yy+R(4),x-6,yy+7,shine);
+      last=yy;
+    }
+  }
+  function sky(){
+    bands(0,sea+1,["357db1","68becf","ffd79c","ffbb7d","ffde99"]);
+    for(let i=0;i<55;i++)rect(R(W),R(98)+13,R(38)+2,1,"#ffedbd36");
+    for(const p of [[-15,42,76],[48,65,38],[84,32,35],[217,47,45],[241,41,92],[303,50,44],[370,31,105],[448,53,135],[2,98,94],[122,94,73],[364,86,67]])cloud(...p);
+    for(let r=51;r>16;r-=3)disc(165,77,r,"#ffdd6a17");
+    disc(165,77,17,"#ffe997");disc(165,77,16,"#fffdd1");
+    for(let i=0;i<9;i++)rect(103+R(103),77+R(25),5+R(32),1,"#ffec9d94");
+    ridge(110,24,5,"#cf8690","#ffc58e","#e29996");
+    ridge(122,18,2,"#956f91","#f9a48a","#b57791");
+    for(let i=0;i<26;i++){let x=R(540);rect(x,112+R(21),R(53)+6,1,"#ffc5a16e")}
+    ridge(135,13,1,"#496581","#bc8188","#836d88");
+    for(let i=0;i<175;i++){
+      let x=R(540),y=141-R(6);
+      if(x>109&&x<191)continue;
+      let h=1+R(6);rect(x,y-h,3,h+9,"#556583");rect(x,y-h,3,1,"#d8917d");
+      if(R(8)===0){rect(x,y-h-7,3,8,"#5b5e79");line(x+1,y-h-14,x+1,y-h-6,"#5b5e79")}
+    }
+    rect(0,sea-2,W,2,"#ffdc97");
+    bands(sea,H-sea,["87d2c3","3fadd0","2384ad","126297","103568"]);
+    for(let i=0;i<1750;i++){
+      const x=R(W),y=sea+R(H-sea),l=2+R(y<180?10:20);
+      const col=pick(["#66efdf54","#ace8d65a","#00376240","#02377060","#227dac","#06558f60"]);
+      rect(x,y,l,1,col);
+      if(i%6===0)rect(x+2,y+1,l*.45,1,col);
+    }
+    for(let i=0;i<210;i++){
+      let y=sea+R(100),x=165+R(Math.floor((y-120)*.86))-Math.floor((y-120)*.43);
+      rect(x,y,2+R(14),1,pick(["#fffdc3","#ffd57ab0","#ffb16c91","#ffe39870"]));
+    }
+  }
+  function bush(x,y,r,bright=false){
+    let p=bright?["#233e4a","#19705d","#689950","#acc856","#f3d16b"]:["#132d48","#154759","#16675c","#469653","#9cbd57"];
+    disc(x,y,r,p[0],.74);
+    for(let i=0;i<11;i++){
+      let a=x+R(2*r)-r,b=y-R(r);
+      disc(a,b,R(Math.ceil(r/2))+2,p[1]);disc(a-1,b-2,2+R(3),p[2]);
+      if(i%3)disc(a-2,b-3,2,p[3]);
+      rect(a-2,b-5,2,1,p[4]);
+    }
+  }
+  function pine(x,y,h) {
+    rect(x-1,y-h,2,h,bark);
+    for(let i=h-5;i>0;i--){
+      let w=pos(i/5+Math.sin(i*.65)+1);
+      rect(x-w,y-h+i,2*w+1,1,"#174157");
+      rect(x-w,y-h+i,w,1,"#216156");
+      rect(x-w,y-h+i,1+R(2),1,"#82a353");
+    }
+  }
+  function cliff(x,y,w,h){
+    const rock=["#203657","#374363","#535273","#81627a","#bb8278"];
+    for(let i=0;i<12;i++)rect(x-3+R(15),y+h+R(15),w-9+R(20),1,pick(["#204067aa","#153766a9","#19486caa"]));
+    for(let j=h;j>=0;j--){
+      const b=Math.floor(Math.sin(j*.38)*2+j*.12);
+      rect(x-b,y+j,w+b*2,1,rock[0])
+    }
+    for(let a=x;a<x+w;){
+      const l=R(8)+4,t=y+R(6),height=h-R(8);
+      rect(a,t,l,height,rock[1]);rect(a,t,l-2,R(height),rock[2]);
+      rect(a,t,2,height,rock[3]);rect(a,t,l,3,rock[4]);
+      for(let k=0;k<5;k++)rect(a+R(l),t+R(height),1,R(6)+1,pick(rock));
+      a+=l;
+    }
+    for(let a=x-7;a<x+w+6;a+=3){
+      let b=y+h+R(4)-4;disc(a,b,R(4)+2,rock[0]);rect(a-2,b-3,3,1,rock[3]);
+      if(R(3))rect(a-2,b+4,3+R(6),1,"#87ded3");
+    }
+    rect(x-3,y-2,w+6,6,"#344d47");
+    for(let j=0;j<w+6;j++){
+      let a=x+j-3,b=y-R(3);
+      rect(a,b,1,R(8)+2,pick(["#166456","#506f3b","#324f41"]));
+      rect(a,b,1,2,pick(["#ffdb71","#8cba4c","#bfd45c"]));
+    }
+  }
+  function tile(x,y,w,h,teal,shift=0){
+    const colors=teal?["#152845","#21466a","#186076","#258b87","#70c39a"]:["#52293f","#8e363b","#c34a37","#e9703b","#ffb34e"];
+    for(let j=h+1;j>=0;j--){
+      const left=x+Math.round((h-j)*shift/h),end=w-Math.round((h-j)*shift*.45/h);
+      rect(left-1,y+j,end+3,1,colors[0]);
+      if(j>=h)continue;
+      rect(left,y+j,end,1,colors[j%4===3?1:2]);
+      for(let i=0;i<end-3;i+=4)rect(left+i+j%2,y+j,3,1,colors[j%4===3?1:2+R(2)]);
+      rect(left,y+j,1,1,colors[4]);
+    }
+    rect(x+shift-1,y-1,w-pos(shift*.4)+2,2,colors[4]);
+  }
+  function windowAt(x,y,lit=true){
+    rect(x-1,y-1,6,8,bark);rect(x,y,4,6,lit?gold:dark);rect(x,y,1,6,lit?foil:"#3e6991");
+    rect(x,y+2,4,1,bark);rect(x+2,y,1,6,bark);rect(x-1,y+6,6,1,oak);
+  }
+  function cottage(x,y,w,h,teal=false,floors=1){
+    const top=y-h;
+    rect(x-1,top,w+2,h+1,ink);rect(x,top,w,h,"#cf7953");rect(x,top,pos(w*.56),h,"#f4b872");
+    rect(x,top,2,h,wood);rect(x+w-3,top,3,h,bark);
+    rect(x+pos(w*.56),top,2,h,bark);rect(x,top,w,4,bark);
+    for(let j=0;j<floors;j++){
+      const b=y-j*12-10;
+      rect(x,b-2,w,2,bark);
+      for(let a=x+4;a<x+w-5;a+=9)windowAt(a,b,j%2||a%3!==1);
+    }
+    rect(x+4,y-10,7,10,ink);rect(x+5,y-8,5,8,wood);rect(x+6,y-6,1,1,gold);
+    rect(x+w-10,top-15,5,13,bark);rect(x+w-10,top-14,2,9,oak);
+    rect(x+w-11,top-16,7,2,ink);
+    tile(x-3,top-12,w+6,13,teal,7);
+    rect(x-4,top+1,w+7,2,ink);
+    for(let a=x;a<x+w;a+=6)rect(a,top+2,2,2,bark);
+  }
+  function spire(x,y,w,h,teal){
+    const col=teal?["#102845","#1d4666","#246d78","#4cad99","#abd480"]:["#492339","#942e3c","#dd4936","#ff8843","#ffd271"];
+    for(let j=0;j<h;j++){
+      const k=Math.ceil(Math.pow(j/h,1.5)*w);
+      rect(x-k-1,y+j,2*k+3,1,col[0]);rect(x-k,y+j,2*k,1,col[1]);
+      rect(x-k,y+j,k+1,1,col[2]);rect(x-k,y+j,Math.floor(k/2),1,col[3]);
+      dot(x-k,y+j,col[4]);if(j%5===0)rect(x-k,y+j,k*2,1,col[0]+"88");
+    }
+    rect(x-w-1,y+h,w*2+3,2,ink);
+  }
+  function flag(x,y,col=red){
+    rect(x,y,1,16,ink);rect(x-1,y-1,3,2,gold);
+    rect(x+1,y+1,6,5,col);rect(x+7,y+2,6,5,col);rect(x+13,y+1,2,2,col);
+    rect(x+13,y+6,2,1,col);rect(x+1,y+1,6,1,"#ffcc71");
+  }
+  function lightHouse(x,y){
+    for(let j=0;j<58;j++){
+      const w=9+Math.floor(j*.105);
+      let colors= Math.floor((j+2)/13)%2?["#952f43","#db4637","#ff6e41","#ff9d59"]:["#906778","#e5af98","#ffe2b0","#fff5ca"];
+      rect(x-w-1,y-58+j,2*w+3,1,ink);
+      rect(x-w,y-58+j,2*w+1,1,colors[0]);
+      rect(x-w,y-58+j,w+4,1,colors[1]);rect(x-w,y-58+j,w,1,colors[2]);rect(x-w+2,y-58+j,3,1,colors[3]);
+    }
+    for(let i=0;i<3;i++){let b=y-49+i*14;rect(x-3+i,b,4,7,ink);rect(x-2+i,b+1,2,4,"#357292");rect(x-4+i,b+6,6,1,oak)}
+    rect(x-5,y-12,11,12,ink);rect(x-3,y-10,7,10,wood);rect(x-3,y-10,2,10,oak);dot(x+2,y-5,gold);
+    rect(x-17,y-2,35,3,ink);rect(x-16,y-3,33,2,wood);
+    rect(x-13,y-58,27,4,ink);rect(x-16,y-60,33,3,bark);
+    rect(x-10,y-76,21,17,ink);rect(x-8,y-74,17,13,"#407990");rect(x-7,y-74,6,13,"#7cd5cf");
+    for(let i=-15;i<=15;i+=5)rect(x+i,y-65,1,6,ink);
+    rect(x-15,y-65,31,1,ink);rect(x-15,y-60,31,1,gold);
+    rect(x-12,y-77,25,2,ink);spire(x,y-90,13,13,false);flag(x,y-100)
+  }
+  function clock(x,y) {
+    rect(x-14,y-52,29,52,ink);rect(x-13,y-51,25,51,"#ae6052");rect(x-12,y-51,17,51,"#f5b265");
+    rect(x-10,y-51,2,51,"#ffdf87");rect(x+6,y-51,2,51,wood);
+    for(let i=1;i<=3;i++)rect(x-15,y-14*i,30,3,bark);
+    rect(x-17,y-47,35,3,ink);rect(x-16,y-47,33,1,gold);
+    for(let i=-1;i<=1;i++)windowAt(x-2+8*i,y-23);
+    disc(x,y-36,11,ink);disc(x,y-36,9,wood);disc(x,y-36,8,foil);
+    for(let i=0;i<12;i++){const r=i*Math.PI/6;dot(x+Math.cos(r)*7,y-36+Math.sin(r)*7,bark)}
+    line(x,y-36,x+4,y-40,bark);line(x,y-36,x-3,y-38,bark);rect(x-1,y-37,2,2,ink);
+    spire(x,y-81,16,30,true);flag(x,y-90);
+  }
+  function awning(x,y,w,col){
+    for(let i=0;i<w;i+=6){
+      const k=i%12?col:"#ffe8aa";
+      for(let j=0;j<8;j++)rect(x+i+4-Math.floor(j*.6),y+j,6,1,k);
+      disc(x+i+2,y+8,3,k);rect(x+i,y+8,6,1,"#722d433d");
+    }
+    rect(x+4,y-1,w,1,bark)
+  }
+  function pier(x,y,w,h=11) {
+    for(let a=x+2;a<x+w;a+=11){
+      rect(a-1,y,5,h+4,ink);rect(a,y+4,2,h-2,wood);rect(a+1,y+h+4,3,6,"#0a4569aa");
+      rect(a-1,y+h+3,7,1,"#8fd9c7");
+    }
+    rect(x-2,y-1,w+3,8,ink);rect(x-1,y+2,w+1,3,wood);
+    for(let a=x;a<x+w-2;a+=4){
+      rect(a,y-1,4,3,pick([oak,"#f6b65b","#e59945"]));rect(a,y-1,4,1,gold);
+      rect(a+3,y,1,2,wood);
+    }
+    for(let a=x+4;a<x+w-3;a+=19){
+      rect(a,y-4,4,11,ink);rect(a+1,y-4,2,10,wood);rect(a,y-4,4,2,gold);
+    }
+  }
+  function crane(x,y){
+    rect(x-4,y-38,9,38,ink);rect(x-3,y-37,6,37,wood);
+    rect(x-3,y-37,2,37,oak);
+    line(x-1,y-19,x+16,y-34,bark,3);line(x+1,y-19,x+16,y-34,oak);
+    line(x-7,y-40,x+31,y-40,ink,5);line(x-6,y-39,x+31,y-39,oak,2);
+    rect(x-2,y-48,4,11,bark);line(x,y-48,x+29,y-40,ink);
+    rect(x+30,y-38,1,18,bark);rect(x+28,y-22,5,4,ink);rect(x+30,y-19,1,4,bark);rect(x+28,y-15,3,1,bark);
+    rect(x-6,y-7,13,7,bark);rect(x-5,y-6,8,6,wood);
+  }
+  function cargo(x,y,type=0){
+    if(!type){rect(x,y-7,8,7,ink);rect(x+1,y-6,6,5,oak);line(x+1,y-6,x+6,y-2,bark);line(x+1,y-2,x+6,y-6,bark);rect(x,y-7,8,1,gold)}
+    else {rect(x,y-8,6,8,bark);rect(x+1,y-8,3,7,oak);rect(x,y-6,6,1,ink);rect(x,y-3,6,1,ink);rect(x,y-8,6,1,gold)}
+  }
+  function ropes(a,y,b,h){
+    for(let i=0;i<=b-a;i++){
+      let t=i/(b-a),k=y+Math.round(t*(h-y)+Math.sin(t*Math.PI)*6);
+      dot(a+i,k,ink);
+      if(i%7===2){const col=pick([red,foil,gold,"#41b8b4"]);rect(a+i,k+1,4,2,col);rect(a+i+1,k+3,2,2,col)}
+    }
+  }
+  function shore(){
+    // Two headlands, a shipwright's quay, and the settlement above the bazaar.
+    for(let i=0;i<16;i++)pine(R(66),130+R(18),15+R(24));
+    cliff(-8,132,72,29);cliff(27,143,74,22);
+    for(let i=0;i<9;i++)bush(R(53),144+R(8),6+R(6));
+    lightHouse(77,143);cottage(29,154,29,18,true);bush(14,156,10);bush(53,150,5,true);
+    bush(96,149,6,true);bush(70,156,4);bush(84,155,4);
+    cliff(-6,163,71,26);
+    for(let i=0;i<8;i++)bush(R(55),166,4+R(7),i%3===1);
+    pier(29,175,84,11);cargo(48,174);cargo(55,174,1);
+    for(let i=0;i<24;i++)pine(329+R(218),131+R(12),R(28)+22);
+    cliff(399,111,160,49);
+    for(let i=0;i<12;i++)pine(475+R(79),109+R(7),20+R(26));
+    cottage(421,114,26,22,false,1); clock(475,124); cottage(496,122,28,26,true,2);
+    cliff(354,130,186,36);
+    for(let i=0;i<9;i++)bush(360+R(182),130,6+R(5),i%3===0);
+    cottage(355,135,28,16,true);cottage(383,136,27,25,false,2);cottage(412,139,34,18,true);
+    cottage(451,138,26,17,false,1);cottage(480,141,28,19,true,1);
+    cliff(325,149,218,35);
+    for(let i=0;i<10;i++)bush(321+R(224),152+R(5),6+R(4),i%3===0);
+    cottage(504,157,37,30,false,2);
+    cottage(407,164,46,25,false,2);cottage(367,165,35,17,true);cottage(454,163,34,24,true,2);
+    awning(407,146,48,red);awning(362,148,36,"#19788b");awning(456,147,36,red);
+    for(let i=0;i<11;i++){const x=365+R(110);cargo(x,164,R(2));rect(x+2,155,4,2,pick([red,gold,"#72bd5b"]))}
+    ropes(351,132,408,144);ropes(446,137,500,129);
+    pier(344,165,166,15);pier(429,182,106,14);
+    for(let i=0;i<12;i++)cargo(448+R(70),181,R(2));
+    for(let i=0;i<7;i++)bush(499+R(49),182,7+R(5),true);
+    // Dry dock
+    cliff(214,159,91,22);bush(226,154,9);bush(286,155,10);
+    cottage(218,164,32,19,true);
+    cottage(243,165,42,28,false,2);
+    poly([[238,138],[255,116],[273,138]],ink);
+    poly([[241,138],[255,120],[269,138]],"#ffb25b");
+    line(239,137,255,117,bark,2);line(256,117,273,138,bark,2);
+    disc(255,131,5,bark);disc(255,131,3,gold);rect(254,128,2,7,wood);rect(252,130,7,2,wood);
+    rect(247,147,19,18,ink);rect(249,149,14,15,"#503146");cargo(249,164,1);
+    flag(255,104);crane(291,164);ropes(211,140,239,136);
+    pier(201,166,129,13);pier(232,181,71,9);
+    for(let i=0;i<8;i++)cargo(271+R(34),165,R(2));
+    cargo(210,165,1);cargo(215,165,1);cargo(235,180);cargo(241,180,1);
+    // Foreground pilings
+    pier(-3,225,44,16);cargo(6,224);cargo(11,224);cargo(9,217,1);cargo(24,224,1);
+    for(let i=0;i<6;i++){
+      let x=487+i*10,y=239+i*4;
+      pier(x,y,20,15);if(i%2)cargo(x+5,y-1,1)
+    }
+    for(let i=0;i<11;i++){bush(500+R(55),260+R(12),12,i%3===1);bush(R(39)-4,260+R(9),8+R(5),i%4===2)}
+  }
+  function boat(x,y,k=0,small=false){
+    const col=["#e34a36","#267d8e","#e78b37","#c83c52","#40a885"][k%5];
+    x=pos(x);y=pos(y);
+    const p=(a,b,w,h,d)=>rect(x+a,y+b,w,h,d);
+    if(small){
+      p(-6,0,14,2,bark);p(-4,2,9,1,ink);p(0,-13,1,13,ink);
+      for(let i=1;i<9;i++)p(-Math.ceil(i*.6),i-11,Math.ceil(i*.6),1,foil);
+      p(1,-13,4,2,col);p(0,4,6,1,"#ffe2ac");return
+    }
+    for(let i=0;i<9;i++){
+      const u=pos(Math.sin(i*1.6)*3);
+      p(-15+u+i,2+i,31-i*2,1,i%3?"#143f6996":"#06284860");
+      if(i%2)p(-4+u,i+2,7,1,"#f59c5687");
+    }
+    p(-3,-40,2,32,ink);p(-2,-39,1,31,oak);
+    p(-1,-40,10,3,col);p(2,-37,6,1,col);
+    line(x-3,y-35,x-17,y-10,ink);
+    for(let j=0;j<23;j++){
+      const l=pos(j*.65+Math.sin(j/7)*4);
+      p(-3-l,j-34,l,1,j<3||j>=19||j>=10&&j<13?col:foil);
+      if(l>1)p(-3-l,j-34,1,1,"#f6b762");
+      if(j>2)p(0,j-34,Math.ceil((j-2)*.61),1,j>18?col:"#ffe2a7");
+    }
+    p(-18,-12,33,2,bark);p(9,-12,8,5,bark);p(11,-11,3,2,foil);p(-16,-10,8,3,oak);
+    for(let i=0;i<9;i++){p(-22+i,-8+i,42-i*2,1,ink);if(i>0&&i<6)p(-20+i,-8+i,38-i*2,1,i===1?gold:i===4?wood:bark)}
+    p(-1,-5,2,2,foil);p(-8,-5,2,2,foil);p(6,-5,2,2,foil);
+    p(-24,0,10,1,"#d1f7db");p(12,1,13,1,"#99eaeb");p(9,3,10,1,"#a2f3ef");
+  }
+  function person(x,y,col,t) {
+    const step=Math.floor(t*5)%2;
+    rect(x-2,y-8,5,7,ink);rect(x-1,y-6,3,4,col);rect(x-2,y-10,5,4,ink);rect(x-1,y-9,3,3,"#ffb772");
+    rect(x+1,y-9,1,1,ink);rect(x-2,y-11,4,2,col);rect(x-3,y-10,7,1,gold);
+    rect(x-1-step,y-2,1,3,ink);rect(x+2,y-2,1,2+step,ink)
+  }
+  function paintBase(context) {
+    c=context;c.imageSmoothingEnabled=false;R=rand(1312);sky();shore()
+  }
+  function frame(context,base,t,state){
+    c=context;c.imageSmoothingEnabled=false;c.drawImage(base,0,0);
+    const kind=state.kind||0;
+    R=rand(411);
+    for(let i=0;i<98;i++){
+      let x=R(W),y=sea+R(H-sea);
+      if(y<190&&(x<115||x>200&&x<335||x>=344)||x>480&&y>229||x<50&&y>210) continue;
+      let z=Math.sin(t*2+x+y);
+      if(z>-.1)rect(x+z*2,y,1+z*5,1,z>.6?foil:"#aaffdf99");
+      if(z>.97)rect(x+3,y-1,1,3,"#feffc2")
+    }
+    for(let i=0;i<6;i++){
+      const x=111+(i*49+t*(kind===2?12:5))%203,y=43+Math.sin(.03*x+i)*13+i*6,dy=pos(Math.sin(t*4+i)*1.4);
+      line(pos(x)-3,pos(y)+dy,pos(x),pos(y)+1,"#43536d");line(pos(x),pos(y)+1,pos(x)+3,pos(y)+dy,"#43536d")
+    }
+    if(state.light){
+      const height=8*Math.sin(t*.9);
+      poly([[78,69],[193,62+pos(height)],[193,93+pos(height)],[78,74]],"#fff69040");
+      for(let i=19;i>=7;i-=3)disc(77,72,i,"#ffb74720");
+      rect(69,69,17,9,"#ffbf47");rect(71,69,11,9,"#fff5a5");
+    }
+    for(const a of [73,81])rect(a,67,1,11,ink);
+    for(let i=0;i<8;i++){
+      const v=(i*3+t*5)%24;
+      disc(277+v*.54+Math.sin(v*.5)*2,119-v,2+pos(v*.14),"#ffe4b640")
+    }
+    person(50+Math.sin(t*.9)*15,174,red,t);
+    person(261+Math.sin(t*.63)*12,179,"#4ccaaa",t);
+    person(408+Math.sin(t*.7)*17,163,red,t+2);person(379+Math.sin(t*.44)*12,164,"#37b8c8",t);
+    person(304+Math.sin(t*.49)*13,164,gold,t+3);
+    for(let i=0;i<3;i++)if(state.stocks[i]>0){
+      const a=[86,280,440][i],y=[174,180,181][i];
+      for(let j=0;j<Math.min(4,Math.ceil(state.stocks[i]/2));j++)cargo(a+(j%2)*7,y-Math.floor(j/2)*7,i===0?1:0)
+    }
+    boat(146+Math.sin(t*.4)*22,152,0,true);boat(337+Math.cos(t*.2)*9,158,0,true);
+    const moor=[[95,214],[188,235],[358,213],[276,245],[442,239]];
+    const berths=[[112,195],[223,204],[362,190],[283,212],[429,209]];
+    for(let i=0;i<state.queue.length;i++){
+      let [x,y]=moor[i];let b=state.queue[i];
+      const a=state.approach?.[i]||0, f=a*a*(3-2*a);
+      x=pos(x+(berths[i][0]-x)*f+Math.sin(t*.43+i)*(5-3*f));
+      y=pos(y+(berths[i][1]-y)*f+Math.sin(t*1.8+i)*(kind===2?2:1));
+      if(a>.04&&a<.96){
+        for(let j=0;j<6;j++)rect(x-6+Math.sin(t*6+j)*5,y+5+j*2,13-j,1,"#b4ffeb83")
+      }
+      boat(x,y,b.id);
+      if(b.wait){rect(x-1,y-51,2,4,gold);rect(x-1,y-46,2,1,gold)}
+    }
+    if(kind===1){
+      for(let i=0;i<14;i++)rect((690+i*131+t*4)%690-126,99+i*4,97,2,"#ffedf421");
+    }
+    if(kind===2){
+      rect(0,0,W,H,"#073c6950");
+      for(let i=0;i<55;i++){
+        const x=R(W),y=(R(H)+t*95)%H;
+        line(x-y*.22,y,x-y*.22-1,y+4,"#bdeeff9c")
+      }
+    }
+  }
+  function mount(canvas,get,quiet){
+    const bg=document.createElement("canvas");
+    canvas.width=bg.width=W;canvas.height=bg.height=H;
+    paintBase(bg.getContext("2d"));
+    // Animation time is local. A slow or hidden tab never advances a day,
+    // moves coins, or forces the render loop to catch up on missed frames.
+    let last=-500,visual=0;
+    const approach=Array(5).fill(0);
+    function animate(ms){
+      if(!canvas.isConnected)return;
+      if(ms-last>76){
+        if(last>=0)visual+=Math.min(120,Math.max(0,ms-last));
+        last=ms;const data=get();
+        for(let i=0;i<5;i++)approach[i]=quiet?Number(i<data.expected):Math.min(1,Math.max(0,approach[i]+(i < data.expected ? .095 : -.11)));
+        frame(canvas.getContext("2d"),bg,quiet?0:visual/1000,{...data,approach});
+      }
+      if(!quiet)requestAnimationFrame(animate);
+    }
+    animate(0);return ()=>{last=-500;if(quiet)animate(0)}
+  }
+  return {paintBase,frame,mount};
+})();
+if(typeof module!=="undefined"&&module.exports)module.exports=Harbor;
+</script><script>(()=>{
+"use strict";
+const $=s=>document.querySelector(s), fmt=n=>Number(n).toLocaleString("en-US"), diff=n=>(n>0?"+":"")+fmt(n), P=Port, G=P.goods;
+const art={
+  mark:`.........k..........
+........kyk.........
+......kkyyykk.......
+.....kotrttrok......
+....krrtttttrrk.....
+.....kkkkkkkkk......
+......kmwwwmk.......
+......kmwywmk.......
+....kkkkkkkkkkk.....
+.....knwwwwnk.......
+.....knnwwwmk.......
+....kkrrrtttrk......
+....krrrrtttrk......
+....knwwkkwwmk......
+...kknwwkkwwmkk.....
+...kyyyyyyyyyyk.....
+..kkkbbbkkkbbbkkk...
+.bbbmmmbbbmmmbbbc...
+...ccbbbcccbbbcc....
+.....cc...ccc.......`,
+  coin:`.....oooooo.....
+...ooyyyyyyoo...
+..oyywwwwwyyyo..
+.oywwyyyyyyytto.
+.oywyyokokyytto.
+oywyykkkkkyyttto
+oywyyykyyykyytto
+oywyyykkkkkyytto
+oywyyykyyykyytto
+oywyyykyyykyytto
+oyyyykkkkkyyytto
+.oyyyyokokyytoo.
+.otyyyyyytywtoo.
+..ottttyyyttoo..
+...ootttoooot...
+.....oooooo.....`,
+  oil:`.......kkkk.....
+......kggggk....
+......kgwwgk....
+.......kggk.....
+.......kyyk.....
+......kywwwk....
+.....kywwmmmk...
+....kywwmmmmmk..
+...kwwmmmmmmmgk.
+...kwwyyyyyyygk.
+...kwyyyyyyttgk.
+...kyyyyyytttgk.
+...kyyyytttttok.
+....kttttttook..
+.....kooooook...
+......kkkkkk....`,
+  wood:`..........kkk...
+.........kyyykk.
+........kytttook
+......kkyttokyok
+.....kyyyttokyok
+....kyttokttkok.
+..kkytttorkkok..
+.kyyyttorokkyyk.
+kytttookkyytttok
+kttokyokytttokok
+krtokyokttokyyok
+.kortorkrtokyyok
+..kkkkkkrrokook.
+.......korkkkk..
+........kk......
+................`,
+  fish:`................
+................
+........rrr.....
+.....krrrrtkk..k
+...kkbbbbbbmmkkm
+..kmmmbmmmbbbkmb
+.kmkwmbwmbbcbmmm
+kmmkkmmmmbcbccbk
+.kmmmmwwwbbbbkbb
+..kwwwwwwwwkk.kc
+...kkkkttkk....k
+.......rrr......
+................
+................
+................
+................`,
+  face:`......kkkkkk........
+....kkwwwwwwkk......
+...kwwwwyywwwwkk....
+..kwwwwyyyywwwwwk...
+..knnnnnnnnnnnnnk...
+...kkkbbbbbbbbbbbk..
+..krokkkbbbbbbkkkk..
+..korrppkkkkkkpkk...
+...krpppppppppppk...
+...kpppppkppppkpk...
+...nkppppkppppkpk...
+...kwwppppppptppk...
+....kwwpwwwwwwwk....
+....knwwwnnnwwwk....
+..kkbnmwwwwwwwkkk...
+.kbbbnnmwwwwwnbbbk..
+kbbbbnnnmmwwnnbbbbk.
+kbbbybnnnnnnnbybbbbk
+kbbbnbbnnnnnbbnbbbbk
+knnnnnbbbnnbbnnnnnnk`};
+const pal={k:"#121d30",w:"#fff3cd",y:"#ffce54",o:"#ad5726",t:"#f79539",r:"#d44a36",n:"#243751",m:"#95e6cf",b:"#328ba6",c:"#226187",g:"#598786",p:"#ffb779"};
+function sprite(id,size){
+ let colors={},rows=art[id].split("\n");rows.forEach((r,y)=>[...r].forEach((ch,x)=>{if(pal[ch])colors[ch]=(colors[ch]||"")+`M${x} ${y}h1v1h-1Z`}));
+ return `<svg width="${size}" height="${size}" viewBox="0 0 ${rows.length} ${rows.length}" aria-hidden="true" shape-rendering="crispEdges">${Object.entries(colors).map(([ch,d])=>`<path fill="${pal[ch]}" d="${d}"/>`).join("")}</svg>`;
+}
+const paths={
+  port:"M12 9v12M5 12H2c0 5 5 9 10 9s10-4 10-9h-3M6 11h12M15 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z",
+  wallet:"M19 7H5a2 2 0 0 1-.3-4H18v4M3 5v13a2 2 0 0 0 2 2h15V7M21 11h-6v5h6zM17 13.5h.1",
+  lab:"M5 21v-8a5 5 0 0 1 5-5h6M14 5l3 3-3 3M5 15h6a5 5 0 0 1 5 5M5 10V5M7.5 4.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0ZM21 8a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM19 20a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z",
+  log:"M4 4.5C6 3 10 3 12 5v16c-2-2-6-2-9-1V4.5ZM12 5c2-2 6-2 9-1v16c-3-1-7-1-9 1",
+  mute:"M11 4 5 9H2v6h3l6 5zM16 9l6 6m-6 0 6-6",
+  sound:"M11 4 5 9H2v6h3l6 5zM15 9q3 3 0 6M18 5q7 7 0 14",
+  help:"M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM9 9a3 3 0 1 1 5 2l-2 2v1M12 17h.01",
+  flag:"M5 22V3M5 4c5-5 8 4 15-1v11c-7 5-10-4-15 1",
+  ship:"M2 16h20l-4 5H6zM11 2v12H4zM14 5v9h6z",
+  lock:"M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3",
+  plus:"M4 12h16M12 4v16",minus:"M4 12h16",check:"m4 12 5 5L20 6",
+  close:"m6 6 12 12M6 18 18 6",time:"M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 6v6l4 3",
+  undo:"M4 4v7h7M4 11a8.5 8.5 0 1 1 2 8", reset:"M20 4v6h-6M20 10a8.5 8.5 0 1 0-2 8",
+  fog:"M3 16h18M6 20h11M5 12h14a3 3 0 1 0-2-5A5.5 5.5 0 0 0 6 7a2.5 2.5 0 0 0-1 5Z",
+  sun:"M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5",
+  wind:"M2 8h12a3 3 0 1 0-3-3M3 12h16a2 2 0 1 0-2-2M5 16h9a3 3 0 1 1-3 3",
+  bag:"M6 7l3 2 6 0 3-2 2 13H4zM9 9 6 3h12l-3 6M12 12v5M10 14h4",
+  file:"M5 3h9l5 5v13H5zM14 3v5h5M9 12h6M9 16h4",
+  layers:"m3 7 9-5 9 5-9 5zM3 12l9 5 9-5M3 17l9 5 9-5"
+};
+const icon=(id,n=19)=>`<svg width="${n}" height="${n}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="${paths[id]}"/></svg>`;
+const btn=(a,b,cls="secondary",disable=false,extra="")=>`<button type="button" class="${cls}" data-act="${a}" ${disable?"disabled":""} ${extra}>${b}</button>`;
+const top=(a,b)=>`<div class="team">${a}${b}</div>`;
+const stat=(a,b,color="")=>`<div class="tile"><small>${a}</small><strong class="num ${color}">${b}</strong></div>`;
+const bill=(name,val)=>top(`<span class="bill">${name}</span>`,`<b class="num">${val}</b>`);
+const mask=[0,1,2];
+const screens={port:"港湾",wallet:"钱包",lab:"平行实验",log:"航海日志"};
+let screen="port",s=P.init(137,true),bag=[],selected=[],audio=false,context,timer,redraw,lab=0,pair=0,horizon=1,rate=18,snapshot=null,snapshotRate=18;
+const key="tideport.mini.2";
+let canSave=true;
+const main=$("#main"),modal=$("#modal"),content=$("#content"),reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const w=()=>P.weather(s.seed,s.day),end=()=>s.day>P.DAYS;
+const labelList=ids=>ids.map(i=>G[i].name).join("、")||"不补给";
+const coins=n=>fmt(n)+" 聪";
+let steps=[];
+function replay(seed,events){
+  let v=P.init(seed,true);
+  for(const a of events){
+    if(a.kind==="day"){v.batch=!!a.batch;v=P.next(v,a.items.filter(i=>mask.includes(i)))}
+    else v=P.transaction(v,a);
+  }
+  return v;
+}
+try{
+  const back=JSON.parse(localStorage.getItem(key)||"null");
+  if(back&&Number.isInteger(back.seed)&&Array.isArray(back.steps)&&back.steps.length<501){
+    s=replay(back.seed,back.steps);steps=back.steps;s.batch=!!back.batch;
+  }
+}catch{canSave=false}
+function save(){
+  try{localStorage.setItem(key,JSON.stringify({seed:s.seed,steps,batch:s.batch}));canSave=true}catch{canSave=false}
+}
+function record(op){
+  if(steps.length>=500)throw Error("本季记录已满，可回退或重开");
+  if(op.kind==="day")s=P.next(s,op.items,op.batch);
+  else s=P.transaction(s,op);
+  steps.push(op);save();bag=[];selected=[];
+}
+function beep(type=0){
+  if(!audio)return;
+  try{
+    context ||= new (window.AudioContext||window.webkitAudioContext)();
+    if(context.state==="suspended")context.resume();
+    const notes=[[523],[392,523],[523,659,784],[392,330]][type]||[440];
+    notes.forEach((hz,i)=>{
+      let start=context.currentTime+i*.095,osc=context.createOscillator(),g=context.createGain();
+      osc.type="sine";osc.frequency.value=hz;g.gain.setValueAtTime(.001,start);g.gain.exponentialRampToValueAtTime(.095,start+.016);g.gain.exponentialRampToValueAtTime(.001,start+.3);osc.connect(g);g.connect(context.destination);osc.start(start);osc.stop(start+.32);
+    });
+  }catch{}
+}
+function toast(t){clearTimeout(timer);const z=$("#toast");z.textContent=t;z.className="show";timer=setTimeout(()=>{z.className=""},3300)}
+function popup(title,html){
+  content.innerHTML=top(`<h2>${title}</h2>`,btn("close",icon("close",22),"icon",false,'aria-label="关闭"'))+html+'<div id="err" role="alert"></div>';
+  if(!modal.open)modal.showModal();modal.scrollTop=0;
+}
+function close(){if(modal.open)modal.close();content.innerHTML="";snapshot=null}
+modal.addEventListener("cancel",()=>{snapshot=null;content.innerHTML=""});
+modal.addEventListener("click",e=>{if(e.target===modal)close()});
+function nav(){
+  $("#nav").innerHTML=Object.keys(screens).map(id=>btn("page:"+id,icon(id,20)+screens[id],id===screen?"active":"",false,id===screen?'aria-current="page"':"")).join("");
+  $("#sound").innerHTML=icon(audio?"sound":"mute",20);
+  $("#sound").setAttribute("aria-pressed",String(audio));
+}
+function footer(){
+ return `<footer class="foot"><span>${s.custom?"自定义模拟":"模拟币"} · 1 sat = 1 聪 · ${canSave?"进度保存在本机":"仅本次会话"} · 无真实收付</span><div class="row">${btn("undo",icon("undo",16)+"撤销上一步","link",!steps.length)}${btn("restart",icon("reset",16)+"重新开局","link")}</div></footer>`;
+}
+function funds(){
+  const total=P.values(s.coins),available=P.values(P.free(s)),locked=total-available,percent=total?100*available/total:0;
+  return `<section class="balance panel pad">
+  ${top(`<h2 class="row">${sprite("coin",24)}钱包余额</h2>`,btn(screen==="wallet"?"import":"page:wallet",screen==="wallet"?icon("file",16)+"只读快照":icon("layers",16)+s.coins.length+" 笔资金","link"))}
+  <div class="amt ${total>999999?"long":""}">${fmt(total)}<small>sats</small></div>
+  <div class="track">${available?`<i style="background:var(--aqua);width:${percent}%"></i>`:""}${locked?`<i style="background:#9299f9;width:${100-percent}%"></i>`:""}</div>
+  <div class="distrib"><div><small>可用</small><b class="num">${fmt(available)}</b></div><div><small>已锁定</small><b class="num">${fmt(locked)}</b></div></div>
+  <div class="actions">${btn("receive",icon("plus",17)+"收款","secondary",end())}${btn("send",icon("minus",17)+"转出","secondary",end())}${btn("locks",icon("lock",16)+"时间锁","secondary",end())}</div>
+  </section>`;
+}
+function words(){
+  let last=s.log.find(l=>l.served);
+  if(end())return "航季已结束。查看日志，找出让局面改变的那一天。";
+  if(!last)return "雾里有 3 艘船，灯塔没油，拖船也坏了。今天要给哪几处补货？";
+  if(last.answered.length)return replyText(last.answered[0])+"。点「航海日志」查看来龙去脉。";
+  if(last.sent.length)return letterText(last.sent[0])+"。口信有效四天，点「航海日志」追踪。";
+  let low=G.filter((g,i)=>s.stock[i]<[w().oil,w().wood*s.queue.length,s.queue.length][i]).map(g=>g.name);
+  let a=last.gifts.length?`${P.ship(last.gifts[0].id)}送来${G[last.gifts[0].i].name}。`:last.cause?`昨天${last.cause}，${last.missed} 艘没进港。`:`昨天接到 ${last.served.length} 艘，入账 ${fmt(1000*last.served.length)} 聪。`;
+  if(last.unlock)a+=`${fmt(last.unlock)} 聪已解锁。`;
+  return a+(low.length?"按今天的船数，还缺"+low.join("、")+"。":"今天的物资够用，可以留意明天的费率。");
+}
+function world(){
+  const z=w();
+  return `<section class="world" aria-label="潮汐港动态地图">
+    <canvas id="sea" aria-label="灯塔、船坞、集市与今日船队"></canvas>
+    <div class="team hud"><span>${icon(["sun","fog","wind"][z.kind],19)}第 ${s.day} / 14 天<i></i>${z.title}</span>
+    ${btn("goal",icon("flag",16)+`靠港 <b>${s.served} / ${P.TARGET}</b>`,"overlay")}</div>
+    <div id="pins"></div>
+    ${btn("queue",icon("ship",19)+s.queue.length+" 艘待靠港","overlay seaBtn")}
+  </section>`;
+}
+function pins(){
+ return G.map((g,i)=>btn("item:"+i,`${g.place}<b class="${bag.includes(i)?"mint":s.stock[i]===0?"warn":"gold"}">${bag.includes(i)?"+":""}${bag.includes(i)?Math.min(g.size,g.cap-s.stock[i]):s.stock[i]}</b>`,"label location"+i+(bag.includes(i)?" on":""),s.stock[i]>=g.cap,`aria-label="选择或取消${g.name}" aria-pressed="${bag.includes(i)}"`)).join("");
+}
+function supplies(){
+  return `<section class="panel supply grow">
+    <div class="speaker"><div class="avatar">${sprite("face",52)}</div>
+    <div class="txt"><h2>港务长 · 老林</h2><p>${words()}</p></div>
+    ${btn("rules",icon("help",16)+"补给规则","link")}</div>
+    <div class="cards" id="cards"></div></section>`;
+}
+function choice(){
+ return G.map((g,i)=>{
+   const on=bag.includes(i),inc=Math.min(g.size,g.cap-s.stock[i]);
+   return btn("item:"+i,`<div class="team"><span class="pic">${sprite(g.icon,37)}<strong>${g.name}</strong></span><span class="box">${icon(on?"check":"plus",17)}</span></div>
+     <div class="cost"><span>库存 ${s.stock[i]} <strong class="${on?"gold":"mint"}">${inc?"+"+inc:"已满"}</strong></span><b>${fmt(g.price)} 聪</b></div>`,"card"+(on?" on":""),!inc,`aria-pressed="${on}" aria-label="${g.action}，${g.price} 聪"`);
+ }).join("");
+}
+function check(){
+ const z=w(),q=P.plan(s,bag),notEnough=!q.ok;
+ const next=s.day<P.DAYS?P.weather(s.seed,s.day+1):null;
+ const n=q.ok?P.next(s,bag):null;
+ expected=n?n.log[0].served.length:0;
+ const msg=notEnough?`可用资金不够，${q.blocked.uneconomic} 笔小额资金抵不过输入费用。`:n.log[0].cause?`预计${n.log[0].cause}，有 ${n.log[0].missed} 艘无法靠港。`:`预计入账 ${coins(n.log[0].served.length*1000)}，每艘一笔。`;
+ const per=notEnough||!s.batch?null:P.plan(s,bag,false);
+ return `${top(`<h2 class="row">${icon("wallet",20)}今日支付</h2>`,btn("batch",`合并支付<i></i>`,"switch"+(s.batch?" on":""),false,`role="switch" aria-checked="${s.batch}"`))}
+ <div class="next">
+ ${top(`<span class="row">${icon("ship",17)}预计靠港</span>`,`<b class="${n&&n.log[0].served.length?"mint":"warn"} num">${n?n.log[0].served.length:"—"} / ${s.queue.length} 艘</b>`)}
+ <div class="note">${msg}</div></div>
+ <div class="detail">
+ ${bill("补给款 · "+bag.length+" 项",coins(q.value))}
+ ${bill(btn("fee",`手续费 · ${z.rate} sat/vB ${icon("help",15)}`,"link"),q.ok?coins(q.fee):"—")}
+ ${per&&per.ok&&per.fee>q.fee?`<small class="mint">合并支付少花 ${coins(per.fee-q.fee)}</small>`:""}
+ <hr><div class="team total"><span>合计支出</span><span class="gold num">${q.ok?coins(q.total):"余额不足"}</span></div>
+ </div>
+ ${btn("advance",icon(end()?"flag":"sun",21)+(s.day===P.DAYS?"结束航季":bag.length?"支付并结束今天":"不补给，结束今天"),"primary wide",!q.ok)}
+ ${next?`<div class="team note"><span class="row">${icon(["sun","fog","wind"][next.kind],16)}明日${next.title}</span><span>预计费率 ${next.rate} sat/vB</span></div>`:`<small>最后一天 · 今日结束后结算靠港总数</small>`}`;
+}
+function adjust(){
+  const active=document.activeElement?.dataset?.act,cc=document.activeElement?.className;
+  $("#pins").innerHTML=pins();$("#cards").innerHTML=choice();$("#bill").innerHTML=check();redraw?.();
+  if(active&&typeof cc==="string"){
+    const a=[...main.querySelectorAll("[data-act]")].find(t=>t.dataset.act===active&&t.className.split(" ")[0]===cc.split(" ")[0]);if(a)a.focus({preventScroll:true});
+  }
+}
+let expected=0;
+function sceneState(){
+  const stocks=s.stock.map((v,i)=>v+(bag.includes(i)?G[i].size:0));
+  return {expected,kind:w().kind,light:stocks[0]>=w().oil,stocks,queue:s.queue};
+}
+function show(where=screen,scroll=false){
+  close();screen=where;nav();redraw=null;
+  if(where==="port"&&!end()){
+    main.innerHTML=`<div class="board"><div class="column">${world()}${supplies()}</div><div class="column right">${funds()}<section class="panel pad check grow" id="bill"></section></div></div>${footer()}`;
+    adjust();redraw=Harbor.mount($("#sea"),sceneState,reduced);
+  }else{
+    main.innerHTML=`<div class="sheet">${where==="wallet"?wallet():where==="lab"?laboratory():where==="log"?logbook():finish()}${footer()}</div>`;
+    if(where==="lab"){if(lab===1)split();if(lab===2)updateStory()}
+  }
+  if(scroll)window.scrollTo(0,0);
+}
+
+function wallet(){
+  let list=s.coins.slice().sort((a,b)=>a.until-b.until||b.v-a.v);
+  let locked=list.filter(c=>c.until>s.day);
+  return `<div class="between"><h1>模拟钱包</h1>${btn("import",icon("file")+"分析只读快照","outline")}</div>
+    <div class="twin">${funds()}
+    <section class="panel pad section"><h2 class="row">${icon("time")}钟楼解锁日历</h2>
+    <div class="list">${locked.length?[...new Set(locked.map(c=>c.until))].map(d=>bill("第 "+d+" 天 · 还需 "+(d-s.day)+" 天",coins(P.values(locked.filter(c=>c.until===d))))).join(""):`<p class="dim">没有待解锁的资金。</p>`}</div>
+    <p class="note">时间锁只约束本局支出，没有利息。第 ${Math.min(s.day,P.DAYS)} 天的模拟费率为 ${w().rate} sat/vB。</p>
+    ${btn("pressure","查看零钱的手续费压力","secondary")}</section></div>
+    <section class="panel pad">
+    <div class="between"><h2>未花费输出 <small>UTXO · ${s.coins.length} 笔</small></h2>${btn("all",selected.length&&selected.length===P.free(s).length?"清空选择":"全选可用资金","link",end()||!P.free(s).length)}</div>
+    <div class="note">每张卡代表一笔独立的资金。选中一笔可查来历，选中两笔以上可以归集，选中一笔以上可以封存。低费率时归集可能省下日后的开支，也可能让不同来源更容易被关联。</div>
+    <div class="ledger">${list.map(c=>{const lock=c.until>s.day,on=selected.includes(c.id);return btn("coin:"+c.id,`${lock?icon("lock",23):on?icon("check",23):sprite("coin",23)}<div><b class="num">${coins(c.v)}</b><small>#${c.id} · ${c.source} · ${lock?`第 ${c.until} 天解锁`:c.v<=68*w().rate?"输入成本过高":"可用"}</small></div>`,"coin secondary"+(on?" on":""),lock||end(),`aria-pressed="${on}"`)}).join("")||`<p>暂无未花费输出</p>`}</div>
+    <hr><div class="between"><b>已选 ${selected.length} 笔 · ${coins(P.values(list.filter(c=>selected.includes(c.id))))}</b><div class="legend">${btn("origin:"+selected[0],"查来历","secondary",selected.length!==1)}${btn("combine",icon("layers",17)+"归集","secondary",selected.length<2||end())}${btn("lock",icon("lock",17)+"封存所选","primary",!selected.length||end()||s.day===P.DAYS)}</div></div>
+    </section>`;
+}
+
+let combineDay=10,dayLook=12,pathsCache=null;
+function replayPanel(){
+ pathsCache=[P.season(),P.season(combineDay)];
+ return `<section class="panel pad">
+ <div class="between"><h2>为什么钱少的港口反而能开工？</h2>
+ <label class="legend">乙港尝试归集的日期<select id="mergeDay">${Array.from({length:14},(_,j)=>`<option value="${j+1}" ${j+1===combineDay?"selected":""}>第 ${j+1} 天 · ${P.weather(137,j+1).rate} sat/vB</option>`).join("")}</select></label></div>
+ <p class="dim">关闭船长口信，从同样的 42,000 聪出发。每天都按船数补缺，优先接到更多的船。只有乙港会尝试一次归集，把可用资金里低于 3,000 聪的零钱合成一笔。</p>
+ <div class="list tile">
+  ${top('<label for="dayLook">回放进度</label>','<b id="dayTxt" class="gold"></b>')}
+  <input type="range" id="dayLook" min="1" max="14" value="${dayLook}">
+  <div class="team note"><span>第 1 天</span>${btn("keyDay","恢复默认回放","link")}<span>第 14 天</span></div>
+ </div>
+ <div class="section" id="story"></div>
+ <div class="note">从默认海域重新模拟，独立于当前进度。小额输入按 68 vB 计，单次支付上限按只生成一个输出估算。若归集后不足 300 聪或能选的零钱不足两笔，就跳过归集。该实验不计隐私或现实中的交易确认风险。</div></section>`;
+}
+function updateStory(){
+ const [first,second]=pathsCache,t=dayLook-1,x=first.rows[t],y=second.rows[t],m=second.merge;
+ const enacted=dayLook>=combineDay;
+ $("#dayTxt").textContent=`第 ${dayLook} 天 · ${x.rate} sat/vB`;
+ const explain=!enacted?"此时还没分岔，两座港口的账本完全相同。":!m.ok?"乙港未达到归集条件，两边一直按同样的规则运行。":`第 ${combineDay} 天，乙港花了 ${coins(m.fee)}，把 ${m.n} 笔零钱合成一笔。`;
+ const note=(x.served<y.served&&x.sats>y.sats&&x.net<2100&&x.stock[1]===0)?"甲港剩余资金更多，但一笔付款最多只够付 "+coins(x.net)+"，买不起 2,100 聪的船材。乙港可以补货，常客又带来了回礼。":x.served===y.served?"今天两港接船数量相同。拖动日期，观察手头能用的钱如何变化。":"今天两港接船数相差 "+Math.abs(y.served-x.served)+" 艘。之前的补货、回礼和手续费已经改变了库存与账本。";
+ $("#story").innerHTML=`<div class="twin">${[x,y].map((r,i)=>`<div class="tile section">
+ ${top(`<h3>${i?"乙港 · 尝试归集":"甲港 · 保留零钱"}</h3>`,`<b class="gold">${r.served} / ${r.arrivals} 艘靠港</b>`)}
+ <div class="list">
+ ${bill("采购前可用余额",coins(r.sats))}
+ ${bill("不抵输入成本",r.stuck+" / "+r.n+" 笔")}
+ ${bill("单次支付上限",coins(r.net))}
+ <div class="track"><i style="width:${r.sats?100*r.net/r.sats:0}%;background:var(--aqua)"></i></div>
+ <small>库存 · 灯油 ${r.stock[0]}　船材 ${r.stock[1]}　口粮 ${r.stock[2]}</small>
+ ${bill("当天采购",labelList(r.choices))}
+ ${bill("当天手续费",coins(r.cost))}
+ ${bill("累计靠港",r.cum+" 艘")}
+ </div></div>`).join("")}</div>
+ <div class="highlight"><b>${explain}</b><span>${note}</span></div>
+ <div class="info"><h3>第 14 天结算</h3><p>甲港累计接待 ${first.served} 艘，剩余 ${coins(first.final)}。乙港累计接待 ${second.served} 艘，剩余 ${coins(second.final)}。改变归集日可以重跑两条时间线。</p></div>`;
+}
+function quickTest(){
+ if(!snapshot)return;
+ const v=snapshot.confirmed,base=P.season(0,v),other=P.season(10,v),m=other.merge;
+ const line=(title,a)=>`<div class="tile list"><b>${title}</b>${bill("靠港数",a.served+" 艘")}${bill("总手续费",coins(a.fees))}${bill("期末模拟余额",coins(a.final))}</div>`;
+ popup("用这些面额试开港",`<p>用所选的 ${v.length} 笔金额替换初始资金。两座港口都没有额外的锁定金，在同一片海域自动经营 14 天。</p>
+ ${line("甲港 · 保留零钱",base)}${line("乙港 · 第 10 天尝试归集",other)}
+ <p class="note">${m.ok?`乙港用 ${coins(m.fee)} 把 ${m.n} 笔低于 3,000 聪的资金合成一笔。`:"当日可选零钱不足两笔或无法覆盖费用，乙港跳过了归集。"}所有金额仅用于虚拟环境。该模型假定所有确认项均可花费，未验证真实锁定条件，未计隐私代价。</p><div class="actions">${btn("backReport","回到压力测试","secondary")}${btn("close","清除并关闭","primary")}</div>`);
+}
+
+const pairs=[[0,1],[0,2],[1,2]];
+
+let trialOrders=null,look=7;
+const letterText=m=>`${P.ship(m.from)}请${P.ship(m.to)}改带${G[m.need].name}`;
+const replyText=m=>`${P.ship(m.to)}听了${P.ship(m.from)}的口信，${G[m.to%3].name}换成了${G[m.need].name}${m.unloaded?"":"，但已满仓"}`;
+function lettersFor(l){
+ return [...l.sent.map(letterText),...l.answered.map(replyText),...l.expired.map(m=>P.ship(m.to)+"的口信过期了")].join("。");
+}
+function signalPanel(){
+ if(!trialOrders)trialOrders=P.signalTrial().rows.map(r=>r.use);
+ const {a,b,rows}=P.signalTrial(137,4,1,trialOrders);
+ const r=rows[look-1],delta=b.served-a.served;
+ const first=rows.find(x=>x.letters.served.length!==x.silent.served.length);
+ const card=(x,name,color)=>`<div class="tile section"><h3 class="${color}">${name} · 靠港 ${x.served.length} 艘</h3>
+ <div class="cargo">${G.map((g,i)=>`<span>${sprite(g.icon,23)} ${g.name} <b class="num">${x.stock[i]}</b></span>`).join("")}</div>
+ <small>${!x.ok?"买不起，跳过本单。":""}${x.cause?x.cause+"，"+x.missed+" 艘未进港。":"船队已进港。"}日终余额 ${coins(x.close)}。</small></div>`;
+ return `<section class="panel pad">
+ <div class="between"><h2>一封口信，能改变几天后的结果？</h2>${btn("resetMail","恢复原局","link")}</div>
+ <p class="dim">同一片海域，同一张采购表。原局中，第 4 天两港都少订了船材。只有乙港的船长能捎信，请熟人换货。按天查看，再改一笔订单试试。</p>
+ <div class="statline">${stat("甲港 · 不捎信","全季 "+a.served+" 艘")}${stat("乙港 · 捎信","全季 "+b.served+" 艘","mint")}${stat("差额 · 乙减甲",diff(delta)+" 艘",delta<0?"warn":"gold")}</div>
+ <div class="tides">${rows.map(x=>`<button data-act="inspect:${x.day}" aria-pressed="${look===x.day}" title="第 ${x.day} 天 · 甲乙各接 ${x.silent.served.length}、${x.letters.served.length} 艘">
+ <b>${x.day}</b><span><i style="height:${x.silent.served.length*6+2}px"></i><i style="height:${x.letters.served.length*6+2}px"></i></span><small>${x.letters.answered.length?"回港":x.letters.sent.length?"捎信":x.letters.served.length!==x.silent.served.length?"分岔":"·"}</small></button>`).join("")}</div>
+ <div class="between"><small>日靠港数　<span class="gold">▮ 甲港</span>　<span class="mint">▮ 乙港</span></small>${first?btn("inspect:"+first.day,"第 "+first.day+" 天首次出现差距 →","link"):"<small>每日靠港数相同</small>"}</div>
+ <div class="between"><h3>第 ${look} 天 · ${P.weather(137,look).title} · ${P.weather(137,look).rate} sat/vB</h3>
+ <div class="legend"><small>两港同步订货</small>${G.map((g,i)=>btn("order:"+i,(r.use.includes(i)?"✓ ":"＋ ")+g.name,"secondary"+(r.use.includes(i)?" on":""),false,`aria-pressed="${r.use.includes(i)}"`)).join("")}</div></div>
+ <div class="twin">${card(r.silent,"甲港","gold")}${card(r.letters,"乙港","mint")}</div>
+ <div class="tile"><p>${lettersFor(r.letters)||"今天没有新的口信"}。</p><p class="note">库存显示日终数量。各港满仓会跳过该项，预算不足会跳过整单。换货占用原本的回礼，灯塔点亮后才收到的油要留到次日。</p></div>
+ <div class="between"><small>试着只补最后一天的灯油，观察全季差距。实验不会改写你的存档。</small>${btn("inspect:14","查看第 14 天","secondary")}</div>
+ </section>`;
+}
+function captain(id){
+ const peers=Object.keys(s.ties[id]).map(Number).sort((a,b)=>s.ties[id][b]-s.ties[id][a]);
+ const timeline=s.log.filter(l=>l.served).map(l=>{
+   const acts=[];
+   if(l.served.includes(id))acts.push("入港，付给港口 1,000 聪");
+   if(l.lost.includes(id))acts.push("等候两天后离开");
+   const goods=l.gifts.find(g=>g.id===id);
+   if(goods)acts.push("卸下了"+G[goods.i].name);
+   acts.push(...l.sent.filter(m=>m.from===id||m.to===id).map(letterText),...l.answered.filter(m=>m.from===id||m.to===id).map(replyText));
+   return acts.length?`<div class="tile"><small>第 ${l.day} 天</small><p>${acts.join("。")}。</p></div>`:"";
+ }).join("");
+ popup(P.ship(id)+" · 船长志",`<p>到港 ${s.visits[id]} 次，通常带回${G[id%3].name}。${s.mail[id]&&s.mail[id].expires>=s.day?letterText(s.mail[id])+"。":""}</p>
+ <h3>同排过队的船长</h3><div class="legend">${peers.map(j=>btn("captain:"+j,P.ship(j)+" × "+s.ties[id][j],"secondary")).join("")||"还没认识别的船长"}</div>
+ ${timeline||"<small>还没有记录</small>"}
+ <div class="legend">${btn("queue","看今日船队")}${btn("page:log","航海日志")}</div>`);
+}
+function originView(id){
+ const history=P.ancestry(s,id);
+ if(!history.length)return;
+ const roots=history.filter(c=>!c.parents.length);
+ popup("资金来历 · #"+id,`<p>沿找零和归集往前，追到 ${roots.length} 笔初始收入。一笔找零可能关联多笔收入，无法据此分辨每一聪的去向。</p>
+ ${history.map(c=>`<div class="tile"><small>第 ${c.day} 天 · #${c.id}</small>${top(`<b>${c.source}</b>`,`<b class="mint">${coins(c.v)}</b>`)}
+ ${c.parents.length?`<p class="note">输入 ${c.parents.map(k=>"#"+k).join("、")}，支出 ${coins(c.paid)}，手续费 ${coins(c.fee)}。</p>`:""}
+ ${c.source.endsWith("号")?btn("captain:"+s.visits.findIndex((_,i)=>P.ship(i)===c.source),"看船长志 →","link"):""}</div>`).join("")}`);
+}
+function film(){
+ const online=typeof location!=="undefined"&&location.hostname==="weijia-lab.com";
+ popup("潮汐港 · 预告片",online?`<video aria-label="潮汐港 28 秒预告片" controls playsinline autoplay src="./trailer.mp4" poster="./cover.jpg"></video><p class="note">影片采用模拟航季的回放数据。想知道结局能否改变？</p>${btn("lab:3","重放这封口信","primary")}`:`<p>游戏可离线运行。预告片在官网播放，打开后会联网。</p><a class="mint" href="https://weijia-lab.com/games/tideport/trailer.mp4" target="_blank" rel="noreferrer noopener">打开预告片 ↗</a>`);
+}
+
+function laboratory(){
+  const start=end()?P.init(s.seed,true):s, days=Math.min(horizon,15-start.day);
+  const [a,b]=pairs[pair], f=P.factorial(start,a,b,days);
+  const runs=f.runs, y=f.interaction;
+  const tabs=`<div class="between"><h1>平行实验</h1><div class="legend">${btn("lab:0","两项补给的合力","secondary"+(!lab?" on":""))}${btn("lab:1","同额双城","secondary"+(lab===1?" on":""))}${btn("lab:2","第 12 天悖论","secondary"+(lab===2?" on":""))}${btn("lab:3","船长的口信","secondary"+(lab===3?" on":""))}</div></div>`;
+  if(lab===3)return tabs+signalPanel();
+  if(lab===2)return tabs+replayPanel();
+  if(lab)return tabs+`<section class="panel pad">
+  <h2>同样有 24,000 聪，谁付得起今天的补给？</h2>
+  <p class="dim">两个港口都要买灯油和船材，共 3,300 聪。只有钱包里每笔钱的大小不同。试着从 2 拖到 18 sat/vB。</p>
+  ${top("<label for='compareRate'>模拟费率</label>",'<b id="rateTxt" class="gold num"></b>')}
+  <input id="compareRate" type="range" min="1" max="40" value="${rate}">
+  <div id="split" class="section"></div>
+  <p class="note">独立实验，按第一天的库存、船队和合并付款规则计算。无法支付的一方当天不采购。两地均不包含锁定资金。这里的净额只含当天的收支。</p>
+  </section>`;
+  return tabs+`<section class="panel pad">
+  <div class="between"><h2>从第 ${start.day} 天分出四条时间线</h2><div class="legend">
+  <select aria-label="切换补给组合" id="choosePair">${pairs.map((p,i)=>`<option ${i===pair?"selected":""} value="${i}">${p.map(j=>G[j].name).join(" × ")}</option>`).join("")}</select>
+  <select aria-label="推演天数" id="horizon"><option value="1">只看今天</option><option value="7" ${horizon===7?"selected":""}>最多七天</option></select>
+  </div></div>
+  <p class="dim">用${end()?"开局":`当前`}库存和同一份账本，分别试四种补给。${days>1?`第 2 天起，所有分支都按当天船数补缺，预算不足时优先接船。共推演 ${days} 天。`:"观察几艘船能进港。"}${start.batch?"支付已合并。":"各项分开付费。"}不改动你的钱包。</p>
+  <div class="labs">${runs.map((r,j)=>`<section class="scenario">
+  <b>${["都不补","只补"+G[a].name,"只补"+G[b].name,"两项都补"][j]}</b>
+  ${r.ok?`<div class="big num ${j===3?"gold":""}">${r.count} <small>艘靠港</small></div>
+  <div class="list"><div><small>首日支出</small><div class="num">${coins(r.cost)}</div></div><div><small>期间余额变化</small><div class="num ${r.delta>=0?"mint":"warn"}">${diff(r.delta)} 聪</div></div><small>收到 ${r.gifts} 份回礼</small></div>`:'<p class="warn">首日无法支付</p>'}
+  ${end()?"":btn("use:"+j,"带回今日方案","secondary",!r.ok)}</section>`).join("")}</div>
+  <div class="highlight">${y===null?"至少一组付不起，无法公平比较四组结果。":`<h2 class="mint">交互效应 ${diff(y)} 艘</h2><p>${runs[3].count} − ${runs[1].count} − ${runs[2].count} + ${runs[0].count} = ${y}。${y>0?"一起做比两项单独改善之和多接了 "+y+" 艘。":y<0?"两项效果有重叠，或一起做挤占了以后的预算。":"这一轮没有测出额外的靠港收益。"}</p>`}</div>
+  <p class="note">交互效应（interaction effect）= 两项都补 − 只补第一项 − 只补第二项 + 都不补。该数字只描述本局的靠港数，与真实投资回报无关。若某项库存已满，自动跳过该项采购。</p>
+  </section>`;
+}
+function split(){
+  $("#rateTxt").textContent=rate+" sat/vB";
+  let runs=[1,24].map(k=>P.splitTest(k,rate));
+  $("#split").innerHTML=`<div class="twin">${runs.map(({q,count,after},i)=>`<div class="tile section"><h2>${i?"24 笔 × 1,000 聪":"1 笔 × 24,000 聪"}</h2>
+    <div class="track" style="height:20px">${Array.from({length:i?24:1},()=>`<i style="background:${i?"var(--gold)":"var(--aqua)"};flex:1"></i>`).join("")}</div>
+    <div class="big ${q.ok?"mint":"warn"}">${q.ok?"可以支付":"无法支付"}</div>
+    ${bill("靠港",count+" 艘")}${bill("使用输入",q.ok?q.parts[0].ids.length+" 笔":"—")}${bill("手续费",q.ok?coins(q.fee):"—")}${bill("期末余额",coins(after))}</div>`).join("")}</div>
+    <div class="highlight"><b>多用一笔钱，模拟手续费就多 ${coins(68*rate)}。</b><span>${68*rate>=1000?"小额港每笔只有 1,000 聪。加一笔输入，能用的钱反而更少。":runs[1].q.ok?`同一单采购，小额港多支付 ${coins(runs[1].q.fee-runs[0].q.fee)} 手续费。`:"小额资金还有效，但扣完手续费，余款已经不够买两项补给。"}</span></div>`;
+}
+function logbook(){
+  const ids=s.visits.map((_,i)=>i).filter(i=>s.visits[i]||Object.keys(s.ties[i]).length).sort((a,b)=>s.visits[b]-s.visits[a]);
+  return `<div class="between"><h1>航海日志</h1><div class="legend">${btn("queue",icon("ship")+"查看船队","secondary",end())}${btn("page:port","回到港湾","outline")}</div></div>
+    <div class="statline">${stat("累计靠港",s.served+" 艘","mint")}${stat("回礼",s.aid+" 份","gold")}${stat("累计手续费",coins(s.fees))}</div>
+    ${ids.length?`<section class="panel pad"><h2>船长志 · 点船名查看往来</h2><div class="legend">${ids.map(i=>btn("captain:"+i,P.ship(i)+" · "+s.visits[i]+" 次 · "+G[i%3].gift,"secondary")).join("")}</div><p class="note">常客回港会送一份物资，收到口信可能换货，存满为止。回礼可能让队伍里的下一艘也能进港。</p></section>`:""}
+    <div class="list">${s.log.map(l=>`<section class="panel pad log">
+      <div class="between"><h3>第 ${l.day} 天 · ${l.title}</h3><b class="num ${l.delta>=0?"mint":"warn"}">${diff(l.delta)} 聪</b></div>
+      ${l.served?`<p>${l.served.length?l.served.map(P.ship).join("、")+"靠港。":""}${l.cause?l.cause+"，"+l.missed+" 艘没能进港。":""}${l.lost.length?l.lost.map(P.ship).join("、")+"离开了。":""}${l.unlock?`次日解锁 ${coins(l.unlock)}。`:""}</p>
+      ${lettersFor(l)?`<p class="gold">${lettersFor(l)}。</p>`:""}${l.gifts.length?`<div class="mint">${l.gifts.map(g=>P.ship(g.id)+"送来 1 "+G[g.i].unit+G[g.i].name).join("，")}。</div>`:""}
+      <small>${labelList(l.items)} · 补给 ${fmt(l.value)} · ${l.batch?"合并":"分笔"} · 输入 ${l.inputs} 笔 · 找零 ${fmt(l.change)} · 费率 ${l.rate} sat/vB · 船费收入 ${fmt(1000*l.served.length)} 聪</small>`:`<p>${l.detail}</p>`}
+      <small>手续费 ${coins(l.fee)} · 结余 ${coins(l.close)}</small>
+    </section>`).join("")}
+    <div class="tile"><h3>第 1 天 · 抵达潮汐港</h3><p>接管港务金 42,000 聪。其中 18,000 聪由钟楼保管，分别在第 5、10 天解锁。三艘商船在雾中等待。</p></div></div>`;
+}
+function finish(){
+  return `<section class="panel pad"><h1>${s.served>=P.TARGET?"航季目标已达成":"航季结束"} · ${s.served} / ${P.TARGET} 艘</h1>
+  <p>14 天里，共有 ${s.visits.filter(Boolean).length} 位船长来访，带回 ${s.aid} 份物资。${s.lost} 艘船等待两天后离开。${s.custom?"本局含额外模拟收款。":""}</p>
+  <div class="statline">${stat("船费收入",coins(s.receipts),"mint")}${stat("手续费",coins(s.fees))}${stat("最终余额",coins(P.values(s.coins)),"gold")}</div>
+  <div class="actions">${btn("page:log","复盘本季","secondary")}${btn("restart","再来一局","primary")}</div></section>`;
+}
+function budget(a){
+  const v=+($("#amount")?.value||0),count=+($("#count")?.value||1);
+  const ok=Number.isSafeInteger(v)&&v>=300*count&&v<=10000000;
+  const q=a==="send"&&ok?P.quote(P.free(s),[v],w().rate):null;
+  const notice=!ok?"请填整数，每笔至少 300 聪，总计不超过 1,000 万聪。":a==="receive"?`会增加 ${count} 笔，共 ${coins(v)}。本局会标记为自定义。`:q.ok?`使用 ${q.ids.length} 笔，手续费 ${coins(q.fee)}，找零 ${coins(q.change)}。合计支出 ${coins(v+q.fee)}。`:"可用资金不足以覆盖支出及手续费。";
+  $("#preview").textContent=notice;
+  $("#proceed").disabled=!ok||!!(q&&!q.ok);
+}
+function pay(kind){
+ const send=kind==="send";
+ popup(send?"模拟转出":"模拟收款",`<p class="note">${send?"转到模拟城外账户。":"向港口添加模拟资金，试试不同面额。"} 不涉及真实地址或资产。</p>
+ <label class="field">总金额（聪）<input id="amount" type="number" min="300" max="10000000" step="1" inputmode="numeric" value="${send?1000:12000}"></label>
+ ${send?"":`<label class="field">拆成几笔<select id="count">${[1,4,12,24].map(k=>`<option value="${k}">${k} 笔</option>`).join("")}</select></label>`}
+ <div class="tile" id="preview"></div>${btn("commit:"+kind,"确认模拟"+(send?"转出":"收款"),"primary",false,'id="proceed"')}`);
+ budget(kind);
+}
+function feePanel(){
+ const q=P.plan(s,bag);
+ popup("手续费是怎么算的？",`<div class="highlight">今天的模拟费率是 ${w().rate} sat/vB，每多用一笔输入，费用约多 ${coins(68*w().rate)}。</div>
+ <p>每次收款像拿到一枚独立的硬币。支付时从大到小挑选，找零会变成一笔新资金。合并支付让多项采购共用输入和找零。</p>
+ <p class="note">按常见隔离见证交易近似，模拟体积为 11 + 68 × 输入笔数 + 31 × 输出笔数，单位为虚拟字节（vB）。若找零不足 300 聪且能付清，差额并入费用。分笔模式允许后续使用刚收到的找零。以上均为游戏假设。</p>
+ <div class="tile list">${!bag.length?"今天还没有勾选补给。":!q.ok?"余额不足。":q.parts.map(k=>bill(k.ids.length+" 笔输入 · "+k.bytes+" vB",coins(k.fee))).join("")}</div>
+ ${btn("lab:1","用同额双城试一试","secondary")}`);
+}
+
+function pickFile(){
+ snapshot=null;
+ popup("只读钱包快照",`<p>查看自己钱包里，哪些小额资金在高费率下不划算。分析只在当前页面进行，关闭窗口即清除本次结果。游戏进度不会改变。</p>
+ <div class="tile list"><b>只选未花费输出（UTXO）的 JSON</b>
+ <p>支持 Bitcoin Core 的 <code>listunspent</code> 结果数组和 Esplora 的地址 UTXO 数组。最多 5,000 笔，文件小于 4 MB。</p>
+ <p class="warn" style="color:var(--orange)">不要选择钱包备份、私钥或助记词。快照本身也包含财务隐私，请保存在自己设备上。</p></div>
+ <input id="snapshot" type="file" aria-label="选择 JSON 快照" accept=".json,application/json">
+ ${btn("sample","用示例数据试一次","outline")}`);
+}
+const report=(arr)=>{
+ const m=P.stress(arr,snapshotRate),n=arr.length-m.n;
+ return `<div class="list">${bill("纳入分析的金额",coins(P.sum(arr)))}${bill("每笔输入成本",coins(m.threshold))}${bill("不抵输入成本",n+" / "+arr.length+" 笔")}${bill("这部分金额",coins(m.stuck))}</div>
+ <div class="track"><i style="width:${100*m.n/Math.max(1,arr.length)}%;background:var(--aqua)"></i><i style="width:${100*n/Math.max(1,arr.length)}%;background:var(--orange)"></i></div>
+ <div class="highlight"><small>剔除小额输入后，模拟合为一笔所剩</small><b class="mint num">${coins(m.net)}</b></div>`;
+};
+function risk(data){
+ snapshot=data;
+ popup(`${data.kind} · 手续费压力测试`,`${top('<label for="fees">模拟费率</label>','<b class="num gold" id="rateInfo"></b>')}
+ <input id="fees" type="range" value="${snapshotRate}" min="1" max="120">
+ <div id="report" class="section"></div>
+ <p class="note">仅统计${data.kind==="港口可用资金"?"游戏可用资金":"快照确认项"}。另有 ${data.pending.length} 笔未确认，共 ${coins(P.sum(data.pending))}。输入统一按 68 vB 粗估，另计 42 vB。未核验链上状态、脚本、可花费性或交易体积上限，不代表可转出额度。</p>
+ <p class="note">结果只保留在本窗口。合并不同来源可能影响隐私。</p>${btn("quick","用这些面额试开港","primary",!data.confirmed.length)}${btn("close","清除结果并返回","secondary")}`);
+ updateRisk();
+}
+function updateRisk(){$("#report").innerHTML=report(snapshot.confirmed);$("#rateInfo").textContent=snapshotRate+" sat/vB"}
+function rules(){
+  const z=w();
+  popup("进港规则",`<div class="highlight"><b>今天${z.title} · ${s.queue.length} 艘待靠港</b>
+  <span>要全部接入，最多需要 ${z.oil} 桶灯油、${z.wood*s.queue.length} 份船材、${s.queue.length} 袋口粮。老船长带来的回礼能让你少买一些。</span></div>
+  <div class="info"><h3>守灯人先点灯</h3><p>晨雾耗 2 桶油，其余天气耗 1 桶。油不够就不点灯，晴天最多还能进 1 艘，雾天和大风天都进不了。</p></div>
+  <div class="info"><h3>拖船一艘一艘接</h3><p>每艘消耗 1 袋口粮和 1 份船材，大风时船材翻倍。每艘给港口 1,000 聪，用独立的一笔模拟收款支付。</p></div>
+  <div class="info"><h3>常客把货交给下一艘</h3><p>三天后，老船长会争取再来。每次回访送 1 份自己的货，立刻入库。未靠港的船会多等一天。每天最多排 5 艘。</p></div>
+  <div class="info"><h3>船长会捎口信</h3><p>没进港的船长会请同排过队、正在返航的熟人改带缺货。优先找碰面最多的熟人，一位船长只带一封口信，四天后失效。改带的货占掉原来的回礼。灯油在点灯后卸货，最早明天才有用。</p></div>
+  <p class="note">每天每种补给只能订一包。灯油上限 8 桶，船材和口粮各 12 份。超额部分舍去，整包计费。</p>${btn("close","回到港口","primary")}`);
+}
+function queue(){
+ popup("今日船队",`<p class="note">靠港按以下顺序处理。老船长给的回礼可以马上用，刚收到的船费要到下一天才能用于采购。</p>
+ <div class="list">${(end()?[]:s.queue).map(b=>`<div class="tile">${top(`<h3 class="row">${sprite(G[b.id%3].icon,22)}${P.ship(b.id)}</h3>`,`<small class="${b.wait?"warn":"mint"}">${b.wait?"最后一天等待":s.visits[b.id]?"第 "+(s.visits[b.id]+1)+" 次到港":"初次来访"}</small>`)}<small>${s.visits[b.id]?"靠港回礼":"下次来访会送"} · ${G[s.mail[b.id]?.expires>=s.day?s.mail[b.id].need:b.id%3].name} × 1</small><div>${btn("captain:"+b.id,"船长志 →","link")}</div></div>`).join("")||"本季已结束。"}</div>${btn("rules","查看进港规则","secondary")}`);
+}
+function how(){
+ popup("欢迎来到潮汐港",`<p>用一个比特币模拟钱包经营港口。你有 14 天，让至少 ${P.TARGET} 艘船靠港。每接一艘船就多一笔收入，也多一笔未来可能要付费花掉的零钱。</p>
+ <div class="tile list"><h3 class="gold">第一次玩</h3><p>点灯塔和船坞，观察“预计靠港”。再取消其中一项，看看预测变了多少。点支付才会结束这一天。</p><p>打开“平行实验”，一次试四个选择，或比较相同余额在不同费率下的表现。可随时撤销上一步。</p></div>
+ <p class="note">游戏使用模拟聪。时间锁是游戏预算规则。没有签名、广播、联网查询或真实托管功能。只读快照独立运行，关闭即清除。本机仅保存本局模拟操作，清空浏览器数据可能丢失进度。</p><div class="actions">${btn("import","只读快照","secondary")}${btn("rules","查看规则","primary")}</div>`);
+}
+function advance(){
+ record({kind:"day",items:[...bag],batch:s.batch});let l=s.log[0];
+ beep(l.served.length?2:3);show("port",true);
+ toast(`第 ${l.day} 天 · ${l.title} · 余额 ${diff(l.delta)} 聪`);
+}
+function action(a){
+ let [k,v]=a.split(":"),i=Number(v);
+ if(k!=="sound"&&k!=="advance"&&k!=="commitDay")beep(0);
+ switch(k){
+ case "close":return close();
+ case "film":return film();
+ case "captain":return captain(i);
+ case "origin":return originView(i);
+ case "inspect":look=i;show("lab");break;
+ case "order":{
+   let list=trialOrders[look-1];
+   trialOrders[look-1]=list.includes(i)?list.filter(j=>j!==i):[...list,i].sort();
+   show("lab");break;
+ }
+ case "resetMail":look=7;trialOrders=null;show("lab");break;
+ case "sound":audio=!audio;beep(1);nav();toast(audio?"音效已开":"音效已关");break;
+ case "page":selected=[];return show(v,true);
+ case "help":return how();
+ case "rules":return rules();
+ case "goal":return popup("本季任务",`<p>14 天内接待至少 ${P.TARGET} 艘商船。当前已接待 ${s.served} 艘，${s.lost} 艘等不到泊位而离开。</p><div class="track"><i style="background:var(--aqua);width:${Math.min(100,s.served/P.TARGET*100)}%"></i></div><p class="note">目标达成后可以继续到第 14 天。试试只用初始资金和船费收入，让更多常客回港。</p>${btn("rules","查看规则","primary")}`);
+ case "queue":return queue();
+ case "item":bag=bag.includes(i)?bag.filter(t=>t!==i):[...bag,i];adjust();break;
+ case "batch":s.batch=!s.batch;save();adjust();break;
+ case "fee":return feePanel();
+ case "advance":{
+   const l=P.next(s,bag).log[0];
+   if(!l.served.length&&s.queue.length){
+    return popup("今天没有船能靠港",`<p>${l.cause}。${bag.length?"现在支付会花掉 "+coins(l.value+l.fee)+"，未用完的库存留到明天。":"未添补给，不会扣款。"}${l.lost.length?l.lost.length+" 艘会离开。":"船队会再等一天。"}</p><div class="actions">${btn("close","调整补给","secondary")}${btn("commitDay","仍然结束今天","primary")}</div>`)
+   }return advance()
+ }
+ case "commitDay":return advance();
+ case "undo":{
+   if(!steps.length)return;
+   steps.pop();const batch=s.batch;s=replay(s.seed,steps);s.batch=batch;save();selected=[];bag=[];show(screen);toast("已回到上一步");break
+ }
+ case "restart":return popup("开启新航季",`<p>重新开局会替换本机的模拟进度。选同一片海域可以复盘原来的天气和费率，换海域会生成新的航程。</p><div class="actions">${btn("new:same","同一片海域","secondary")}${btn("new:other","新海域","primary")}</div>`);
+ case "new":s=P.init(v==="same"?s.seed:Math.floor(Math.random()*999999)+1,true);steps=[];bag=[];selected=[];lab=0;pair=0;horizon=1;save();show("port",true);break;
+ case "keyDay":combineDay=10;dayLook=12;show("lab");break;
+ case "quick":return quickTest();
+ case "backReport":return risk(snapshot);
+ case "lab":lab=i;show("lab",true);break;
+ case "use":{
+   const a=pairs[pair];bag=[[],[a[0]],[a[1]],a][i].filter(j=>s.stock[j]<G[j].cap);show("port",true);toast("方案已带回，尚未支付");break
+ }
+ case "receive":case "send":return pay(k);
+ case "all":case "coin":{
+   selected=k==="all"?(selected.length===P.free(s).length?[]:P.free(s).map(c=>c.id)):selected.includes(i)?selected.filter(id=>id!==i):[...selected,i];
+   const scroll=$(".ledger").scrollTop;show("wallet");$(".ledger").scrollTop=scroll;break
+ }
+ case "locks":selected=[];show("wallet",true);toast(s.day>=14?"没有剩余天数可以封存":"先选可用资金，再点「封存所选」");break;
+ case "lock":return popup("送进钟楼",`<p>把 ${coins(P.values(s.coins.filter(c=>selected.includes(c.id))))} 暂时从可用资金中移出。到指定天早上自动解锁，不收费用、不生息。</p><label class="field">解锁日期<select id="until">${Array.from({length:14-s.day},(_,i)=>`<option value="${i+s.day+1}">第 ${s.day+i+1} 天 · ${i+1} 天后</option>`).join("")}</select></label><p class="note">仅模拟预算限制，不创建链上时间锁。</p>${btn("commit:lock","确认封存","primary")}`);
+ case "combine":{
+   const q=P.consolidate(s,selected);
+   return popup("归集零钱",`<p>把选中的 ${selected.length} 笔资金合为一笔，付一次模拟手续费。</p><div class="tile list">${bill("手续费",coins(q.fee))}${bill("合并后",coins(q.v))}</div><p class="note">${q.ok?"以后花这笔钱只需一个输入。真实交易中，归集可能暴露资金之间的联系。":"合并后不足 300 聪，试试低费率的日子。"}</p>${btn("commit:combine","确认模拟归集","primary",!q.ok)}`);
+ }
+ case "commit":{
+   record(v==="lock"?{kind:v,ids:[...selected],until:+$("#until").value}:v==="combine"?{kind:v,ids:[...selected]}:{kind:v,v:+$("#amount").value,count:+($("#count")?.value||1)});
+   const first=s.log[0];beep(1);show(screen);toast(first.title+" · "+first.detail);break
+ }
+ case "import":return pickFile();
+ case "sample":return risk({...P.parseSnapshot(JSON.stringify([1000,400,2000,1300,40000,800,800,9200].map((value,j)=>({txid:(j+1).toString(16).padStart(64,"0"),vout:0,value,status:{confirmed:j!==7}})))) ,kind:"示例数据"});
+ case "pressure":snapshotRate=w().rate;return risk({confirmed:P.free(s).map(c=>c.v),pending:[],kind:"港口可用资金"});
+ }
+}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button[data-act]");if(!b||b.disabled)return;
+ try{action(b.dataset.act)}catch(err){if(modal.open)$("#err").textContent=err.message;else toast(err.message)}
+});
+document.addEventListener("input",e=>{
+ const a=e.target;
+ if(a.id==="dayLook"){dayLook=+a.value;updateStory()}
+ if(a.id==="compareRate"){rate=+a.value;split()}
+ if(a.id==="fees"){snapshotRate=+a.value;updateRisk()}
+ if(a.id==="amount"||a.id==="count")budget($("#count")?"receive":"send");
+});
+document.addEventListener("change",async e=>{
+ const a=e.target;
+ if(a.id==="mergeDay"){combineDay=+a.value;pathsCache=[P.season(),P.season(combineDay)];updateStory()}
+ if(a.id==="choosePair"){pair=+a.value;show("lab")}
+ if(a.id==="horizon"){horizon=+a.value;show("lab")}
+ if(a.id==="count")budget("receive");
+ if(a.id==="snapshot"){
+   const file=a.files[0];if(!file)return;
+   try{
+     if(file.size>4000000||!/\.json$/i.test(file.name))throw Error("请使用 4 MB 以内的 .json 文件");
+     const text=await file.text();if(a!==$("#snapshot")||!modal.open)return;
+     const data=P.parseSnapshot(text);a.value="";risk(data);
+   }catch(err){
+     if(a!==$("#snapshot"))return;
+     a.value="";$("#err").textContent=err instanceof DOMException?"无法读取所选文件，请检查权限。":err.message;
+   }
+ }
+});
+$("#mark").innerHTML=sprite("mark",46);$("#how").innerHTML=icon("help",21);
+show();
+})();
+</script></body></html>

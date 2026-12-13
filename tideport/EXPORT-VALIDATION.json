@@ -1,0 +1,24 @@
+{
+  "project": "Tideport",
+  "date": "2026-12-13",
+  "sha256": "86c71f40d904d02ba99239899ec9c1cb2a1ab3ec6910d024254239c153c3066a",
+  "artifact": "dist/index.html",
+  "tests": {
+    "node tests/check.cjs": {
+      "result": "pass",
+      "settlements": 14000
+    },
+    "node tests/signals.cjs": {
+      "result": "pass",
+      "settlements": 3500,
+      "lettersSent": 1308,
+      "answered": 745,
+      "expired": 76
+    },
+    "node tests/ui.cjs": {
+      "result": "pass",
+      "environment": "linkedom + @napi-rs/canvas"
+    }
+  },
+  "scope": "Simulation only. No signing, key management, node queries or real transfers. Not a security audit."
+}

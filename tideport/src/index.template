@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: 'self'; media-src 'self'; connect-src 'none'; font-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none';">
+<meta name="referrer" content="no-referrer">
+<title>潮汐港 Tideport · 会记住你的比特币模拟钱包 | WEIJIA LAB</title>
+<meta name="description" content="用一个比特币模拟钱包经营 14 天的港口。船长相互捎信，你能追溯每一笔找零，也能用本地只读快照试算费用。无真实收付。">
+<link rel="canonical" href="https://weijia-lab.com/games/tideport/">
+<meta property="og:title" content="潮汐港 · 一个会记住你的港口">
+<meta property="og:description" content="一封求助信救下一艘船，三天后，五艘船却进不了港。你能改写结局吗？">
+<meta property="og:url" content="https://weijia-lab.com/games/tideport/">
+<meta property="og:image" content="https://weijia-lab.com/games/tideport/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>/*CSS*/</style></head>
+<body>
+<header><div class="wrap top">
+<div class="logo"><span id="mark"></span><div>潮汐港<small>TIDEPORT</small></div></div>
+<nav id="nav" aria-label="主菜单"></nav>
+<div class="row tools"><button class="pill" data-act="import"><i class="dot"></i>只读快照</button><button class="icon" id="sound" data-act="sound" title="开关音效" aria-label="开关音效"></button><button class="icon" data-act="help" id="how" title="玩法与说明" aria-label="玩法与说明"></button></div>
+</div></header>
+<div class="wrap dispatch"><span>比特币模拟钱包 <span class="wideOnly">· 14 天港口经营 · 无真实收付</span></span><div class="row"><button data-act="lab:3">船长的口信</button><button data-act="film">▶ 预告片</button><a href="https://github.com/Ericnotme/weijia-open-studio/tree/main/tideport" target="_blank" rel="noreferrer noopener">源码 ↗</a></div></div>
+<main class="wrap" id="main"></main>
+<dialog id="modal"><div class="pad" id="content"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>请下载文件并用浏览器打开，启用 JavaScript 即可游玩。无需联网。</noscript>
+<script>/*PORT*/</script><script>/*ART*/</script><script>/*UI*/</script></body></html>
