@@ -73,12 +73,12 @@
     ]
   },
   "market": {
-    "day": "2026-12-13",
-    "asOf": "2026-12-13T00:00:00Z",
-    "note": "北京时间12月13日补正：原记录中的12月12日 UTC 日线尚未结算，现已公布完整日线（北京时间12月13日08:00结束）。CoinGecko BTC/USD 聚合收盘47,614美元，较12月11日46,947美元上涨约1.42%。ChartExchange 所列 Coinbase 同日 UTC 收盘47,606.49美元，日内最低46,883.75美元、最高48,291.21美元；两种收盘口径相差7.51美元。12月13日 UTC 日线仍未完成。价格上涨、下跌及场所差异均不能证明或排除签名失效。",
-    "source": "https://www.coingecko.com/en/coins/bitcoin/historical_data",
-    "sourceTitle": "CoinGecko · 12月12日 UTC 完整日线；ChartExchange · Coinbase 同日 UTC 行情（https://chartexchange.com/symbol/crypto-btcusd/historical/?exchange=coinbase）",
-    "ifSpend": "若老币移动，核对交易是否进入主链、确认数及区块时间，再查是否有独立的实际成交记录。12月12日 Coinbase 日内高低价相差1,407.46美元，转账日期或日结价格均不足以确定成交价；链上确认不能证明出售或盗取。",
-    "ifRed": "若技术风险转红，先核对独立验证涉及的签名与受影响范围，再比较同一 UTC 时点的实际成交、价差和可成交深度。CoinGecko 与 Coinbase 的日结相差7.51美元（https://chartexchange.com/symbol/crypto-btcusd/historical/?exchange=coinbase），日结只提供历史参照，不代表风险事件发生时的流动性，也不证明密码学安全。"
+    "day": "2026-12-14",
+    "asOf": "2026-12-13T16:48:00Z",
+    "note": "北京时间12月14日00:48（12月13日16:48 UTC），Bitcoin Prime 标注来自 mempool.space 的快照为80,740笔未确认交易、36.21 vMB，下一块建议费率2 sat/vB。另一个浏览器 bitco.info 标注来自 btcscan.org 的16:33 UTC缓存为3,706笔、1.19 vMB，下一块估计1.1 sat/vB；其当时记录高度979,999，区块时间16:16 UTC。两个观测来自不同时间、节点数据及缓存，不能视为同一时点的独立精确测量，也不能据此推断全网拥堵突然变化。原始实时接口此次未取得。12月13日 UTC 日线尚未结算；本日先记录新链上观测，不将快照当作日结。",
+    "source": "https://bitcoinprime.info/network/",
+    "sourceTitle": "Bitcoin Prime · mempool.space 16:48 UTC 数据快照；bitco.info · btcscan.org 16:33 UTC 缓存（https://www.bitco.info/）",
+    "ifSpend": "若老币移动，先用区块浏览器核对交易是否进入主链、区块高度、哈希和确认数。不同节点的未确认交易池并非完全相同，缓存也会滞后；广播或进入内存池不等于已确认，更不等于出售或盗取。",
+    "ifRed": "若技术风险转红，分别复核独立签名验证和链上确认，再核对同一 UTC 时点的多个交易场所的真实成交、价差与深度。链上手续费及等待确认的数据不是交易所流动性，也不是密码学安全证明。"
   }
 }
