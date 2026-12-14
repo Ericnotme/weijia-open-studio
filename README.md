@@ -1,5 +1,8 @@
 # Weijia Open Studio · 鲜唯佳的开放实验室
 
+**[F09 橡皮擦挑战 · Can two dates erase a backtest lead?](https://github.com/Ericnotme/weijia-open-studio/tree/main/viral-lab/campaigns/2026-12-f09-eraser)**  
+42 个双周，任选两期删掉。要是只能删相邻两期呢？ [中文试玩](https://rawcdn.githack.com/Ericnotme/weijia-open-studio/d56c3c78d78a50403bd84592d95bed9720c762ed/viral-lab/campaigns/2026-12-f09-eraser/index.html#zh) · [Play in English](https://rawcdn.githack.com/Ericnotme/weijia-open-studio/d56c3c78d78a50403bd84592d95bed9720c762ed/viral-lab/campaigns/2026-12-f09-eraser/index.html#en) · [Python](https://github.com/Ericnotme/weijia-open-studio/blob/main/viral-lab/campaigns/2026-12-f09-eraser/blocks.py) · [讨论 / Discuss](https://github.com/Ericnotme/weijia-open-studio/issues/10)
+
 原创网页工具的清洁源码集合。当前发布 20 个独立项目，另有 2 个部分模块示例；其余源码仍在分批整理与上传，并非全部作品。
 
 [官网 · 带着问题选作品](https://weijia-lab.com/experiments/field-guide/) · [GitHub 版](field-notes/choose-a-project/README.md) · [鲜唯佳的 WEIJIA LAB 官网](https://weijia-lab.com/)。两个人可以合解一道棋谜，一个人可以做一次 Swing 听辨，或用三行净值核对回撤。
@@ -48,7 +51,7 @@ Threads：https://www.threads.com/@xianweijia
 ## 公开研究与增长实验笔记（独立资料）
 
 - [饭宝 Ricecooker · Open Kitchen](ricecooker-open-kitchen/README.md)：2022 单账户脱敏聚合账本、研究候选与失败记录、公开核验程序；不是跟单或实盘收益承诺。
-- [给你两次删除机会，能擦掉 F09 的回测优势吗？](viral-lab/campaigns/2026-12-f09-eraser/) · [给老朋友的双人爵士请柬《改天见》](viral-lab/campaigns/2026-12-gaityue/)
+- [给老朋友的双人爵士请柬《改天见》](viral-lab/campaigns/2026-12-gaityue/)
 - [Project VIRAL LAB](viral-lab/README.md)：工程即营销、公开研究实验、GEO 测量方案；尚未运行的实验不宣称有效。
 
 上述新增笔记中的金融数据仅供审阅，公开可读不等于开放数据再分发授权；不改变原软件目录许可范围。
