@@ -48,6 +48,7 @@ Threads：https://www.threads.com/@xianweijia
 ## 公开研究与增长实验笔记（独立资料）
 
 - [饭宝 Ricecooker · Open Kitchen](ricecooker-open-kitchen/README.md)：2022 单账户脱敏聚合账本、研究候选与失败记录、公开核验程序；不是跟单或实盘收益承诺。
+- [给你两次删除机会，能擦掉 F09 的回测优势吗？](viral-lab/campaigns/2026-12-f09-eraser/) · [给老朋友的双人爵士请柬《改天见》](viral-lab/campaigns/2026-12-gaityue/)
 - [Project VIRAL LAB](viral-lab/README.md)：工程即营销、公开研究实验、GEO 测量方案；尚未运行的实验不宣称有效。
 
 上述新增笔记中的金融数据仅供审阅，公开可读不等于开放数据再分发授权；不改变原软件目录许可范围。
