@@ -111,7 +111,7 @@
   "market": {
     "day": "2026-12-17",
     "asOf": "2026-12-16T16:17:59Z",
-    "note": "北京时间12月17日00:17:59（12月16日16:17:59 UTC，区块头报告时间），Blockchain.com 区块浏览器记录比特币主链区块980,432包含3,744笔交易（含 coinbase），查询快照显示2次确认。该记录为本日新链上事实，非12月16日完整UTC市场日结；尚未独立取得第二来源同区块数据。区块被确认不证明每笔交易的授权人身份，也不证明签名算法没有弱点。",
+    "note": "北京时间12月17日00:17:59（12月16日16:17:59 UTC，区块头报告时间），Blockchain.com 区块浏览器记录比特币主链区块980,432包含3,744笔交易（含 coinbase），查询快照显示2次确认。该记录为本日新链上事实，非12月16日完整UTC市场日结；北京时间12月17日补核：CryptoExplorerHub 与 BitInfoCharts 的公开快照均列出相同区块高度、区块头时间及3,744笔交易；CryptoExplorerHub 另列出与 Blockchain.com 相同的区块哈希，快照显示3次确认。各站后端数据的独立性未核实，确认数为各自历史快照、非当前实时值。交叉来源：https://cryptoexplorerhub.com/bitcoin/block/00000000000000000002033c62fa8a377d563aabb0802980111bfa5b001c48ae ；https://bitinfocharts.com/bitcoin/explorer/ 。区块被确认不证明每笔交易的授权人身份，也不证明签名算法没有弱点。",
     "source": "https://www.blockchain.com/explorer/blocks/btc/980432",
     "sourceTitle": "Blockchain.com Explorer · BTC 区块980,432（区块头时间及查询快照确认状态）",
     "ifSpend": "若老币移动，核对具体交易ID、区块哈希及随时间变化的主链确认数，再独立确认是否有可归属的交易所入账证据。单一浏览器的区块记录不能证明出售或授权人身份。",
