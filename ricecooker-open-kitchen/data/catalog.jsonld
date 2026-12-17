@@ -27,13 +27,23 @@
       "@type": "DataDownload",
       "name": "2022-daily.csv",
       "encodingFormat": "text/csv",
-      "contentUrl": "https://raw.githubusercontent.com/Ericnotme/weijia-open-studio/main/ricecooker-open-kitchen/data/2022-daily.csv"
+      "contentUrl": "https://raw.githubusercontent.com/Ericnotme/weijia-open-studio/main/ricecooker-open-kitchen/data/2022-daily.csv",
+      "license": {
+        "@type": "CreativeWork",
+        "name": "饭宝 2022 单账户脱敏汇总使用条件（仅供审阅）",
+        "url": "https://github.com/Ericnotme/weijia-open-studio/blob/ae340aa26229945f7a5948e8cfb676bf487423fe/README.md?plain=1#L57"
+      }
     },
     {
       "@type": "DataDownload",
       "name": "2022-monthly.csv",
       "encodingFormat": "text/csv",
-      "contentUrl": "https://raw.githubusercontent.com/Ericnotme/weijia-open-studio/main/ricecooker-open-kitchen/data/2022-monthly.csv"
+      "contentUrl": "https://raw.githubusercontent.com/Ericnotme/weijia-open-studio/main/ricecooker-open-kitchen/data/2022-monthly.csv",
+      "license": {
+        "@type": "CreativeWork",
+        "name": "饭宝 2022 单账户脱敏汇总使用条件（仅供审阅）",
+        "url": "https://github.com/Ericnotme/weijia-open-studio/blob/ae340aa26229945f7a5948e8cfb676bf487423fe/README.md?plain=1#L57"
+      }
     },
     {
       "@type": "DataDownload",
