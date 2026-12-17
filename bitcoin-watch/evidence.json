@@ -133,12 +133,12 @@
     ]
   },
   "market": {
-    "day": "2026-12-17",
-    "asOf": "2026-12-16T16:17:59Z",
-    "note": "北京时间12月17日00:17:59（12月16日16:17:59 UTC，区块头报告时间），Blockchain.com 区块浏览器记录比特币主链区块980,432包含3,744笔交易（含 coinbase），查询快照显示2次确认。该记录为本日新链上事实，非12月16日完整UTC市场日结；北京时间12月17日补核：CryptoExplorerHub 与 BitInfoCharts 的公开快照均列出相同区块高度、区块头时间及3,744笔交易；CryptoExplorerHub 另列出与 Blockchain.com 相同的区块哈希，快照显示3次确认。各站后端数据的独立性未核实，确认数为各自历史快照、非当前实时值。交叉来源：https://cryptoexplorerhub.com/bitcoin/block/00000000000000000002033c62fa8a377d563aabb0802980111bfa5b001c48ae ；https://bitinfocharts.com/bitcoin/explorer/ 。区块被确认不证明每笔交易的授权人身份，也不证明签名算法没有弱点。",
-    "source": "https://www.blockchain.com/explorer/blocks/btc/980432",
-    "sourceTitle": "Blockchain.com Explorer · BTC 区块980,432（区块头时间及查询快照确认状态）",
-    "ifSpend": "若老币移动，核对具体交易ID、区块哈希及随时间变化的主链确认数，再独立确认是否有可归属的交易所入账证据。单一浏览器的区块记录不能证明出售或授权人身份。",
-    "ifRed": "若风险转红，将完整曲线独立验证与交易主链确认分开核查，另取同一时点的实际交易场所报价、价差和深度；单个区块交易数不代表市场流动性或密码安全。"
+    "day": "2026-12-18",
+    "asOf": "2026-12-17T16:27:32Z",
+    "note": "北京时间12月18日00:27:32（12月17日16:27:32 UTC，矿工报告的区块头时间），Blockchain.com 区块980,566与 mempool.space 公开区块列表一致：相同区块哈希、5,081笔交易、3,993,568重量单位。Blockchain.com 查询快照显示4次确认，非实时确认数；两服务后端独立性未核实。该记录是本日新链上事实，而非尚未结束的12月17日 UTC 市场日结。交叉来源：https://mempool.space/api/blocks 。单个区块内交易数、确认数与区块容量均不能证明交易授权人身份、市场流动性或签名安全。",
+    "source": "https://www.blockchain.com/explorer/blocks/btc/980566",
+    "sourceTitle": "Blockchain.com Explorer · BTC 区块980,566（与 mempool.space 区块列表交叉核对）",
+    "ifSpend": "若老币移动，先用交易ID核对实际被花费的输出、所属区块及当前主链确认，再寻找可独立归属的交易所入账证据；区块内其他交易的数量不能说明该笔资金是否出售。",
+    "ifRed": "若技术风险转红，区分经独立验证的签名失效事件和链上交易记录。区块容量接近上限不等于交易所深度充足；核查同一时点的实际成交、报价价差、深度和充提状态。"
   }
 }
