@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>五个点与一个整数类 · K3 预印本导读</title>
+<style>
+:root{--paper:#faf9f4;--ink:#193340;--sea:#096459;--dim:#50646b;--line:#c4d0ca;--leaf:#e1eee5;--bg:#f0f2ea;--rust:#ac431d;--warm:#fae7d8;--serif:"Songti SC","STSong","Noto Serif CJK SC","Georgia",serif;font:16px/1.78 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;color:var(--ink);background:var(--paper)}
+@media(prefers-color-scheme:dark){:root{--paper:#102024;--ink:#e8efed;--sea:#8cdac4;--dim:#b6c8ca;--line:#3a595e;--leaf:#163c37;--bg:#172e34;--rust:#ffaf89;--warm:#472d24}}
+*{box-sizing:border-box}body{margin:0}main,header,footer{width:min(1020px,92vw);margin:auto}
+header,footer{display:flex;gap:12px 24px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:.84rem;color:var(--dim);padding:17px 0;border-bottom:1px solid var(--line)}
+.brand,.kicker{font:600 .77rem/1.6 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--sea)}
+nav,.buttons{display:flex;align-items:center;flex-wrap:wrap;gap:9px}nav{gap:15px}
+a{color:var(--sea);text-decoration-thickness:1px;text-underline-offset:.23em}
+h1,h2,h3,p,figure{margin:0}h1,h2{font-family:var(--serif);font-weight:650;letter-spacing:-.025em;line-height:1.25;text-wrap:balance}
+h1{font-size:clamp(2.1rem,5.9vw,4.2rem);margin:9px 0 16px}h2{font-size:clamp(1.65rem,3.6vw,2.7rem);margin:.3em 0 .5em}
+h3{font-size:1.05rem;margin:0 0 .45em}p{max-width:45em;text-wrap:pretty}p+p{margin-top:.65em}
+section{padding:42px 0;border-bottom:1px solid var(--line)}.opening{padding:49px 0 36px}
+.intro{font-size:clamp(1rem,1.7vw,1.18rem)}.warning{color:var(--rust);font-size:.92rem;font-weight:520}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(18px,4vw,45px);align-items:center;margin:22px 0}
+.diagram{background:var(--bg);padding:15px 8px 12px;border-radius:8px;color:var(--sea)}
+.diagram svg{width:100%;height:auto;display:block;overflow:visible}
+svg text{font-family:Georgia,"Times New Roman",serif;font-size:19px;fill:currentColor;text-anchor:middle}
+svg .edge path{stroke:currentColor;stroke-width:2;fill:none}svg rect{fill:var(--leaf)}.changed{color:var(--rust)}svg .changed path{stroke-dasharray:6 4}svg .changed rect{fill:var(--warm)}
+svg circle{fill:var(--paper);stroke:currentColor;stroke-width:1.6}svg .pt{font-style:italic;font-size:22px}svg .under{font-size:17px}
+figcaption,.small{font-size:.87rem;color:var(--dim)}figcaption{text-align:center;padding:4px 10px 0}
+button{font:inherit;min-width:45px;min-height:44px;padding:6px 13px;color:var(--ink);border:1px solid var(--line);border-radius:6px;background:var(--paper);cursor:pointer}
+button:hover{border-color:var(--sea)}button[aria-pressed=true]{background:var(--sea);color:var(--paper);border-color:var(--sea);font-weight:600}
+.buttons{margin:12px 0}.math{font:1.16em/1.4 Georgia,"Times New Roman",var(--serif);font-variant-numeric:tabular-nums}
+.result{color:var(--sea);font-weight:600}.muted{color:var(--dim)}
+.step{border-left:3px solid var(--sea);padding:3px 0 3px 17px;margin-top:23px}
+.step strong{font-variant-numeric:tabular-nums}.highlight{color:var(--rust);font-weight:600}
+#rows{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:11px 7px;margin:15px auto}
+.factor{text-align:center;line-height:1.2;color:var(--dim);font-size:.74rem}
+.pair{display:flex;justify-content:center;gap:4px;padding:10px 0 0}
+.dot{display:inline-block;border-radius:50%;background:var(--sea);height:clamp(12px,2vw,18px);aspect-ratio:1}
+.dot.empty{background:transparent;box-shadow:inset 0 0 0 1.5px var(--dim)}.dot.short{background:var(--rust);border-radius:2px}
+.slotbox{padding:20px;background:var(--bg);border-radius:8px}
+.count{font:550 2.3rem/1.2 Georgia,serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.key{display:flex;align-items:center;gap:.55em;flex-wrap:wrap;font-size:.82rem;color:var(--dim)}.key .dot{height:11px}
+.note{display:grid;grid-template-columns:6em minmax(0,1fr) auto;align-items:start;gap:1em;padding:17px 0;border-top:1px solid var(--line)}
+.note a{white-space:nowrap}.note p{font-size:.93rem;color:var(--dim)}
+footer{border:0;padding:20px 0 45px}details{padding:.9rem 0}summary{color:var(--sea);cursor:pointer;min-height:42px}
+@media(max-width:760px){section{padding:30px 0}.two{grid-template-columns:1fr;gap:22px}.diagram{padding-top:7px}.opening{padding-top:30px}.note{grid-template-columns:1fr auto;gap:.3em}.note>div{grid-row:2;grid-column:1/-1}.math{font-size:1.07em}header{padding:12px 0}.slotbox{padding:15px}}
+@media print{button,nav,footer{display:none}section{break-inside:avoid}body{font-size:10pt}.two{grid-template-columns:1fr 1fr}h1{font-size:26pt}h2{font-size:20pt}}
+</style>
+<header><span class="brand">Weijia Open Studio　/　研究札记</span><nav><a href="#cycle">五个点</a><a href="#degree">第 11 次</a><a href="#notes">论文与复核</a></nav></header>
+<main>
+<section class="opening">
+<div class="kicker">K3　·　2026 年 12 月 20 日　·　v1.0</div>
+<h1>五个点与一个整数类</h1>
+<p class="intro">一个霍奇类如果乘以 2 后能用代数循环表示，它自己也可以吗？有理系数允许除以 2，整数系数下就得另找办法。第四篇稿子在一类 Kummer 曲面上给出了一个具体构造。</p>
+<p class="warning">四篇 AI 生成的预印本，未经独立同行评审。一般霍奇猜想仍未解决。</p>
+</section>
+<section id="cycle">
+<div class="kicker">01　·　第四篇　/　整数系数</div>
+<h2>三个变量怎样给出五个点？</h2>
+<p>取皮卡数为 1 的复阿贝尔曲面 <i>A</i> 和它的 Kummer K3 曲面 <i>S</i>。在 <i>A</i> 上自由选取 <i>u、v</i>，另取代表原始极化的对称曲线 <i>D</i> 上的 <i>w</i>。避开满足 2x = 0 的点后，<span class="math">[x] = [−x]</span> 表示它们在 <i>S</i> 上的同一个像。</p>
+<div class="two">
+<figure class="diagram">
+<svg viewBox="0 0 410 277" role="img" aria-label="三个顶点表示输入变量，三条边给出和的像，底部两个顶点给出另外两个像。">
+<g class="edge" id="uw"><path d="M205 42L65 211"/><rect x="55" y="105" width="126" height="36" rx="6"/><text x="118" y="129">[u + w]</text></g>
+<g class="edge" id="vw"><path d="M205 42L345 211"/><rect x="229" y="105" width="126" height="36" rx="6"/><text x="292" y="129">[v + w]</text></g>
+<g class="edge" id="uv"><path d="M65 211H345"/><rect x="142" y="193" width="126" height="36" rx="6"/><text x="205" y="217">[u + v]</text></g>
+<g><circle cx="65" cy="211" r="25"/><text class="pt" id="tu" x="65" y="218">u</text><text class="under" x="65" y="264">[u]</text></g>
+<g><circle cx="345" cy="211" r="25"/><text class="pt" id="tv" x="345" y="218">v</text><text class="under" x="345" y="264">[v]</text></g>
+<g><circle cx="205" cy="42" r="25"/><text class="pt" id="tw" x="205" y="49">w</text></g>
+</svg>
+<figcaption>实线表示与初始像相同，虚线表示已改变。图示只表达加法与取商。</figcaption>
+</figure>
+<div>
+<h3>改变输入变量的符号</h3>
+<div id="signs" class="buttons" role="group" aria-label="切换正负号">
+<button type="button" data-flip="u" aria-pressed="false">反转 u</button>
+<button type="button" data-flip="v" aria-pressed="false">反转 v</button>
+<button type="button" data-flip="w" aria-pressed="false">反转 w</button>
+<button type="button" data-flip="all">全部反转</button>
+</div>
+<div aria-live="polite"><p id="signResult" class="result"></p><p id="tuple" class="math"></p></div>
+<p>只反转一个变量，会改变与它相连的两条边。三个变量同时反转，五个像都不变。这里假设各点处于一般位置。</p>
+<p class="small">这里只比较输入的 8 种符号组合。为何没有其他原像，还要用两个自由变量的独立性。见第四篇第 4.1 节。</p>
+</div>
+</div>
+<div class="step"><h3>这个二重性为什么有用？</h3>
+<p>六个因子上的张量计算给出的行列式系数绝对值为 <strong>1/2</strong>。一般像点有两个原像，所以取像的约化子簇后，系数为 <strong>1/4</strong>。这与该格子允许的最小正系数吻合。稿子由此提出，这一个子簇加上除子、点和对角线类的乘积，可以生成 <i>S</i><sup>5</sup> 的全部整数霍奇类。</p></div>
+<div class="step"><h3>再加一个点会怎样？</h3>
+<p>现在让 <i>w</i> 在整个 <i>A</i> 上自由变化，把 <span class="math">[w]</span> 加作第六个坐标。第四篇第 6 节提出，在每个坐标都取二次上同调的部分，这个六维子簇补齐了原来那组生成元留下的缺口。</p>
+<p>具体地，若曲线自交数为 <span class="math">D² = 2d</span>，先取标准配对，再把五次自乘积的新类与剩下一个坐标上的除子相乘，允许所有位置。按稿中论证，整数霍奇类模去这些类的整数线性组合后，得到阶为 <span class="math">2d</span> 的循环群。主极化时 <span class="math">D² = 2</span>，补入新子簇才能得到这组生成元遗漏的另一个剩余类。</p></div>
+</section>
+<section id="degree">
+<div class="kicker">02　·　第一篇　/　有理系数</div>
+<h2>为什么第 11 次自乘是分界？</h2>
+<p>这里换一个例子。取极一般带极化的 K3<sup>[5]</sup> 型十维簇 <i>X</i>，其超越部分的秩为 22，霍奇自同态域为有理数域。行列式张量需要 22 个不同的位置。同一因子提供三个位置至少要花 <span class="math">1 + 2 + 3 = 6</span>，超过它可提供的 5。因而每个因子最多给两个位置。</p>
+<div class="two">
+<div class="slotbox">
+<div class="small">可用位置总数 / 所需位置数</div>
+<div id="total" class="count">20 / 22</div>
+<div id="rows" aria-hidden="true"></div>
+<div class="key"><span class="dot"></span>已分配<span class="dot empty"></span>富余<span class="dot short"></span>缺少</div>
+</div>
+<div>
+<h3>自乘积中的因子数 <span class="math">m</span></h3>
+<div class="buttons" role="group" aria-label="选择因子数" id="ms">
+<button type="button" aria-pressed="false">8</button><button type="button" aria-pressed="false">9</button><button type="button" aria-pressed="true">10</button><button type="button" aria-pressed="false">11</button><button type="button" aria-pressed="false">12</button>
+</div>
+<div aria-live="polite"><p id="degreeResult" class="result"></p><p id="degreeText"></p></div>
+<p class="small">当行列式类出现时，还需要判定它能否由代数循环表示。分界本身没有给出反例。</p>
+</div>
+</div>
+<details><summary>怎样手算出现区间？</summary>
+<p>如果有足够的位置，把 22 写成 <span class="math">mq + s</span>，其中 <span class="math">0 ≤ s &lt; m</span>。余维下界 <span class="math">c = m · q(q + 1)/2 + s(q + 1)</span>，上界为 <span class="math">10m − c</span>。当 <span class="math">m = 11</span>，每个因子恰好给出 2 个位置，下界为 11 × 3 = 33，上界为 110 − 33 = 77。</p>
+</details>
+</section>
+<section id="notes">
+<div class="kicker">03　·　阅读路径</div>
+<h2>四篇预印本怎样衔接？</h2>
+<div class="note"><span class="kicker">IV · 18 页</span><div><h3>Kummer 曲面上的显式整数循环</h3><p>五次和六次自乘积的主张可以独立阅读。可先核对第 3 节的两个张量分量和第 4 节的取商重数，再看第 6 节对奇偶性和例外曲线的处理。</p></div><a href="papers/kummer-cycle.pdf">阅读 PDF</a></div>
+<div class="note"><span class="kicker">I · 11 页</span><div><h3>自乘积上的有理霍奇类</h3><p>比较逐个因子的限制和只计算总余维的界。若霍奇自同态域为全实域，还要检查域作用与相应行列式。</p></div><a href="papers/hodge-powers.pdf">阅读 PDF</a></div>
+<div class="note"><span class="kicker">II · 16 页</span><div><h3>点的希尔伯特概形上的整数霍奇类</h3><p>对满足自同态域条件、超越秩为 21 的 K3 曲面，稿中无条件范围为长度 1 到 230。</p></div><a href="papers/integral-hilbert.pdf">阅读 PDF</a></div>
+<div class="note"><span class="kicker">III · 14 页</span><div><h3>原始行列式与整数传递</h3><p>长度 231 到 252 的结论以相应 K3 曲面的 21 次自乘积上一个整数类的代数性为前提。对第四篇的秩 5 例子，则可代入具体循环，得到长度 1 到 20 的范围。</p></div><a href="papers/determinant-transfer.pdf">阅读 PDF</a></div>
+<div class="step"><p><strong>如何复核</strong>　随稿 Python 代码复算矩阵、置换和表格。Lean 验证第一篇的组合可行性与余维区间，以及第四篇关于两组原像的群论步骤。两者都没有验证完整的代数几何证明。请把每条结论视为待审阅的数学主张。</p></div>
+</section>
+<noscript>本页的两组演示需要启用 JavaScript。四篇 PDF 可以独立阅读。</noscript>
+</main>
+<footer><span>本页交互计算离线运行，无需登录。</span><a href="https://github.com/Ericnotme/weijia-open-studio/tree/main/preprints/k3-hodge-powers">GitHub 源码与复算说明 ↗</a></footer>
+<script>
+"use strict";
+(() => {
+ const el = name => document.getElementById(name);
+ const signs = {u:1,v:1,w:1};
+ const signButtons = [...el("signs").querySelectorAll("button")];
+ function renderSigns() {
+   for(const k of Object.keys(signs)) el("t"+k).textContent=(signs[k]<0?"−":"")+k;
+   for(const b of signButtons.slice(0,3)) b.setAttribute("aria-pressed",String(signs[b.dataset.flip]<0));
+   const edges=["uw","uv","vw"].map(id=>{
+      const [a,b]=id.split("");
+      const change=signs[a]!==signs[b];
+      const label="["+a+(change?" − ":" + ")+b+"]";
+      const edge=el(id);
+      edge.classList.toggle("changed",change);
+      edge.querySelector("text").textContent=label;
+      return label;
+   });
+   const count=document.querySelectorAll(".changed").length;
+   el("tuple").textContent="("+[...edges,"[u]","[v]"].join(", ")+")";
+   el("signResult").textContent=count?"五个像中有两个改变了。":(signs.u<0?"所有输入已反号，五个像仍完全相同。":"五个像都与起点相同。");
+ }
+ for(const b of signButtons) b.addEventListener("click",()=>{
+   const key=b.dataset.flip;
+   for(const k of Object.keys(signs)) if(key==="all"||key===k)signs[k]*=-1;
+   renderSigns();
+ });
+ function renderSize(m){
+   const buttons=[...el("ms").querySelectorAll("button")];
+   for(const b of buttons)b.setAttribute("aria-pressed",String(+b.textContent===m));
+   const q=Math.floor(22/m),s=22%m, cost=m*q*(q+1)/2+s*(q+1);
+   const slots=2*m,need=Math.max(0,22-slots);
+   el("total").textContent=slots+" / 22";
+   el("rows").replaceChildren();
+   for(let i=0;i<Math.max(11,m);i++){
+     const box=document.createElement("div"), dots=document.createElement("span");
+     box.className="factor";
+     box.textContent=i<m?"X"+(i+1):"缺口";
+     dots.className="pair";
+     for(let j=0;j<2;j++){
+       const dot=document.createElement("span");
+       dot.className="dot"+(i>=m?" short":j>=q+Number(i<s)?" empty":"");
+       dots.append(dot);
+     }
+     box.append(dots); el("rows").append(box);
+   }
+   if(need){
+      el("degreeResult").textContent="还缺 "+need+" 个位置，行列式类无法出现。";
+      el("degreeText").textContent=(cost<=5*m?"合并后的余维预算为 "+5*m+"，够付总成本 "+cost+"。但每个因子各自有上限。":"总成本 "+cost+" 也超过合并后的余维预算 "+(5*m)+"。")+"第一篇的判据覆盖这个自乘积的全部余维。";
+   }else{
+      el("degreeResult").textContent="行列式类可出现在余维 "+cost+" 到 "+(10*m-cost)+"。";
+      el("degreeText").textContent=(s===0?"每个因子都提供两个位置。":s+" 个因子各给两个位置，其余 "+(m-s)+" 个因子各给一个。")+"稿中将这个区间内的霍奇猜想归结到行列式类的代数性。";
+   }
+ }
+ for(const b of el("ms").querySelectorAll("button"))b.addEventListener("click",()=>renderSize(Number(b.textContent)));
+ renderSigns();
+ renderSize(10);
+})();
+</script>
+</html>

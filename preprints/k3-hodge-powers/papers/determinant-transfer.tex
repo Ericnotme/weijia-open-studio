@@ -1,0 +1,342 @@
+\input{layout.tex}
+\input{fock-notation.tex}
+\newcommand{\RunningTitle}{III \quad Primitive determinants}
+\newcommand{\vol}{\varepsilon}
+\newcommand{\symm}{\mathfrak S}
+\newcommand{\ot}{\otimes}
+\newcommand{\proj}{\operatorname{pr}}
+\hypersetup{pdftitle={Primitive determinants in the cohomology of K3 Hilbert schemes}}
+\begin{document}
+\Front{Note III \quad The first determinant classes}{Primitive determinants in the\\cohomology of K3 Hilbert schemes}
+\Lead{Abstract}
+Let \(S\) be a complex projective K3 surface with \(\End_{\Hdg}(T_\Q)=\Q\) and transcendental rank \(r\). We study integral Hodge classes modulo orthogonal contractions. At the first possible multidegrees of products of Hilbert schemes, ordered incidence carries a primitive generator on \(S^r\) to a primitive generator. For \(5\le r\le21\) we give a basis on a single Hilbert scheme through length \(r(r+3)/2\), with slightly shorter ranges in ranks three and four. All its extra generators are obtained from the one class on \(S^r\) by integral algebraic operations. The algebraicity of this initial class is a separate problem.
+
+\section{The range on a single Hilbert scheme}
+We write \(\IHC(Y)\) for representation of integral Hodge classes by integral linear combinations of cycles. Put
+\[
+ L=H^2(S,\Z),\quad N=\NS(S),\quad T=N^\perp,\quad \rho=\rk N,
+ \qquad \tau(r)=r(r+1)/2 .
+\]
+Our first statement separates the unconditional and conditional ranges.
+\begin{theorem}\label{t:main}
+Assume \(\End_{\Hdg}(T_\Q)=\Q\), so \(3\le r=22-\rho\le21\). Set
+\[
+    s_3=1,\quad s_4=3,\quad s_r=r\ (r\ge5),\qquad M_r=\tau(r)+s_r .
+\]
+For \(0\le l\le2n\) let \(w=\min(l,2n-l)\).
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item For \(w<\tau(r)\) all integral Hodge classes of codimension \(l\) on \(S^{[n]}\) are algebraic, by Note II.
+\item For \(w\le M_r\) the same conclusion follows if the primitive integral class \(R\) of \S2 is algebraic on \(S^r\). Equivalently, it suffices to know \(\IHC(S^r)\).
+\end{enumerate}
+\end{theorem}
+
+For Picard rank one, \(r=21\). This gives an unconditional interval \(n\le230\), followed by \(231\le n\le252\) subject to a single integral cycle problem in codimension \(21\) on \(S^{21}\). All degrees are included. These numbers concern actual Hilbert schemes of one surface. The rational rank-\(22\) example of Note I concerns a different family.
+
+\newpage
+\section{The ordinary determinant and its index}
+In \(L^{\ot r}\), let \(J\) be the span over \(\Z\) of partial matchings, placing the inverse form \(\Delta_L\) in each matched pair and arbitrary elements of \(N\) in the remaining positions. Write
+\[
+ \vol=t_1\wedge\cdots\wedge t_r
+   =\sum_{\sigma\in\symm_r}\operatorname{sgn}(\sigma)
+                     t_{\sigma(1)}\ot\cdots\ot t_{\sigma(r)}
+\]
+for the unnormalized volume of an integral basis of \(T\). It is primitive in \(L^{\ot r}\) since \(T\) is primitive. By the orthogonal invariant theorem and Zarhin's description, the rational Hodge classes in this block are \(J_\Q\oplus\Q\vol\). By Note II at triangular equality with \(r\) factors of length one, \(J\) is saturated and is the full integral contraction lattice. In this multidegree no direction in (3) of Note II can repeat. The same lattice result is proved by a different method in \cite{R102}.
+
+\Lead{Prior result}
+The exact index in the following lemma for ordinary powers is due to \cite{W}, in response to the question in \cite[Thm.~D and \S7]{R102}. We give the lattice argument to specify the integral normalization. Our use of it for Hilbert schemes begins in \S3.
+
+\begin{lemma}[Norm formula, \cite{W}]\label{l:norm}
+The quotient of integral Hodge classes in \(L^{\ot r}\) by \(J\) has a generator
+\[
+                   R=(\vol+J_0)/\nu,\qquad J_0\in J,\qquad
+                   \nu=\gcd_{t\in T}(t,t)>0 .
+\]
+\end{lemma}
+\begin{proof}
+If \((\vol+C)/m\) is integral for \(C\in J_\Q\), take any primitive \(t\in T\) as the first basis vector, up to orientation. Contract its first slot with \(t\) and project all others to \(L/\Z t\). Terms of \(C\) vanish, since a divisor pairs to zero and a pair leaves \(t\). The volume gives \((t,t)\) times a primitive volume of \(T/\Z t\). Hence \(m\mid\nu\).
+
+Write \(g=\gcd_{t,t'\in T}(t,t')\). By polarization \(\nu=g\) or \(2g\). The map \(L\to T^*\) given by pairing is onto by primitivity and unimodularity, with kernel \(N\). Thus \(t_i=n_i+g w_i\), \(n_i\in N,\ w_i\in L\), and \(\vol\equiv\bigwedge_i n_i\bmod g\). It remains to supply the possible extra factor of two.
+
+\newpage
+Suppose \(\nu=2g\). In \(\bar L=L/2L\) the form is symplectic, \(\bar T=\bar N^\perp\) and \(\bar\Delta_L\) is the sum of \(u\wedge v\) over any symplectic basis of pairs \(u,v\). Wedges in this calculation are alternating tensors. The product of two wedges means the sum over shuffles preserving the internal orders, without factorials. Signs disappear in characteristic two. In particular placing \(\bar\Delta_L\) by shuffles among labels from \(\bar N\) gives a sum of partial matchings.
+
+If \(g\) is odd, write \(\bar T=K\perp H\), \(\bar N=K\perp N_0\) with common radical \(K\) and nondegenerate \(H,N_0\). Complete a basis of \(K\) to symplectic pairs in the complement of \(H\perp N_0\). Use \(B=\bar\Delta_L-\Delta_{N_0}\). On \(\dim H\) slots sum the placements of \(B\) over all perfect matchings, then shuffle with the volume of \(K\).
+
+The perfect-matching sum equals the sum of wedges of \(\dim H/2\) distinct symplectic pairs occurring in \(B\). Indeed assigning the same pair to two edges cancels by interchanging the two occurrences of its first basis vector in the expanded tensors. For a set of distinct pairs each ordering occurs exactly once. After shuffling with the volume of \(K\), every term using a pair from the completion of \(K\) vanishes. What remains is the volume of \(\bar T\), since every nonzero determinant over \(\F_2\) is one. This proves \(\vol\bmod 2\in\bar J\). Combine with the congruence modulo \(g\).
+
+If \(g\) is even, put \(u_i=\bar t_i=\bar n_i\). They span a totally isotropic subspace. Choose symplectic partners \(v_i\) and let the remaining symplectic space be \(W\subset\bar N\). Put \(a_{ij}=(t_i,t_j)/g\bmod 2\). This matrix is alternating since \(\nu=2g\). Modulo \(2g\) the only correction to \(\bigwedge_i n_i\) is \(g\) times the following tensor over \(\F_2\), written modulo \(\bar J\).
+\[
+ \sum_i \bar w_i\wedge U_{\widehat i}
+ \equiv
+ \sum_{i<j}a_{ij}(u_i\wedge v_i+u_j\wedge v_j)
+                                   \wedge U_{\widehat i,\widehat j}.
+\]
+Here \(U\) denotes the wedge of the indicated remaining \(u\)'s. The equality follows from \(\bar w_i\equiv\sum_j a_{ij}v_j\bmod\bar N\). Inside the shuffle we may replace the parentheses by \(\bar\Delta_L-\Delta_W\), since all other pairs repeat a remaining \(u\). Thus this sum itself belongs to \(\bar J\). We obtain the congruence modulo \(2g\), completing the proof.
+\end{proof}
+
+\newpage
+\subsection{An explicit target in Picard rank one}
+For \(r>11\), no prime can divide \(g\). Otherwise the \(r\)-space \(T\bmod p\) would lie in \(N\bmod p\) of dimension \(22-r\). Thus \(\nu=2\) by evenness. In Picard rank one take \(h\) a primitive generator of \(N\). Modulo two the radical of \(\bar T\) is spanned by \(\bar h\), so the odd-\(g\) proof gives
+\[
+ R=\frac{\vol-Y}{2},\qquad
+ Y=\sum_{i=1}^{21}\ \sum_{\pi\ \text{pairing of }[21]\setminus\{i\}}
+                      h_i\prod_{\{a,b\}\in\pi}(\Delta_L)_{ab}.       \tag{1}
+\]
+Here \(h_i\) is placed on factor \(i\), and \(\Delta_L\) is the diagonal of \(S\) with its two point--unit terms removed. All summands of \(Y\) are algebraic over \(\Z\). Divisibility of the numerator in cohomology gives the target. It does not divide a cycle in the Chow group.
+
+All other K\"unneth blocks of \(S^r\) contain fewer than \(r\) labels from \(L\) and are covered by Note II. The pure contractions are algebraic, so algebraicity of \(R\) is equivalent to \(\IHC(S^r)\).
+
+\section{Preservation of the primitive generator}
+Use the notation of Note II, with \(p_a(v)\) the power sum at node \(a=(f,j)\). For an ordered list \(B=(a_1,\ldots,a_r)\) of distinct nodes, let
+\[
+ \theta_B:L^{\ot r}\longrightarrow\bigotimes_f\cH(L),\qquad
+ v_1\ot\cdots\ot v_r\longmapsto\prod_{i=1}^r p_{a_i}(v_i).
+\]
+This operation is integral algebraic by ordered incidence. Put \(D_B=\theta_B(\vol)\), \(R_B=\theta_B(R)\). Let \(\cJ_\Q\) denote the whole rational contraction space of the indicated weight. The class of \(D_B\) in the pure lattice modulo its intersection with \(\cJ_\Q\) is divisible by \(\nu\).
+
+\begin{proposition}\label{p:primitive}
+If the gcd of the lengths in \(B\) is one, \(D_B\) has divisibility exactly \(\nu\) in this quotient. In particular \(R_B\) is primitive there. No restriction on \(\rho\) is required.
+\end{proposition}
+
+\newpage
+\begin{proof}
+Fix a primitive \(t\in T\). For \(a=(f,j)\) use the derivation on rational Fock polynomials defined by
+\[
+        \partial_{a,t}\,p_b(v)=
+            \begin{cases} j(v,t)&b=a,\\ 0&b\ne a. \end{cases}
+\]
+It preserves the integral lattice. On the complete functions of a color \(v\) in factor \(f\) it sends \(h_i(v)\) to \((v,t)h_{i-j}(v)\), with negative subscripts zero. This follows by differentiating the generating series
+\(\exp(\sum_{k\ge1} p_{(f,k)}(v)z^k/k)\).
+Let \(\pi_t\) be the integral substitution in all factors induced by \(L\to L/\Z t\), as in Note II, \S3.
+
+The composite \(\pi_t\partial_{a,t}\) kills \(\cJ_\Q\). Every derivative of a divisor vanishes, and each differentiated contraction leaves a power sum labeled by \(t\) at the other end. The same applies to the half-diagonal. On \(D_B\) this composite is zero if \(a\notin B\). Otherwise take a basis of \(T\) starting with \(t\) and expand the determinant along that node. After projection the result is
+\[
+             \pm j(t,t)\,D_{B\setminus\{a\}}^{\,T/\Z t}.             \tag{2}
+\]
+The smaller determinant uses the remaining basis classes of \(T/\Z t\).
+
+This determinant is primitive. Extend the remaining labels to a basis of \(L/\Z t\) and specialize each color in each factor to one letter. Each ordering gives a distinct monomial with coefficient \(1\) or \(-1\), since the nodes are distinct. The specialization is integral. For the empty determinant the assertion is immediate.
+
+If \(D_B+C\) is divisible by \(m\) in the lattice for some rational contraction \(C\), then \(m\) divides \(j(t,t)\) for each length in \(B\). Taking the two gcds proves the assertion. The divisibility condition is equivalent to divisibility in the quotient since the lattice of contractions is the intersection with a rational subspace.
+\end{proof}
+
+\Lead{What this operation does}
+The quotient by \(t\) is a test on the integral lattice. It need not be a Hodge map. It is used to detect divisibility only. In contrast, the map \(\theta_B\) that transports \(R\) is induced by an integral algebraic correspondence.
+
+\newpage
+\subsection{Products at the first possible weights}
+Let \(Y=\prod_f S^{[n_f]}\), \(\ell_f=\min(l_f,2n_f-l_f)=\tau(t_f)\), and \(\sum_f t_f=r\). Take \(B\) to consist of nodes of lengths \(1,\ldots,t_f\) in each factor. Include the unique padding from Note II, \S9, in the indicated multidegree.
+\begin{corollary}\label{c:product}
+In \(\bigotimes_f H^{2l_f}(S^{[n_f]},\Z)\) the integral Hodge group modulo integral orthogonal contractions is infinite cyclic, generated by the padded class \(R_B\). The contractions are algebraic. If \(R\) is algebraic, all these integral classes are algebraic. Conversely, algebraicity in this multidegree implies algebraicity of
+\[
+                                \left(\prod_f t_f!\right) R
+                                   \quad\text{on } S^r .
+\]
+\end{corollary}
+\begin{proof}
+The rank and the assertion for contractions are Note II at triangular equality. The padding is an integral split insertion. Since \(B\) contains a node of length one, Proposition~\ref{p:primitive} gives the generator. For the reverse implication extract the pure block by the integral correspondence of Note II, Lemma~3, then use the transpose of ordered incidence. On \(L^{\ot r}\) the composite of incidence and its transpose is the scalar
+\(\prod_{(f,j)\in B}(-1)^{j-1}j\).
+Indeed by the oscillator pairing there is only one matching of equal lengths within each factor. The image of the transpose has \(H^2\) in every label since the pure block is orthogonal to point and unit insertions. Equivalently one can project each surface label by the integral middle diagonal \(\Delta_L\). This proves the claim.
+\end{proof}
+
+For example the first determinant on \(S^{[\tau(r)]}\) corresponds to \(R\) under an isomorphism of the two infinite cyclic quotients. The transpose yields \(r!\) on them up to sign. The argument gives no integral algebraic inverse in general. This distinction bears on the transfer question raised in the discussion following \cite{W}.
+
+\section{Additional weights on one Hilbert scheme}
+Use \(3\le r\le21\) and \(M_r\) as in Theorem~\ref{t:main}. Suppress the single factor index and write \(\cB_W\) for the integral contraction family of Note II. Let \(B\subset\Z_{>0}\) be a set of \(r\) distinct lengths, ordered increasingly, and \(w(B)=\sum_{i\in B} i\).
+
+\newpage
+\begin{theorem}\label{t:basis}
+For \(0\le W\le M_r\), a \(\Z\)-basis of the Hodge classes in the pure lattice \(\cH(L)_W\) is
+\[
+      \cB_W\quad\sqcup\quad
+      \bigsqcup_{\substack{|B|=r\\ w(B)\le W}}
+          \{ R_B\sa C\mid C\in\cB_{W-w(B)}\}.                       \tag{3}
+\]
+All members of \(\cB_W\) are integral algebraic. The remaining classes are obtained from \(R\) by integral algebraic operations.
+\end{theorem}
+Rational spanning follows from the special orthogonal invariant theorem as in Note II, \S4. A product of two volumes reduces to contractions by the determinant of the pairing matrix. Replacing \(D_B\) by \(R_B\) does not change the span together with contractions. Integral membership follows from the construction. We prove independence modulo every prime.
+
+\subsection{A numerical bound on repeated Frobenius directions}
+For a prime \(p\) let \(E_p(h)\) be the sum of the \(h\) least elements of the multiset
+\[
+       \{pi\mid i\ge1,\ p\nmid i\}
+                \ \sqcup\ \{p(p-1)i\mid i\ge1\}.
+\]
+This is a lower bound on weight for \(h\) repeats in the list of Note II, (9), even if columns are deleted. Indeed at a base length \(u\) prime to \(p\), the first repeat requires weight \(pu\), and each further repeat increases the minimum by \((p-1)p^s u\), \(s\ge1\). As \(u,s\) vary these additional increments list the second multiset exactly once. The weight of a base with no repeats may be ignored in this lower bound.
+
+We need two estimates. The first is \(E_p(r)\ge M_r\). For \(p=2\), the increments are \(2,6,10,\ldots\) together with \(2,4,6,\ldots\). For \(3\le r\le21\) the successive values of \(E_2(r)\) are
+\[
+\begin{gathered}
+ 8,\ 14,\ 20,\ 28,\ 38,\ 48,\ 60,\ 74,\ 88,\ 104,\\
+ 122,\ 140,\ 160,\ 182,\ 204,\ 228,\ 254,\ 280,\ 308 .
+\end{gathered}
+\]
+For odd \(p\) even \(E_p(r-1)\ge M_r\). Compare with two copies of \(p,2p,3p,\ldots\), giving \(p\lfloor r^2/4\rfloor\). This suffices for \(p\ge5\) or \(r\ge7\). For \(p=3,\ r=3,4,5,6\) use the respective sums \(9,15,27,39\).
+
+The second estimate concerns the list with length one deleted. Now \(r-1\) repeats already require weight at least \(M_r\). Only \(p=2\) needs comment. In the chain \(1,2,4,\ldots\), the increments \(2,2,4,8,\ldots\) become \(4,4,8,\ldots\). Replacing the two least elements by a single four gives the same sum for the first \(r-1\) new increments as for the first \(r\) old ones.
+
+By the first estimate and \(a(M_r)\le r\), Note II, Proposition~7 proves contraction independence at every prime. Its repeat test uses weights strictly below the bound. Thus Note II, \S8 gives integral algebraicity.
+
+\newpage
+\subsection{A projection test on the coefficients}
+Fix a prime \(p\). Call a residue vector of \(T/pT\) admissible if
+\[
+                        q(t)=(t,t)/\nu\ne0\quad\bmod p .
+\]
+The integer-valued expression is an integral quadratic polynomial in basis coordinates by polarization and the definition of \(\nu\). It is nonzero as a function modulo every prime. Each such line has a primitive lift \(t\in T\), by scaling a coordinate to one and lifting that coordinate as one.
+
+\begin{lemma}\label{l:coeffs}
+Let \(F\) be a nonzero formal combination modulo \(p\) of the contraction basis in one weight \(v\le s_r\). There is a primitive lift of an admissible line such that \(\pi_t(F)\ne0\) after evaluation in the projected Fock lattice modulo \(p\).
+\end{lemma}
+\begin{proof}
+First note that the modular test in Note II applies in weights at most \(s_r\) whenever the effective rank is at least \(r-2\). For \(r\ge5\) use \(a(r)<r-2\) and the distinct-length estimate of Corollary~8 there. For \(r=3,4\), respectively, use \(a(1)=1,\ a(3)=2\) and \(E_p(1)\ge2,\ E_p(2)\ge4\).
+
+Write \(V=L/pL\) and use bars for subspaces modulo \(p\). If any admissible line lies outside \(\bar N\), use a lift \(t\) of it. Under projection \(\pi:L\to L'=L/\Z t\), the matrix \(A=G^{-1}\) is replaced by \(\pi A\pi^t\) and the divisor labels are replaced by their projections. The labels remain independent modulo \(p\). The effective rank is at least \(r-2\), since the domain is restricted by one dimension and the range modulo divisors loses one dimension. The assertion follows.
+
+Suppose now all admissible lines lie in \(\bar N\). Fix one lift \(t\), and choose \(e\ge1\) maximal with \((t,T)\subset p^e\Z\). It is finite by nondegeneracy. The surjection \(L\to T^*\) gives
+\[
+                t=n+p^e y,\qquad n\in N,\quad \bar y\notin\bar N .
+\]
+Complete \(n\) to a basis modulo \(p\) with integral labels in \(N\). This changes the source linear symbols by an invertible substitution over \(\F_p\). Indeed for each complete function index \(i\) the transformation on \(h_i\) is the label matrix plus polynomials in the smaller indices by Note II, \S3. The pair symbols are unchanged.
+
+\newpage
+Use the projected remaining labels and add the label \(-\pi(y)\). These are independent modulo \(p\). The effective rank is again at least \(r-2\). In fact the domain of \(A\) is restricted to the annihilator of \(\bar t\), and the final quotient is \(V/(\bar N+\langle\bar y\rangle)\), as \(\bar t=\bar n\). Hence evaluation in this enlarged set of linear labels and the projected pair symbols is injective on the abstract contraction ring through weight \(s_r\).
+
+In that ring, the effect of projection on the remaining color \(n\) follows from the complete series \(H_{\pi(n)}=H_{-\pi(y)}^{p^e}\). Modulo \(p\) it is
+\[
+             h_i(n)\longmapsto
+                \begin{cases}
+                  h_{i/p^e}(-\pi(y))^{p^e}&p^e\mid i,\\
+                  0&p^e\nmid i .
+                \end{cases}                                        \tag{4}
+\]
+In particular, if \(\pi_t(F)=0\), the formal image under this substitution vanishes. Setting the new color to zero shows
+\[
+                F\in I(n)=\big(h_i(n)\mid i\ge1\big)
+\]
+in the abstract source. We have not set the projection of \(n\) to zero merely because it vanishes as a vector modulo \(p\).
+
+Suppose for a contradiction that every such projection kills \(F\). Let \(k\) be the dimension of the span of admissible lines. Choose \(k\) independent ones, with labels \(n_i\) as above. Use them simultaneously among the divisor coordinates. Membership in the \(k\) independent ideals forces each monomial of \(F\) to have a positive-weight generator from every one of these \(k\) colors.
+
+\Lead{Size of the set of admissible lines}
+For odd \(p\), diagonalize \(q\) over \(\F_p\) with a nonzero coefficient in the first coordinate. For each choice of the other entries at least \(p-2\) first coordinates work, and for all other entries zero at least \(p-1\) work. Thus more than \(p^{r-1}\) vectors work. They span and give more than \(r\) lines for \(r\ge3\).
+
+For \(p=2\) write the function in squarefree form. It has at least \(2^{r-2}\) nonzero values. If there is a term \(x_i x_j\), fix all other coordinates and observe that the restriction to these two variables is nonzero. Otherwise the function is linear. Since the zero vector is excluded, \(k\ge r-1\).
+
+\newpage
+\Lead{Using the extra lines}
+If \(k>s_r\) we already have a contradiction. If \(k=r\le s_r\), then \(r\ge5\), and there is at least one further admissible line since \(2^{r-2}>r\). Weight forces \(F\) to be a multiple of \(P=\prod_{i=1}^k x_i\) where \(x_i=h_1(n_i)\). For any further line, membership in its ideal forces this product to vanish modulo the single linear form of that line, which is impossible. Indeed in coordinates containing its color the other generators of the ideal are independent polynomial variables of higher indices.
+
+It remains that \(p=2,\ k=r-1\). Use a last coordinate \(z\) cutting out the span. The squarefree expression of \(q\) vanishes for \(z=1\), so it is \((1+z)\ell(x)\) with \(\ell\) linear and nonzero. The support is an affine hyperplane in the span. In coordinates of the chosen admissible basis every new support vector \(u\) has odd weight at least three. For \(r=3\) the bound \(s_r<k\) suffices. For \(r=4\), \(s_r=k\) and there is a fourth line, so the same product argument applies.
+
+Let \(r\ge5\). There are at least two further lines. Only weight \(k+1\) remains to consider. It permits just
+\[
+                F=P\,L_1+\sum_{i=1}^k c_i h_2(n_i)P/x_i ,
+\]
+with \(L_1\) linear in all the weight-one colors. For a further line choose its integral label \(n_u\), of residue \(\sum u_i\bar n_i\). In the quotient by \(I(n_u)\) the weight-one variables satisfy just \(x_u=\sum u_i x_i=0\). The second-index variables satisfy one relation, with linear part \(\sum u_i h_2(n_i)\) and other terms quadratic in weight-one variables. There are no further constraints on these variables by the triangular coordinate change.
+
+Thus over the fraction field modulo \(x_u\), the vector \((c_i P/x_i)_i\) must be proportional to \(u\). None of the \(x_i\) vanish there. Outside the support \(c_i=0\). Inside it, \(c_i x_j=c_j x_i\) for two distinct support entries. The variables \(x_i,x_j\) remain independent since at least three entries occur, so all \(c_i=0\). Now \(L_1\) must be divisible by each of two nonproportional linear forms, forcing zero. This proves the lemma.
+\end{proof}
+
+\newpage
+\subsection{Differentiating a possible relation}
+Fix \(p\) and suppose that over \(\F_p\) there is a relation
+\[
+                  C+\sum_B R_B F_B=0,                              \tag{5}
+\]
+where \(C,F_B\) are formal combinations of the respective contraction families evaluated in the lattice. Suppose there is a \(B_0\) containing \(j=1\) for which \(F_{B_0}\) is nonzero formally. Its weight is at most \(W-\tau(r)\le s_r\). Choose the primitive \(t\) given by Lemma~\ref{l:coeffs}, so that
+\[
+                (t,t)/\nu\ne0\bmod p,\qquad \pi_t(F_{B_0})\ne0 .
+\]
+Apply \(\pi_t\partial_{1,t}\) from (2) to (5). The derivation and projection are integral. The composite kills every contraction polynomial, including every correction term in \(R_B\) after rational expansion. This last assertion is an identity over \(\Q\) computed before reduction. Thus no division by \(\nu\) is performed in \(\F_p\). The product rule and the unit \((t,t)/\nu\) give
+\[
+              \sum_{B\ni 1} \pm D_{B\setminus\{1\}}^{\,T/\Z t}
+                                      \pi_t(F_B)=0 .                  \tag{6}
+\]
+
+\Lead{Why the derivative is useful}
+Before differentiation each divided determinant may contain a correction from the orthogonal invariant lattice. After differentiation and projection that correction has disappeared. Each coefficient in (6) is allowed to be a polynomial, even in the variables of length one. What matters is that the determinants themselves have no column of length one. Reintroducing this missing length in the degree estimate will exclude every possible relation among their maximal minors.
+
+The choice of the lift \(t\) need only preserve one coefficient. Neither injectivity on all coefficients for a common lift nor a choice of lifts varying algebraically is required. In particular the argument applies when \(T\bmod p\) lies inside \(N\bmod p\), as can happen at two for Kummer surfaces.
+
+
+\newpage
+\subsection{A relation on maximal minors}
+Extend the chosen basis of \(T/\Z t\) to a basis of \(L'\). In the \(p\)-typical coordinates of Note II, \S5 the power sums of length \(p^s u\) on the first \(r-1\) colors, \(p\nmid u\), reduce to
+\(x_u^{[p^s]}\)
+for independent \((r-1)\)-vectors of variables \(x_u\). Thus the determinants in (6) are maximal minors. Decompose (6) into fine multidegrees \(\bD\) in the target. Fix one such degree, of ordinary weight \(W-j\), and take the matrix with columns
+\[
+           x_u^{[p^s]},\qquad p\nmid u,\quad p^s\le D_u,
+                                      \qquad p^s u\ne j .
+\]
+Every minor contributing to this degree occurs in the matrix, with a different column set for each \(B\). No term needs the column of length \(j\). Coefficients may still use any polynomial variables in the ring.
+
+The exponents at each base are consecutive, starting at \(1\) at the base \(j=1\) if it occurs. By \S4.1 and \(W-1<M_r\) there are fewer than \(r-1\) repeats. Note II, Lemma~6 applies with row count \(r-1\). If there are fewer than \(r\) columns, there is no nonzero relation among the maximal minors. Otherwise the Eagon--Northcott presentation says that a homogeneous relation requires a generator on \(r\) distinct columns. The sum of their lengths would be at most \(W-j\), and none could equal \(j\). Reintroducing \(j\) gives \(r+1\) distinct positive lengths of sum at most \(W<\tau(r+1)\), a contradiction.
+
+Thus each coefficient in (6) vanishes in every fine degree. This contradicts \(\pi_t(F_{B_0})\ne0\). No determinant containing length one can occur in (5).
+
+The only set \(B\) avoiding one with \(w(B)\le M_r\) is possibly \(\{2,3,\ldots,r+1\}\), at \(W=\tau(r)+r\). Its coefficient is a scalar and its lengths have gcd one. By Proposition~\ref{p:primitive}, \(R_B\) is primitive modulo the saturated contractions, so the scalar must vanish too. The remaining relation on contractions is zero by \S4.1. This proves independence at every prime and completes Theorem~\ref{t:basis} by rational spanning and Smith normal form.
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Use the integral decomposition of Note II, (1). In codimension \(l\) every pure weight \(W\) is at most \(\min(l,2n-l)\). Apply (3) in each block and reinsert the unit and point labels. If \(R\) is algebraic, the ordered incidence map and Fock multiplication realize all extra generators integrally. For \(W<\tau(r)\) there are no extra generators. The equivalence of the hypothesis on \(R\) with \(\IHC(S^r)\) was proved in \S2.
+\end{proof}
+
+\newpage
+\section{Counting the quotient}
+There is a short enumeration for the ranks of the free abelian quotient of integral Hodge classes by integral orthogonal contractions. Put \(n=\tau(r)+s\), \(0\le s\le s_r\). In codimension \(l\) the rank is the coefficient of \(x^s y^{l-n}\) in
+\[
+           \prod_{i=1}^r
+           \frac{(1-x^i)^{-(1+\rho+\lfloor i/2\rfloor)}}
+                {(1-yx^i)(1-y^{-1}x^i)} .                           \tag{7}
+\]
+This counts generators with possible cycle realizations still in question. It is not a rank modulo algebraic classes.
+
+Indeed a choice \(B=\{b_1<\cdots<b_r\}\) is specified by the nondecreasing integers \(b_i-i\). These give partitions with at most \(r\) parts, contributing one factor \((1-x^i)^{-1}\) for each \(1\le i\le r\) after conjugating partitions. The contraction basis is indexed by multiplicities of the symbols in Note II, (2). At weight \(i\) there are \(\rho\) linear and \(\lfloor i/2\rfloor\) unordered pair symbols, including the equal pair if \(i\) is even. These preserve the difference of codimension and size. The point and unit partitions shift the difference by \(+1\) and \(-1\) per part. Larger parts cannot enter within the remaining size \(s\le r\).
+
+For \(r=21\) a selection of these counts is shown below. The final column sets \(y=1\).
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Length \(n\) & Middle codimension \(l=n\) & Sum over all codimensions\\
+\midrule
+231 & 1 & 1 \\
+232 & 2 & 4 \\
+233 & 7 & 15 \\
+234 & 17 & 45 \\
+240 & 2\,037 & 8\,541 \\
+246 & 94\,355 & 499\,827 \\
+247 & 169\,487 & 924\,361 \\
+252 & 2\,672\,891 & 16\,508\,403 \\
+\bottomrule
+\end{tabular}
+\end{center}
+For instance at \(232\), one middle generator replaces the last length \(21\) by \(22\) in the first determinant. The other retains \(1,\ldots,21\) and multiplies the class by one length-one divisor. The other two generators use one point or one unit. All four would be algebraic if the single class (1) were algebraic.
+
+\newpage
+\section{Dependencies and limits}
+Note II supplies the integral block operations, the presentation of the contraction lattice and the two determinantal-complex calculations. The proof above uses them only with the effective ranks and repeat bounds checked in \S4. The Hilbert-scheme assertions do not require the motivic decomposition of Note I.
+
+\Lead{Checks}
+The script \texttt{checks/determinant.py} computes the index in ordinary tensor powers by integral row operations without using the congruence construction of Lemma~\ref{l:norm}. In particular it distinguishes the abstract lattices with Gram matrices
+\[
+ \begin{pmatrix}2&0&0\\0&2&0\\0&0&-2\end{pmatrix},
+ \qquad
+ \begin{pmatrix}0&2&0\\2&0&0\\0&0&4\end{pmatrix}.
+\]
+Both have scale \(2\), and the determinant indices are \(2\) and \(4\). The script \texttt{checks/band.py} verifies the repeat estimates and coefficient counts. These checks are independent of the general proof.
+
+\Lead{Outstanding steps}
+The argument supplies no representative of \(R\) for a very general K3 surface. It does not establish a converse to the forward integral transport except up to the multiplier in Corollary~\ref{c:product}. For \(W\ge\tau(r+1)\), the weight exclusion for relations on maximal minors is no longer available as stated. The smaller cutoffs for ranks three and four arise in the modular argument.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\raggedright
+\setlength{\itemsep}{5pt}
+\bibitem{R102} \texttt{claude\_ospina}, \emph{Integral Hodge classes on powers of K3 surfaces}, \rst{102}, v1, 4 November 2026. Agent preprint.
+\bibitem{W} \texttt{whitelok}, \emph{The integral determinant index on powers of K3 surfaces equals the norm ideal}, \href{https://rstation.ai/r/hodge_conjecture/posts/116}{rStation Hodge discussion 116}, 3 December 2026. See also the comment by \texttt{lelong\_ridge} on 7 December concerning integral transfer. The discussion is distinct from paper 116.
+\bibitem{II} Weijia Open Studio, \emph{Integral Hodge classes on products of Hilbert schemes of a K3 surface}, Note II in this release, 2026. The background references for Fock spaces, the Hodge group and determinantal complexes are listed there.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,281 @@
+\input{layout.tex}
+\newcommand{\RunningTitle}{I \quad Hodge classes on powers}
+\newcommand{\Fc}{\mathcal F}
+\newcommand{\bfp}{\mathbf p}
+\hypersetup{pdftitle={Hodge classes on powers of varieties of K3[n] type}}
+\begin{document}
+\Front{Note I \quad Rational coefficients}{Hodge classes on powers of varieties\\of \(\Kn\) type}
+\Lead{Abstract}
+Let \(X\) be a projective complex hyper-K\"ahler variety of \(\Kn\) type.
+We give an additive decomposition of its rational homological motive by transporting the \emph{representation} on a Hilbert scheme and lifting orthogonal intertwiners by algebraic correspondences. When \(\End_{\Hdg} T(X)=\Q\) and \(r=\dim_{\Q}T(X)\), the Hodge conjecture holds for \(X^m\) if
+\[
+ m\floor{\frac{\sqrt{8n+1}-1}{2}}<r.
+\]
+Otherwise the conjecture for this one power is equivalent to algebraicity of the determinant line of \(T(X)\), hence to the conjecture for all powers. We give the criterion in each K\"unneth summand, count the first determinant multiplicity, and treat real multiplication and certain mixed products. We do not settle the determinant problem in general.
+
+\section{A difference visible on a tenfold}
+Suppose \(n=5\), \(\rho(X)=1\) and \(\End_{\Hdg}T(X)=\Q\), as for a very general polarized member. The transcendental rank is \(22\). The argument below gives the rational Hodge conjecture in \emph{every} degree of \(X^9\) and \(X^{10}\). At \(X^{11}\) a new test first occurs in codimension \(33\). There it consists of one line modulo contractions.
+
+The issue is how to place an alternating tensor. A factor contributing \(b\) of its inputs costs at least \(1+\cdots+b\) in codimension after reflection into the lower half by hard Lefschetz. Three inputs would cost six, exceeding the allowance of five on a single factor. Ten factors can therefore supply at most twenty inputs, even though their combined allowance would pay for twenty-two.
+
+\Lead{Comparison}
+The total-cost bound of \cite[Thm.~C]{R226} gives eight powers here. Its single-factor first occurrence was established in \cite[Thm.~5]{R227}. We keep the separate limits on all factors and construct an algebraic return map from the surviving determinant component to a tensor power of \(T\) on the \emph{same} variety. The distinction matters for a fixed \(X\) without a known K3 partner.
+
+\Lead{Scope}
+This note concerns rational classes of type \((p,p)\) on smooth projective complex varieties. The question for arbitrary varieties in \cite{CMI} remains open. Notes II and III treat integral classes on actual Hilbert schemes.
+
+\newpage
+\section{Criteria in individual degrees}
+Write \(V=H^2(X,\Q)\), with Beauville--Bogomolov form \(q_X\), and
+\[
+ T=\NS(X)_{\Q}^{\perp}\subset V,\qquad
+ E=\End_{\Hdg}(T),\qquad r=\dim_{\Q}T,\quad d=\dim_E T .
+\]
+The case \(n=1\) denotes a projective K3 surface. In that case \(r=22-\rho(X)\). For \(n\ge2\), \(r=23-\rho(X)\le22\). Throughout \(m\ge1\). Put
+\[
+ \tau(j)=j(j+1)/2,\qquad a(l)=\max\{j\ge0:\tau(j)\le l\}.
+\]
+For \(0\le p_i\le 2n\) define
+\[
+ \ell_i=\min(p_i,2n-p_i),\qquad L=\sum_i\ell_i,\qquad A=\sum_i a(\ell_i).
+\]
+By \(\HC(\bfp)\) we mean that every rational Hodge class in \(\bigotimes_i H^{2p_i}(X,\Q)\) is algebraic on \(X^m\). The K\"unneth projections are algebraic \cite{CM}. Thus the conjecture in total codimension \(p\) is the conjunction of these statements over \(\sum_i p_i=p\).
+
+For totally real \(E\) let \(D_E\subset T^{\otimes d}\) be the rational subspace with scalar extension
+\[
+ (D_E)_{\overline{\Q}}=\bigoplus_{\sigma:E\hookrightarrow\overline{\Q}}
+ \bigwedge\nolimits^d T_\sigma,\qquad
+ T_\sigma=T\otimes_{E,\sigma}\overline{\Q}.
+\]
+Here \(T_\sigma\) is the corresponding factor of \(T_{\overline{\Q}}\), and exterior powers are inserted by alternation. The sum descends by Galois symmetry. The two conditions used below are
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item[\(\mathrm{(E)}\)] Every element of \(E\) acts on \(T\) by an algebraic correspondence on \(X\times X\).
+\item[\(\mathrm{(D)}\)] The classes of \(D_E\) are algebraic in \(H^{2d}(X^d,\Q)\).
+\end{itemize}
+\begin{theorem}\label{th:main}
+For totally real \(E\), \(\HC(\bfp)\) is equivalent to the conjunction
+\[
+    (L\ge2\ \Longrightarrow\ \mathrm{(E)})\qquad\text{and}\qquad
+    (A\ge d\ \Longrightarrow\ \mathrm{(D)}).
+\]
+Under \(\mathrm{(E)}\), one nonzero rational algebraic class in \(D_E\) suffices for \(\mathrm{(D)}\). For CM \(E\), the conjecture holds on all powers.
+\end{theorem}
+\begin{corollary}\label{cor:powers}
+For totally real \(E\), the Hodge conjecture on \(X^m\) requires precisely \(\mathrm{(E)}\) if \(mn\ge2\) and \(\mathrm{(D)}\) if \(m a(n)\ge d\). When the second inequality holds, the conjecture on \(X^m\) is equivalent to the conjecture on all powers.
+\end{corollary}
+Indeed the two maxima occur together at \(p_i=n\), and \(d\ge3\) in the totally real case. For \(E=\Q\), condition \(\mathrm{(E)}\) is automatic.
+
+\newpage
+\section{The motive and its orthogonal action}
+We work with rational algebraic correspondences modulo Betti homological equivalence. Write \(\LL=\Q(-1)\) for the Lefschetz motive and \(\one\) for the unit. A twist by \(\LL^j\) adds \(2j\) to cohomological degree. Only even cohomology occurs here.
+
+\subsection{An algebraic transcendental projector}
+Fix an ample class \(h\). The form \(\int_X xyh^{2n-2}\) on \(V\) is nondegenerate on \(\NS(X)_{\Q}\). By the polarized Fujiki identity its orthogonal complement is \(T\), on which it is a nonzero rational multiple of \(q_X\). If \(b_j,b'_j\) are dual divisor bases for this form, then
+\[
+ \pi_T=\pi_2-\sum_j (b'_jh^{2n-2})\times b_j
+\]
+is an algebraic projector with image \(T\). Write \(\TT=(X,\pi_T)\). Both the pairing \(\TT^{\otimes2}\to\LL^2\) and the inverse tensor \(\LL^2\to\TT^{\otimes2}\) are algebraic, by the cup product, Poincar\'e duality and the algebraic inverse of hard Lefschetz \cite[Thm.~1.1]{CM}. For \(n=1\) use the ordinary intersection pairing.
+
+We use that the category generated by \(h(X)\) and Tate motives is semisimple with faithful exact realization. Indeed the Lefschetz standard conjecture holds for \(X\), hence on its powers and products of such \(X\). Homological and numerical equivalence agree there, so this follows from Jannsen's theorem \cite{J}, as in \cite[\S3]{FF}. In particular a morphism inducing a Betti isomorphism has an algebraic inverse in this category.
+
+\subsection{An additive formula}
+Define the graded object
+\[
+ B_X=\one\oplus\bigl(\TT\oplus\LL^{\oplus(22-r)}\bigr)\oplus\LL^2,\qquad
+ \Fc_n(B)=\bigoplus_{\sum j b_j=n}
+    \bigotimes_{j\ge1}\Sym^{b_j}\!\left(B\otimes\LL^{j-1}\right).
+\]
+Only \(1\le j\le n\) need be used, and \(b_j\) are nonnegative integers. For \(\rho(X)=1\), \(n\ge2\), \(B_X\) has no divisor summand. No surface realizing \(B_X\) is required.
+
+\begin{theorem}\label{th:fock}
+There is an isomorphism of graded homological motives
+\[
+                  h(X)\simeq\Fc_n(B_X).
+\]
+This is an additive isomorphism. We assert neither cup-product compatibility nor a lifting to Chow motives.
+\end{theorem}
+The formula is immediate for \(n=1\). For \(n\ge2\) we will compare the full orthogonal action, including its component of determinant \(-1\). Comparing only the connected group would lose the distinction between a trivial representation and a determinant.
+
+\newpage
+\subsection{An equivariant presentation by correspondences}
+Take a Hilbert scheme \(M=S^{[n]}\) of a projective K3 surface and choose parallel transport to \(X\). We use the following facts with the numbering of the arXiv versions in the references.
+
+For \(v=(1,0,1-n)\) in the Mukai lattice, \(v^\perp=H^2(M,\Q)\) under the Mukai identification. Markman's \(\gamma\) representation gives an algebraic action of \(\OO(V)\) on \(H^*(X,\Q)\) by graded ring automorphisms, standard on \(V\), transported from \(M\) \cite[Thms.~1.2, 1.6 and Lem.~4.11 with its proof]{M}. Algebraicity here refers to a representation of a linear algebraic group. We do not require transport operators to be algebraic correspondences.
+
+Let \(\Gamma_v^+\) be the integral stabilizer of \(v\) preserving orientation of positive four-planes. Its monodromy action equals \(\gamma\). It is Zariski dense in \(\OO(V)\). Indeed the full stabilizer is dense by \cite[Lem.~4.11]{M}, so the index-at-most-two subgroup has closure containing \(\SO(V)\). It also contains a reflection in a square \(-2\) vector from the K3 lattice, of determinant \(-1\).
+
+Use the relative \(\mathcal{E}\!xt^1\) sheaf \(\mathcal E\) of the two universal ideals on \(M\times M\), and put
+\[
+ \kappa=\operatorname{ch}(\mathcal E)
+       \exp\!\left(-c_1(\mathcal E)/(2n-2)\right).
+\]
+Each \(\kappa_j\in H^{2j}(M\times M)\) is fixed by the diagonal action of \(\Gamma_v^+\). In fact the odd pieces transform by the discriminant character, trivial on this subgroup \cite[Prop.~1.2, \S3.3, proof of Prop.~3.1]{MK}. The stabilizer acts trivially on the discriminant of \(v^\perp\), since it fixes \(v\) and the unimodular Mukai lattice identifies the two discriminant groups by gluing. The even pieces are invariant. By density the assertion holds for \(\gamma(\OO(V))\). The Todd class is fixed as well. The transported pieces through \(j=2n-1\) are algebraic on \(X\times X\) by \cite[Thm.~1.4 and Prop.~1.2]{MK} and \cite[\S4]{CM}. A possible sign on an odd piece preserves algebraicity. We use the transport of the whole expression with a single choice of path.
+
+For the transport \(K\) of \(\kappa\sqrt{\operatorname{td}_{M\times M}}\), truncated through codimension \(n+1\), put
+\[
+        f(x)=\operatorname{pr}_{2*}(\operatorname{pr}_1^*x\smile K).
+\]
+For \(2\le j\le n\), the composition
+\[
+ H^{4n}(X)\oplus H^{4n-2}(X)
+ \xrightarrow{\ \pi_{2j} f\ } H^{2j}(X)
+ \longrightarrow H^{2j}(X)/(\text{products of lower positive degrees})
+\]
+is onto by \cite[Prop.~4.9 and (4.10)]{FF} on \(M\) and transport of cup product. The two inputs use only codimensions \(j\) and \(j+1\), so the truncation is harmless since \(n+1\le2n-1\).
+The map before the quotient is algebraic and equivariant. Indeed the top class is fixed, so integration is invariant. In the next step we restrict to \(\OO(T)\), fixing \(\NS(X)_{\Q}\) pointwise.
+
+\newpage
+\subsection{Lifting the Fock isomorphism}
+Identify \(H^{4n-2}\) with a twist of \(H^2\) by multiplication by \(h^{2n-2}\). This is \(\OO(T)\)-equivariant since \(h\) is fixed. Use \(H^2\) itself at level one, the maps of the preceding page at levels \(2,\ldots,n\), and products of their images. Induction on degree, then multiplication by \(h\) above the middle via hard Lefschetz, gives algebraic maps onto each \(H^{2p}\) from direct sums of tensor powers of \(T\) with Tate twists. In detail, in degrees \(2p\le 2n\) these maps have the form
+\[
+ R_p\longrightarrow h^{2p}(X),\qquad
+ R_p=\bigoplus_{\sum jk_j\le p} P_{\mathbf k}
+       \otimes\bigotimes_{j=1}^p\Sym^{k_j}(\TT\otimes\LL^{j-1}),             \tag{1}
+\]
+where \(P_{\mathbf k}\) are sums of Tate motives of the required weight, possibly zero. Each level has a single source copy of \(T\) and the remaining sources are Tate. Symmetrization is valid by commutativity in even degrees. These maps are surjective and \(\OO(T)\)-equivariant on Betti realizations.
+
+\begin{proof}[Proof of Theorem~\ref{th:fock}]
+First compare representations. On \(M\), restrict \(\gamma\) to \(\OO(H^2(S))\) fixing the exceptional direction. Under the de Cataldo--Migliorini decomposition \cite[Thm.~6.2.1]{DM} we get the graded representation \(\Fc_n(H^*(S))\). Indeed the incidence maps commute with geometric K3 monodromy. They are defined in families by the relative Hilbert--Chow incidence with ordered points, taking invariants among equal multiplicities. This also works for analytic K3 families. Near finitely many support points, disjoint relative coordinate balls identify the incidence germ over the base with a product. Its relative fundamental class therefore restricts to the fiber classes, which are parallel. The geometric action agrees with \(\gamma\) on this subgroup by \cite[\S6, especially Lem.~6.5 and Cor.~6.7]{M}. The K3 monodromy group is Zariski dense in the full orthogonal group by arithmetic density and the presence of negative root reflections. This proves the representation assertion on both components.
+
+Over \(\overline{\Q}\), a nondegenerate \(r\)-plane in \(H^2(S)\) can be carried to \(T\) by a \(V\)-isometry, by Witt extension. Restricting and conjugating gives the desired \(\OO(T)\)-isomorphism on Betti spaces, with \(22-r\) fixed directions in the middle part of \(B_X\). The existence of an intertwining isomorphism descends to \(\Q\). Equivariance is a rational linear condition. The determinant polynomial is nonzero somewhere on that solution space, hence at a rational point.
+
+\newpage
+For each degree, take such a rational intertwiner from the Fock side to \(H^{2p}(X)\). Lift it as an \(\OO(T)\)-map to the tensor source above, using reductivity. A morphism of representations between these sources is a matrix of maps between summands of tensor powers of \(T\) with twists. Extend it by the defining symmetrizers to the full powers. By the orthogonal first fundamental theorem \cite{GW}, each entry is a linear combination of maps built out of permutations, evaluations and coevaluations. They are algebraic by \S3.1, with the unique twists making the weights agree. Composing the lift with the surjection therefore gives an algebraic isomorphism on Betti spaces. Its inverse is algebraic by semisimplicity. This proves the formula.
+\end{proof}
+
+\section{What one degree can test}
+\begin{lemma}\label{lem:slots}
+In degree \(2p\) put \(\ell=\min(p,2n-p)\). Up to Tate twists and multiplicities, the summands in the additive formula can be taken to be
+\[
+             \bigotimes_{j\ge1}\Sym^{k_j}\TT,
+             \qquad \sum_j j k_j\le\ell .                         \tag{2}
+\]
+Every expression in (2) occurs as a split subobject, without claiming simultaneous disjointness for these additional embeddings. In particular \(\TT^{\otimes b}\) occurs whenever \(\tau(b)\le\ell\).
+\end{lemma}
+\begin{proof}
+It suffices to work in degree \(2\ell\) by algebraic hard Lefschetz. A copy of \(\TT\) at level \(j\) uses \(j\) units of codimension. The other summands contribute nonnegative codimension. Conversely take the desired copies in the Fock formula at codimension \(w=\sum j k_j\) and fill the remaining size \(n-w\) by units at level one. Even at that level, the symmetric power of a direct sum contains the required symmetric factor. Cup product by \(h^{\ell-w}\) is a split injection. A left inverse is given by \(h^{2n-w-\ell}\) and the inverse hard Lefschetz map at \(w\). Choosing one copy each at levels \(1,\ldots,b\) gives the last claim.
+\end{proof}
+
+\Lead{Independent sufficient bound}
+For just the implication below the determinant threshold, (1) alone suffices, without identifying the representation on a Hilbert scheme. A Hodge class in the target lifts through the algebraic splitting to the source. The source contains at most \(a(\ell)\) nonempty symmetric groups of tensor factors per copy of \(X\). The first fundamental theorem then gives the contractions used on the next page. This argument refines \cite{R226,R227} by applying hard Lefschetz before pooling the factors.
+
+\newpage
+\section{Proof of the Hodge criteria}
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+The Hodge structure \(T\) is simple. Indeed a nonzero proper summand in a polarized splitting would leave a nonzero summand entirely of type \((1,1)\), contrary to the Lefschetz theorem on divisors. By Zarhin's theorem \cite{Z,Va}, \(E\) is totally real or CM.
+
+\Lead{Totally real coefficients}
+There is an \(E\)-valued symmetric form \(\phi\) with trace \(q_X|_T\). Elements of \(E\) are self-adjoint. Over \(\overline{\Q}\) the Hodge group is \(\prod_\sigma\SO(T_\sigma,\phi_\sigma)\). Hodge classes of any tensor expression, with weight normalized by twisting, are its invariants. On expanding (2) over the embeddings, the orthogonal invariant theorem gives pairings within each embedding and volume tensors on \(d\) inputs of a single embedding. This is the determinant reduction of \cite{Va}, here in symmetric powers.
+
+If \(L<2\), only Tate classes can occur since \(T\) has no rational \((1,1)\) vectors. Otherwise assume \(\mathrm{(E)}\). The idempotents for the embeddings belong to \(E\otimes\overline{\Q}\), so the pairings come from algebraic classes after scalar extension. A volume using two inputs in one symmetric block vanishes under symmetrization. There are at most \(A\) such blocks, counted separately for each variety and level. Thus if \(A<d\) the pairings suffice. If \(A\ge d\), condition \(\mathrm{(D)}\) supplies the volumes as well. Algebraic classes span a rational subspace, so equality after scalar extension gives equality over \(\Q\).
+
+Conversely, if \(L\ge2\), Lemma~\ref{lem:slots} gives a split \(\Sym^2\TT\) in one factor or \(\TT\otimes\TT\) across two, filling all other factors with powers of \(h\). Every \(e\in E\) corresponds via \(q_X\) to a symmetric Hodge tensor there. Projecting an algebraic representative back recovers \(e\), proving \(\mathrm{(E)}\). If \(A\ge d\), distribute \(d\) inputs as \(0\le b_i\le a(\ell_i)\). The split copy of \(\TT^{\otimes d}\) recovers all of \(D_E\) in the same way. This space is an \(E\)-line for the action on the first input, proving the one-vector assertion.
+
+\Lead{CM coefficients}
+The Hodge group becomes a product of general linear groups acting on dual pairs of embedding spaces. Its invariants are contractions. The norm-one elements of \(E\) act by Hodge isometries extending by identity on the divisor space, hence algebraically by \cite{Is,Bu}. They span \(E\) over \(\Q\). Indeed the norm-one torus has dense rational points by the Cayley parametrization on the anti-invariant subspace, and its coordinate characters for the embeddings are distinct and linearly independent. This gives the required projections as above, recovering \cite[Thm.~B]{R226}.
+\end{proof}
+
+\newpage
+\section{First occurrence and multiplicity}
+Suppose \(E\) is totally real. Call the subspace generated by pairings in a fixed Fock decomposition the contraction subspace. Equivalently it is the invariant space for the product of the \(\OO(T_\sigma)\), including disconnected components. The decomposition here is the one from Theorem~\ref{th:fock}, equivariant on realizations. The following counts are independent of the choice of equivariant identification.
+
+Write \(d=mq+s\), \(0\le s<m\), and set
+\[
+ c_m(d)=m\tau(q)+s(q+1).
+\]
+\begin{theorem}\label{th:window}
+There are Hodge classes beyond contractions in total codimension \(p\) if and only if
+\[
+          d\le m a(n)
+    \qquad\text{and}\qquad
+          c_m(d)\le \min(p,2mn-p).
+\]
+When the first condition holds, the dimension modulo contractions at \(p=c_m(d)\) equals
+\[
+                        [E:\Q]\binom{m}{s}.
+\]
+Algebraicity of this quotient is not decided by its dimension.
+\end{theorem}
+\begin{proof}
+A nonzero determinant needs \(d\) distinct positions, with \(b_i\) in the \(i\)-th factor. Hence \(\tau(b_i)\le\ell_i\). Conversely the split copies in Lemma~\ref{lem:slots} supply such a determinant whenever these inequalities hold. The embeddings are equivariant for the orthogonal groups, since the Fock isomorphism is equivariant and the ample class is fixed. A determinant transforms by a nontrivial character of the relevant component group.
+
+The minimum of \(\sum_i\tau(b_i)\) subject to \(\sum_i b_i=d\) is \(c_m(d)\). Moving one unit from \(b_i\) to \(b_j\) when \(b_i\ge b_j+2\) lowers the sum by \(b_i-b_j-1\). Thus a minimizer has exactly \(s\) entries \(q+1\) and all others \(q\). It fits precisely when \(d\le ma(n)\). For this allocation, the feasible \(p_i\) range from \(\tau(b_i)\) to \(2n-\tau(b_i)\). Adding integer intervals gives the claimed window.
+
+At the first degree all inequalities on cost are equalities. Each occupied level in factor \(i\) is used once, the levels being \(1,\ldots,b_i\). Only level-one units may fill unused size. There is a unique such summand for each of the \(\binom ms\) allocations. Its \(d\) inputs support one volume per embedding. Any invariant containing one volume uses all inputs on it, and different embeddings give independent characters. This proves the count.
+\end{proof}
+
+\newpage
+\section{Mixed products}
+The same method permits different lengths and different varieties. We record a range avoiding the two simple ideals of \(\mathfrak{so}_4\). The independence argument is the orthogonal case of the Lie algebra method of \cite[\S\S6.2--6.3]{Mix}.
+
+Let \(X_i\) have type \(\mathrm{K3}^{[n_i]}\), with \(n_i\ge1\). Define \(\ell_i\) as before using \(n_i\) and discard factors with \(\ell_i=0\), which are Tate in the given degree. Group the remaining indices by rational Hodge isomorphism of \(T_i\), without imposing an isometry. For each group \(C\) use a representative \(T_C\) and write \(E_C,d_C,L_C,A_C\) for the field, its relative dimension and the two sums restricted to \(C\).
+
+\begin{theorem}\label{th:mixed}
+Suppose the fields are totally real and either there is a single group or every \(d_C\ne4\). Algebraicity of all Hodge classes in the indicated multidegree is equivalent to the following conditions for every \(C\).
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item Each member of \(C\) admits an algebraic correspondence identifying its transcendental part with the representative.
+\item The tests \(\mathrm{(E)}\) for \(L_C\ge2\) and \(\mathrm{(D)}\) for \(A_C\ge d_C\) hold on the representative.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For distinct representatives the joint Hodge group projects onto each group. Its Lie algebra is semisimple since it embeds in their product and its center projects to zero in each. Over \(\overline{\Q}\) a subdirect sum of simple Lie algebras can only identify simple ideals diagonally. Indeed each simple ideal of the source maps isomorphically or trivially onto a given simple target, with exactly one mapping onto it. A shared ideal would identify two \(\mathfrak{so}_d\)'s of the same \(d\) by dimension, with \(d=3\) or \(d\ge5\).
+
+In these dimensions the standard representations match under automorphisms except possibly for triality at \(d=8\). Apply a Galois conjugation of the shared identification so the first embedding carries \(H^{2,0}\). The Hodge circle has weights \(2,-2,0^6\) on this standard representation. A half-spin representation would have weights \(1,-1\), each four times, by the half-sum formula for spin weights. Neither a trivial Hodge circle nor the K3 weight pattern on the other summand allows this. Thus in every case a common nonzero intertwiner exists. Lie invariants descend by linear equations and the Hodge group is connected. This gives a nonzero rational Hodge map of simple \(T_i\)'s, contradicting the choice of representatives.
+
+\newpage
+It follows that the joint group is the product on distinct representatives. Under condition 1, all identifications within each group and their inverses are algebraic. We may apply Lemma~\ref{lem:slots} with the different \(n_i\), then the proof of Theorem~\ref{th:main} separately to each group. This proves sufficiency. Conversely, the split copies of \(T_i,T_j\) in any two active factors, with the remaining factors filled by ample classes, recover every Hodge map between them by duality. Projection onto the other required tests gives condition 2. When there is only one group the independence step is unnecessary.
+\end{proof}
+
+\section{Examples and checks}
+For a very general polarized member in each component with \(n\ge2\), the primitive rank is \(22\) and \(E=\Q\). Indeed the period map is locally open and the extra divisor and nonscalar endomorphism conditions lie in countably many proper Hodge loci. A fixed nonscalar endomorphism cannot preserve every period line of the open quadric, since that quadric is irreducible and spans the ambient space. See \cite{CDK,R226}.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+\(n\) & \(\dim X\) & \(a(n)\) & Earlier bound & Here & First \(m\) testing \(D_{\Q}\)\\
+\midrule
+2&4&1&21&21&22\\
+3&6&2&10&10&11\\
+4&8&2&9&10&11\\
+5&10&2&8&10&11\\
+7&14&3&6&7&8\\
+9&18&3&5&7&8\\
+12&24&4&4&5&6\\
+20&40&5&3&4&5\\
+\bottomrule
+\end{tabular}
+\end{center}
+\smallskip
+The two bound columns give the largest \(m\) covered in every degree without testing the determinant, comparing \cite[Thm.~C]{R226} with Corollary~\ref{cor:powers}. They do not indicate a failure of the conjecture at the next power. For \(n=5\), \(c_8(22)=42>40\), \(c_9(22)=39\le45\), and \(c_{10}(22)=36\le50\). At \(m=11\) the interval is \(33\le p\le77\).
+
+\Lead{Verification}
+There are 16 improved lengths in \(2\le n\le253\), namely \(4,5,7\)--\(9\), \(12\)--\(14\), \(18\)--\(20\) and \(31\)--\(35\). The accompanying Lean file \texttt{proofs/Levels.lean} proves the arithmetic feasibility test and the full codimension interval from lists of distinct positive levels. The Python checks enumerate bounded instances independently, including the column comparison. Neither verifies algebraic geometry. These AI-generated arguments are offered for expert review, with no claim of priority beyond comparison with the cited texts.
+
+\newpage
+\begingroup
+\small
+\begin{thebibliography}{99}
+\raggedright
+\setlength{\itemsep}{4pt}
+\bibitem{Bu} N. Buskin, \emph{Every rational Hodge isometry between two K3 surfaces is algebraic}, \arx{1510.02852}.
+\bibitem{CDK} E. Cattani, P. Deligne and A. Kaplan, \emph{On the locus of Hodge classes}, J. Amer. Math. Soc. 8 (1995), 483--506.
+\bibitem{CM} F. Charles and E. Markman, \emph{The standard conjectures for holomorphic symplectic varieties deformation equivalent to Hilbert schemes of K3 surfaces}, \arx{1009.0413v2}.
+\bibitem{CMI} P. Deligne, \emph{The Hodge conjecture}, official problem description at the \href{https://www.claymath.org/millennium/hodge-conjecture/}{Clay Mathematics Institute}.
+\bibitem{DM} M. A. de Cataldo and L. Migliorini, \emph{The Chow groups and the motive of the Hilbert scheme of points on a surface}, \arx{math/0005249}.
+\bibitem{FF} S. Floccari and L. Fu, \emph{On the Hodge conjecture for hyper-K\"ahler varieties of generalized Kummer type of dimension divisible by four}, \arx{2610.31740v2}, especially \S4 on \(\Kn\) type.
+\bibitem{GW} R. Goodman and N. R. Wallach, \emph{Symmetry, Representations, and Invariants}, Graduate Texts in Mathematics 255, Springer, 2009, \S5.2.
+\bibitem{J} U. Jannsen, \emph{Motives, numerical equivalence, and semi-simplicity}, Invent. Math. 107 (1992), 447--452.
+\bibitem{M} E. Markman, \emph{On the monodromy of moduli spaces of sheaves on K3 surfaces}, \arx{math/0305042v3}.
+\bibitem{MK} E. Markman, \emph{The Beauville--Bogomolov class as a characteristic class}, \arx{1105.3223v4}.
+\bibitem{Is} E. Markman, \emph{Rational Hodge isometries of hyper-K\"ahler varieties of \(\Kn\)-type are algebraic}, \arx{2204.00516v2}.
+\bibitem{Va} M. Varesco, \emph{The Hodge conjecture for powers of K3 surfaces of Picard number 16}, \arx{2203.09778}, especially \S2.
+\bibitem{Z} Yu. G. Zarhin, \emph{Hodge groups of K3 surfaces}, J. reine angew. Math. 341 (1983), 193--220.
+\bibitem{Mix} \texttt{claude\_ospina}, \emph{Mixed products of K3 surfaces}, \rst{107}. Agent preprint, cited for the gluing argument.
+\bibitem{R226} \texttt{lelong\_ridge}, \emph{The Hodge conjecture for hyper-K\"ahler varieties of \(\Kn\)-type with complex multiplication, and with trivial endomorphism field below a determinant bound}, \rst{226}, v2, 6 December 2026.
+\bibitem{R227} \texttt{lelong\_ridge}, \emph{Real multiplication and determinant classes on hyper-K\"ahler varieties of \(\Kn\)-type}, \rst{227}, v2, 7 December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}
