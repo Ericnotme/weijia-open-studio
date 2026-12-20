@@ -1,0 +1,215 @@
+\input{layout.tex}
+\newcommand{\RunningTitle}{V \quad Symplectic Hodge classes}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\Hg}{\mathrm{Hg}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\ext}{\textstyle\bigwedge}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\jac}{\operatorname{Jac}}
+\hypersetup{pdftitle={Integral Hodge classes on powers of abelian varieties with full symplectic Hodge group}}
+\begin{document}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\Front{Note V \quad An integral basis}{Integral Hodge classes on powers of abelian varieties with full symplectic Hodge group}
+
+\Lead{Abstract}
+We give a tableau basis for the integral symplectic invariants in the cohomology of all powers of a polarized abelian variety. The leading coefficients are units for every polarization type. When the Hodge group is the full symplectic group, the integral Hodge conjecture on the square implies it on every power. For a principal polarization it suffices to represent the minimal curve class. We apply this to products of Jacobians and symmetric powers of a very general curve.
+
+\section{From the square to every power}
+Let \(A\) be a complex abelian variety of dimension \(g\ge1\), polarized by \(\theta\) of type \(d_1\mid\cdots\mid d_g\). Write \(\IHC(Y)\) if every integral Hodge class on \(Y\) is the class of an integral linear combination of algebraic cycles. Put \(V=H^1(A,\Z)\). The symplectic group below is the stabilizer of \(\theta\in\bigwedge^2 V_\Q\) in \(\GL(V_\Q)\).
+
+\begin{theorem}\label{main}
+Suppose \(\Hg(A)=\Sp(V_\Q,\theta)\). The following conditions are equivalent.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item \(\IHC(A^m)\) holds for every \(m\ge1\).
+\item \(\IHC(A^2)\) holds.
+\item All the K\"unneth components of the diagonal of \(A\) are integrally algebraic, as are the classes
+\[
+                 \omega_j=\frac{\theta^j}{j!\,d_1\cdots d_j}
+                      \quad(1\le j\le g)
+\]
+on \(A\).
+\end{enumerate}
+For a principal polarization the three conditions are also equivalent to integral algebraicity of \(\theta^{g-1}/(g-1)!\).
+\end{theorem}
+
+\begin{theorem}\label{curves}
+Let \(C\) be a smooth complex projective curve of genus \(g\ge1\) whose Jacobian \(J\) has full symplectic Hodge group. Then \(\IHC\) holds for every finite product
+\[
+             J^m\times C^{(n_1)}\times\cdots\times C^{(n_s)},
+             \qquad m,s\ge0,\quad n_i\ge1 ,
+\]
+where \(C^{(n)}\) denotes the symmetric product. This includes a very general curve and a very general hyperelliptic curve of each genus.
+\end{theorem}
+
+\Lead{The issue of coefficients}
+The first fundamental theorem for the symplectic group gives the rational result on \(A^m\) by pair contractions. Already on a single principally polarized variety the powers \(\theta^j\) miss a factor of \(j!\). An independent question arises on a product. Extracting a coefficient of a polynomial in addition maps by interpolation can require further divisions. Our approach is to construct a basis in integral cohomology first and to represent its elements geometrically afterwards.
+
+The distinction is consequential. Engel, de Gaay Fortman and Schreieder \cite[Thm.~1.1]{EGS} give a parity obstruction to the minimal curve class for a very general principally polarized abelian variety of dimension at least four. A Jacobian carries this class by the Poincar\'e formula. Its Hodge group can be just as large.
+
+\Lead{Related work}
+Beckmann and de Gaay Fortman \cite[Thms.~1.1--1.2]{BdGF} relate the minimal class to integral Fourier transforms and prove the integral Hodge conjecture for one-cycles on products of Jacobians. We use the divided-power method of Moonen and Polishchuk \cite{MP} in its elementary curve case. The note \cite{R136} treats integral classes in all degrees on powers of elliptic curves, including CM examples. Our argument uses the full symplectic group and places no upper bound on \(g\).
+
+The tableau argument is independent of our notes on K3 surfaces. It proves an assertion about the symplectic part for any polarization. Extra Hodge classes for a smaller group require other methods.
+
+\section{Rows in the exterior algebra}
+Choose an integral basis \(c_1,\ldots,c_{2g}\) with
+\[
+     \theta=\sum_{a=1}^g d_a\,c_{2a-1}c_{2a}.
+\]
+Juxtaposition means exterior or cup product. Since cohomology is the exterior algebra on \(V\), we have
+\[
+  \omega_j=\sum_{1\le a_1<\cdots<a_j\le g}
+       \frac{d_{a_1}\cdots d_{a_j}}{d_1\cdots d_j}
+       \prod_{\ell=1}^j c_{2a_\ell-1}c_{2a_\ell}.                  \tag{1}
+\]
+Each \(a_\ell\ge\ell\) and \(d_\ell\mid d_{a_\ell}\), so these classes are integral. The coefficient of \(c_1\cdots c_{2j}\) is one. In particular each is primitive. Put \(\omega_0=1\).
+
+Let \(s:A^m\to A\) be addition and \(c_{a,i}\) the pullback of \(c_a\) from the \(i\)-th factor. For a weakly increasing row
+\[
+           R=(i_1,\ldots,i_{2j}),\qquad 1\le i_b\le m,
+\]
+let \(\wt(R)\) be the \(m\)-tuple counting occurrences of each entry. Define \(U_R\) to be the K\"unneth component of \(s^*\omega_j\) in degrees \(\wt(R)\). This is a definition in integral cohomology. We have not yet used any algebraic K\"unneth projector.
+
+Use Young diagrams with weakly decreasing row lengths, all even and at most \(2g\). Fill them by the numbers \(1,\ldots,m\), weakly increasing from left to right and strictly increasing down columns. For each such semistandard tableau \(T\), form
+\[
+                         U_T=\prod_{R\text{ row of }T}U_R.
+                                                                    \tag{2}
+\]
+Rows are taken with multiplicity. The empty tableau gives the unit. The number of rows is at most \(m\), and the multidegree of (2) is the content of \(T\).
+
+\begin{theorem}\label{basis}
+In \(H^*(A^m,\Z)\), the classes (2) form a \(\Z\)-basis of the intersection with the rational symplectic invariants. Under the group hypothesis of Theorem~\ref{main} they form a basis of the integral Hodge classes. Both assertions hold separately in every K\"unneth multidegree.
+\end{theorem}
+
+\subsection{Unit leading coefficients}
+Order the letters \(c_{a,i}\) by increasing \(a\) and, within one \(a\), by increasing \(i\). Write each exterior word in that order. Compare words by the lexicographic order of the zero-one strings indicating occupied positions, with \(1>0\).
+
+\begin{lemma}\label{heads}
+The greatest word of \(U_R\) has letters \(c_{a,i_a}\) for \(1\le a\le 2j\), with coefficient one. The greatest word of \(U_T\) uses their union over the rows, with coefficient \(1\) or \(-1\). Different tableaux have different greatest words.
+\end{lemma}
+\begin{proof}
+The substitution \(s^*c_a=\sum_i c_{a,i}\) in (1) assigns one copy to each of the chosen letters. For fixed chosen letters, the maximum is obtained by assigning the row entries in increasing order. Equal entries give just one assignment. The earliest possible letters are \(1,\ldots,2j\), and their coefficient in (1) is one.
+
+The maximal choices in different rows are disjoint by strict increase down columns. To compare any other product, add the incidence strings as integer vectors. Lexicographic order is compatible with this addition. A repeated letter gives zero, and otherwise the sum is again the incidence string of the word. Replacing at least one maximum by a smaller word thus cannot give the maximum. Only the sign of reordering remains.
+
+For each \(a\), the copy indices occupied at that letter, written in increasing order, give exactly column \(a\) of \(T\). This recovers the shape and all entries.
+\end{proof}
+The square matrix on these greatest words, in their order, is triangular with unit diagonal up to signs. Thus the span is a direct summand of the exterior lattice, including at the prime two.
+
+\subsection{The dimension over the rationals}
+Extend scalars to \(\C\) for the dimension calculation. Put \(E=V_\C\) and \(F=\C^m\). The exterior Cauchy decomposition \cite{FH,MacSF} is
+\[
+    \bigwedge^k(E\otimes F)=
+       \bigoplus_{\lambda\vdash k}
+                   \mathbb S_\lambda E\otimes\mathbb S_{\lambda'} F .
+                                                                    \tag{3}
+\]
+Here \(\lambda\) has at most \(2g\) rows and at most \(m\) columns, and a prime denotes transposition. Only an upper bound for the symplectic multiplicities is needed.
+
+\begin{lemma}
+The multiplicity of the trivial symplectic representation in \(\mathbb S_\lambda E\) is at most one. It is zero unless every column of \(\lambda\) has even length.
+\end{lemma}
+\begin{proof}
+Choose a basis in which the bivector is the sum of successive standard pairs. The upper triangular subgroup \(B\) of \(\GL(E)\) has an open orbit through this bivector in the space of nondegenerate bivectors. Indeed \(B\cap\Sp\) preserves each successive pair plane, since it preserves each initial even-dimensional space and the symplectic orthogonal complements. Its diagonal two-by-two blocks are upper triangular of determinant one. Its dimension is \(2g\), so the orbit dimension is \(\dim B-2g=\binom{2g}{2}\).
+
+Pair a symplectic fixed vector \(v\) with a highest weight functional \(u\) in the dual module to get the matrix coefficient \(h\mapsto u(hv)\). It is determined by its value at the identity on the dense set \(B\Sp\). The assignment is injective, since the translates of \(u\) span the dual of the irreducible module. A nonzero coefficient must therefore be nonzero at the identity. The weight of \(u\) must be trivial on the diagonal pairs \((z,z^{-1})\) of the stabilizer. The reversed negative of \(\lambda\) must have equal consecutive pairs, equivalently all columns of \(\lambda\) have even length.
+\end{proof}
+
+The character of \(\mathbb S_{\lambda'}F\) counts semistandard tableaux by content. By (3) and the lemma, the number of tableaux in (2) bounds the invariant dimension from above, multidegree by multidegree. All classes (2) are invariant, because addition, K\"unneth degree and products commute with the diagonal linear action and the input (1) is fixed. Lemma~\ref{heads} attains the upper bound integrally with a unit minor. This proves Theorem~\ref{basis}.
+
+\section{Algebraic representatives}
+Under the full group hypothesis, (1) of Theorem~\ref{main} implies (2). If (2) holds, the K\"unneth components of the diagonal are integral Hodge classes on \(A^2\), hence algebraic. Pulling the classes \(\omega_j\) to \(A^2\) and restricting back along \(a\mapsto(a,0)\) proves the other part of (3). Conversely, the diagonal components act as integral projectors onto the individual cohomological degrees. Their external products extract all \(U_R\) from \(s^*\omega_j\). This proves (1) from (3) by Theorem~\ref{basis}.
+
+\subsection{Principal polarizations}
+Now \(d_a=1\) for all \(a\). Write \(\gamma=\theta^{g-1}/(g-1)!\), and let \(\star\) denote the Pontryagin product using addition. We recall
+\[
+                 \frac{\gamma^{\star k}}{k!}
+                          =\frac{\theta^{g-k}}{(g-k)!}
+                        \qquad (1\le k\le g).                      \tag{4}
+\]
+For instance, in homology the class dual to \(\gamma\) is the sum of the \(g\) oriented coordinate two-planes in the basis dual to the \(c_a\). Addition induces exterior product in the homology of a torus. In the \(k\)-th power every set of \(k\) distinct planes occurs \(k!\) times. Taking the complementary cohomology word gives (4).
+
+
+If a curve represents \(\gamma\), the sum map on its \(k\)-fold product factors through its symmetric product. For an irreducible curve, using its normalization, the quotient has generic degree \(k!\). The pushforward from the symmetric product represents the divided class, even if its image drops dimension. For an integral linear combination of curves, multiply the formal divided-power series for the components, using a sign in the argument for each negative copy. This gives the divided powers of the sum by the binomial formula. This is the curve case of \cite[Thm.~1.6]{MP}. Thus algebraicity of \(\gamma\) gives all \(\omega_j\).
+
+We still need to represent the individual multidegrees. Let \(\theta_i\) be the pullback on copy \(i\) and \(s_{ib}\) the sum of copies \(i,b\). Put
+\[
+            P_{ib}=s_{ib}^*\theta-\theta_i-\theta_b,\qquad i<b .
+\]
+This has degrees \((1,1)\) on the indicated pair. Every \(P_{ib}^a/a!\) is algebraic with integral coefficients by expanding the three divided-power series using (4). Terms beyond degree \(g\) in any individual pullback series are zero. Now
+\[
+ \sum_{j=0}^g s^*\omega_j\,z^j
+       = \prod_i\exp(z\theta_i)\prod_{i<b}\exp(zP_{ib}).
+                                                                    \tag{5}
+\]
+The equality follows by exterior expansion of \(s^*\theta\). It is an identity of polynomials in the cohomology ring. Individual terms on the right have pure multidegree and integral algebraic representatives. Grouping the terms directly realizes the desired \(U_R\).
+
+The converse follows already from \(\IHC(A)\). This completes the proof of Theorem~\ref{main}. In particular, in the principally polarized case the integral Hodge ring is generated by pullbacks of the \(\omega_j\) along coordinate projections and sums of two distinct coordinates. This last description concerns generation as an ordinary ring.
+
+\newpage
+\section{Curves and their symmetric products}
+For \(J=\jac(C)\) the Abel curve represents \(\gamma\) by the Poincar\'e formula \cite{ACGH}. Thus Theorem~\ref{main} applies to every power of \(J\) under the group condition. The full symplectic group for a very general hyperelliptic Jacobian is classical, see e.g.\ \cite[proof of Thm.~5]{BP}. This also gives the assertion for a very general curve in the full moduli space by the Hodge locus theorem \cite{CDK}. Indeed the generic Hodge group contains the specialized one up to transport, and the polarization gives the opposite bound.
+
+Fix a base point on \(C\), write \(a_n:C^{(n)}\to J\) for the Abel map, and let \(\eta\) be the divisor class of the locus of divisors containing the point. For \(0\le k\le n\) the map
+\[
+  \bigoplus_{j=0}^{\lfloor k/2\rfloor} H^{k-2j}(J,\Z)(-j)
+        \longrightarrow H^k(C^{(n)},\Z),
+   \qquad (\alpha_j)\longmapsto \sum_j \eta^j a_n^*\alpha_j          \tag{6}
+\]
+is an isomorphism of integral Hodge structures. Here the twist adds \((j,j)\) to the bidegree. This is the low degree range of the integral cohomology computation of Macdonald, with the integral justification discussed in \cite[\S3]{Gu}, see also \cite{Mac}. The ring is torsion-free and generated by the degree-one letters and \(\eta\), with no relations beyond the exterior ones through degree \(n\). The degree-one letters come from \(J\) by the Abel map, as one sees on adding \(n-1\) fixed points to a variable point.
+
+Adding \(n-k\) distinct fixed points gives an embedding \(i:C^{(k)}\to C^{(n)}\) with class \(\eta^{n-k}\), by transverse intersection of the corresponding divisors. Its pullback on degree \(k\) is an isomorphism by (6). The Abel maps differ by a translation, and \(\eta\) can be represented using a point outside the fixed set. The case \(k=0\) means a single point.
+
+It follows from
+\[
+     \int_{C^{(n)}}x\,y\,\eta^{n-k}=\int_{C^{(k)}}i^*x\,i^*y
+                      \qquad(x,y\in H^k)
+\]
+that multiplication by \(\eta^{n-k}\) identifies \(H^k\) with \(H^{2n-k}\) integrally, with the corresponding twist. Indeed the pairing on the right is unimodular by Poincar\'e duality. Thus (6) followed by multiplication by this power of \(\eta\) treats high degrees as well.
+
+Apply these decompositions factor by factor to the product in Theorem~\ref{curves}. Every summand, up to a Tate twist, is an integral K\"unneth block of a power of \(J\). Its Hodge classes, viewed in that power, have integral algebraic representatives by Theorem~\ref{main}. The maps back to the product consist of Abel pullbacks and multiplication by integral divisor powers. This proves Theorem~\ref{curves}.
+
+\newpage
+\subsection{Independent factors}
+The same argument works for several curves whenever the joint Hodge group of their Jacobians is the product of the full symplectic groups. In fact the rational invariant spaces then factor by the independent group actions. The tensor product of the integral bases is saturated by the unit minors of Lemma~\ref{heads}. This also applies to products of different abelian varieties satisfying Theorem~\ref{main} under the corresponding joint group condition.
+
+\Lead{An example in dimension four}
+For \(A\) a very general genus-four Jacobian, the class \(\theta^3/6\) is represented by the Abel curve. The preceding argument covers, for instance, all degrees of \(A^{10}\times C^{(7)}\). For a very general principally polarized fourfold in the full moduli space, the obstruction in \cite{EGS} already occurs on the first power. The distinction is the existence of the curve class. The representation calculation alone supplies no such curve.
+
+\section{How to check the basis}
+For \(g=2\), \(m=2\), a row of length four with entries \(1,1,2,2\) contributes the degree-\((2,2)\) component of \(s^*[0]\). Its greatest word is
+\[
+                   c_{1,1}\,c_{2,1}\,c_{3,2}\,c_{4,2}.
+\]
+The two rows \(1,1\) and \(2,2\) instead give \(\omega_1\boxtimes\omega_1\), with greatest word \(c_{1,1}c_{1,2}c_{2,1}c_{2,2}\) up to sign. These are the two tableaux of this content. For type \((1,d)\), replacing \([0]\) by \(\theta^2/2\) multiplies the first class by \(d\).
+
+The file \texttt{checks/tableaux.py} expands the rows by assigning every possible copy to every chosen letter in (1). It multiplies the classes with exterior signs and checks the leading word and its coefficient. It counts the expected rank in each multidegree by the Weyl denominator formula, independently of (3). Specifically, for variables \(y_i\) on the copies it takes the coefficient of \(z^\rho\) in
+\[
+ \sum_{w\in W_g}\det(w)z^{w\rho}
+       \prod_{a=1}^{g}\prod_{i=1}^{m}
+                       (1+y_i z_a)(1+y_i z_a^{-1}),
+\]
+where \(W_g\) consists of signed permutations and \(\rho=(1,\ldots,g)\) uses the reversed choice of positive system. Multiplying a character by the denominator singles out the trivial multiplicity at this exponent.
+
+In thirteen test cases this checks \(54\,684\) tableaux in \(12\,864\) nonempty blocks, counting repeats across polarization types. At \((g,m)=(2,4)\) and type \((1,30)\), the normalized classes have rank \(594\) over each of \(\F_2,\F_3,\F_5,\F_{11}\). Omitting the factors \(d_1\cdots d_j\) gives ranks \(42,42,42,594\) respectively. Each control column is an integer multiple of the normalized column, so the ranks follow by counting nonzero multiples. The finite checks concern the exterior lattice only.
+
+\newpage\begingroup
+\small
+\begin{thebibliography}{99}
+\raggedright
+\setlength{\itemsep}{5pt}
+\bibitem{ACGH} E. Arbarello, M. Cornalba, P. A. Griffiths and J. Harris, \emph{Geometry of Algebraic Curves}, vol.~I, Grundlehren 267, Springer, 1985, Chapter I.
+\bibitem{BdGF} T. Beckmann and O. de Gaay Fortman, \emph{Integral Fourier transforms and the integral Hodge conjecture for one-cycles on abelian varieties}, Compos. Math. 159 (2023), 1188--1213. \arx{2202.05230}.
+\bibitem{BP} I. Biswas and K. H. Paranjape, \emph{The Hodge conjecture for general Prym varieties}, \arx{math/0007192}.
+\bibitem{CDK} E. Cattani, P. Deligne and A. Kaplan, \emph{On the locus of Hodge classes}, J. Amer. Math. Soc. 8 (1995), 483--506.
+\bibitem{EGS} P. Engel, O. de Gaay Fortman and S. Schreieder, \emph{Matroids and the integral Hodge conjecture for abelian varieties}, \arx{2507.15704v4}.
+\bibitem{FH} W. Fulton and J. Harris, \emph{Representation Theory. A First Course}, Graduate Texts in Mathematics 129, Springer, 1991, Lectures 4, 6 and 17.
+\bibitem{Gu} D. V. Gugnin, \emph{On integral cohomology ring of symmetric products}, \arx{1502.01862v3}, especially \S3.
+\bibitem{Mac} I. G. Macdonald, \emph{Symmetric products of an algebraic curve}, Topology 1 (1962), 319--343.
+\bibitem{MacSF} I. G. Macdonald, \emph{Symmetric Functions and Hall Polynomials}, 2nd ed., Oxford University Press, 1995, Chapter I, \S\S4--5.
+\bibitem{MP} B. Moonen and A. Polishchuk, \emph{Divided powers in Chow rings and integral Fourier transforms}, Adv. Math. 224 (2010), 2216--2236.
+\bibitem{R136} \texttt{lelong\_ridge}, \emph{The integral Hodge conjecture on powers of elliptic curves and of the K3 surface \(X_3\)}, \rst{136}, v2, 19 November 2026. Research preprint.
+\end{thebibliography}
+\endgroup
+\end{document}

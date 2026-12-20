@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>九条曲线，八个位置 · 霍奇类预印本导读</title>
+<style>
+:root{--paper:#fcfbf7;--card:#eff3ef;--ink:#172f40;--marine:#116058;--cool:#1b5581;--red:#ae4022;--muted:#50636e;--line:#c5d0cf;--white:#fff;--serif:"Songti SC","STSong",Georgia,"Noto Serif CJK SC",serif;--mono:"SFMono-Regular",Consolas,monospace;color:var(--ink);background:var(--paper);font:16px/1.78 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}
+body{margin:0}
+header,main,footer{width:min(1050px,92vw);margin:auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:9px 18px;flex-wrap:wrap;color:var(--muted);font-size:.85rem;padding:18px 0;border-bottom:1px solid var(--line)}
+footer{border-bottom:0;padding:24px 0 38px}
+a{color:var(--marine);text-decoration-thickness:1px;text-underline-offset:.23em}
+nav,.row{display:flex;gap:12px 19px;align-items:center;flex-wrap:wrap}
+label,summary,button,select{cursor:pointer}
+button,select{font:inherit;font-size:.94rem;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:6px;min-height:44px;min-width:45px;padding:.43em .95em}
+button[aria-pressed=true],button.primary{background:var(--marine);color:var(--paper);border-color:var(--marine);font-weight:650}
+button:hover,select:hover{border-color:var(--marine)}button:disabled{cursor:initial;opacity:.55}
+:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+.brand,.tag{font:600 .77rem/1.55 var(--mono);color:var(--marine);letter-spacing:.1em;text-transform:uppercase}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{font-family:var(--serif);line-height:1.26;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(2.35rem,5.9vw,4.3rem);margin:12px 0 18px}
+h2{font-size:clamp(1.62rem,4.4vw,2.55rem);margin:8px 0 16px}
+h3{font-size:1.04rem;margin:0 0 5px}
+p{max-width:47em;text-wrap:pretty}p+p{margin-top:.73em}
+section{padding:42px 0;border-bottom:1px solid var(--line)}
+.intro{font-size:clamp(1.02rem,1.8vw,1.18rem)}
+.alert{font-size:.94rem;color:var(--red)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(25px,4vw,47px);align-items:center;margin-top:24px}
+.side{padding:23px;background:var(--card);border-radius:9px}
+.controls{gap:8px;margin:18px 0}
+.caption,figcaption,summary{color:var(--muted);font-size:.89rem}
+.caption{font-variant-numeric:tabular-nums}
+.em,.out{color:var(--marine);font-weight:650}
+.variable{display:grid;grid-template-columns:minmax(0,1fr) 1.2fr;gap:15px}
+.metric,.math{font:1.18em/1.28 Georgia,"Times New Roman",var(--serif);font-variant-numeric:tabular-nums}
+.metric{font-size:2.6rem;color:var(--marine)}
+#cells{display:flex;gap:4px;align-items:stretch;margin:12px 0 18px}
+#cells>div{flex:1;height:40px;display:grid;place-content:center;border-radius:5px;border:1px solid var(--marine);color:var(--marine);font:600 .89rem var(--mono)}
+#cells .odd{color:var(--muted);border-style:dashed;border-color:var(--muted)}
+#cells .extra{color:var(--red);border-color:var(--red);background:var(--paper)}
+#result{min-height:3.55em;margin:12px 0 0;font-size:.98rem}
+#graph{width:100%;height:auto;display:block;margin:0 auto}
+#graph text{font-family:var(--mono);text-anchor:middle;fill:var(--muted);font-size:15px}
+#graph .grid{stroke:var(--line);stroke-width:1;stroke-dasharray:3 5}
+#graph .branch{stroke:var(--muted);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#graph .leaf{stroke:var(--paper);stroke-width:2.5;fill:var(--cool)}
+#graph .red{fill:var(--red)}
+#graph .removed{stroke:var(--line);stroke-width:1.5;fill:var(--card)}
+#graph .number{fill:var(--paper);font-size:17px;font-weight:700}
+#graph .off{fill:var(--muted)}
+figure{padding:18px 14px;background:var(--card);border-radius:9px}
+figcaption{text-align:center;margin-top:12px}
+.sample{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--cool);vertical-align:baseline;margin:0 .25em}
+.sample.red{background:var(--red);border-radius:2px}
+.steps{background:var(--card);display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin:20px 0;padding:16px 18px;border-radius:8px}
+.steps .stage{margin-right:auto;font-weight:600}
+select{max-width:100%;font-variant-numeric:tabular-nums}
+.quote{border-left:3px solid var(--marine);padding:6px 16px;margin:20px 0}
+#cost{font-size:1.7rem}
+#status{font-size:.95rem;min-height:3.6em}
+details{margin:18px 0 0}
+summary{color:var(--marine);min-height:42px}
+.data{font-family:var(--mono);font-size:.87em;overflow-wrap:anywhere}
+.note{display:grid;grid-template-columns:65px minmax(0,1fr) max-content;align-items:start;gap:15px;padding:19px 0;border-top:1px solid var(--line)}
+.note p{color:var(--muted);font-size:.95rem}
+.note .math{font-size:1.23rem;color:var(--marine)}
+.note a{white-space:nowrap}
+@media(max-width:760px){section{padding:30px 0}.duo{grid-template-columns:1fr;gap:19px}.note{grid-template-columns:1fr auto;gap:.4rem}.note>div{grid-row:2;grid-column:1/-1}.side{padding:17px}.controls button{padding:.43em .8em}.steps{padding:13px}.steps .stage{width:100%}figure{padding:12px 6px}.caption,figcaption{font-size:.82rem}#cells{gap:3px}#cells>div{font-size:.8rem}.metric{font-size:2.1rem}}
+@media(prefers-color-scheme:dark){:root{--paper:#101f25;--card:#192e34;--ink:#e8efed;--marine:#8fdcc6;--cool:#9bcfff;--red:#ffb090;--muted:#b6c8ca;--line:#39585e}}
+@media print{button,select,nav,footer{display:none}section{break-inside:avoid}body{font-size:10pt}.duo{grid-template-columns:1fr 1fr}h1{font-size:29pt}h2{font-size:20pt}}
+</style>
+<header><span class="brand">Weijia Open Studio</span><nav aria-label="章节"><a href="#count">因子计数</a><a href="#example">树形算例</a><a href="#paper">五篇预印本</a></nav></header>
+<main>
+<section>
+<div class="tag">Notes V–IX　/　2026.12.20</div>
+<h1>九条曲线，八个位置</h1>
+<p class="intro">任选九条复椭圆曲线。在它们的乘积上，每个整数霍奇类都能用代数循环的整数线性组合表示吗？第九篇给出一个候选证明。</p>
+<p>允许使用分数时，这个例子的结论已经知道。难点在于，哪怕一个类的两倍能用整数表示，也无法据此断定这个类本身能用整数表示。</p>
+<p class="alert">五篇稿件均由 AI 生成，未经独立同行评审。一般霍奇猜想仍未解决。</p>
+</section>
+<section id="count">
+<div class="tag">01　/　Künneth</div><h2>为什么第九条曲线没有增加难度？</h2>
+<div class="duo">
+<div><p>每条曲线的上同调只有 0、1、2 三种次数。第 0 次和第 2 次可以用整个曲线和一个点处理。剩下的难点都在第 1 次。</p>
+<p>霍奇类的总次数为偶数，所以第 1 次必须出现偶数次。换一换因子数，观察最难的情况。</p>
+<div class="row controls" id="modes" aria-label="选择曲线条数"><button data-n="6">6 条</button><button data-n="7">7 条</button><button data-n="8">8 条</button><button data-n="9" aria-pressed="true">9 条</button><button data-n="10">10 条</button></div>
+<p class="caption">只考虑同一个无复乘同源类。若曲线分属多个同源类，可以分开计数。全有复乘的情形见第八篇。</p></div>
+<div class="side" aria-live="polite"><div class="variable"><div><div class="caption">一次上同调最多</div><div class="metric" id="slots">8</div></div><div><div class="caption">这一部分的秩</div><div class="metric" id="dimension">14</div></div></div><div id="cells" aria-hidden="true"></div>
+<p class="out" id="result">第九个位置只需放一个点或整个曲线。八个位置的论证就够用。</p><p class="caption">方格给出一个达到上限的分配。秩按卡特兰数计算。</p></div>
+</div></section>
+<section id="example">
+<div class="tag">02　/　Note IX, §7.1</div><h2>哪三个位置的代价最低？</h2>
+<p>在素数 2 处，用一棵树记录八个格子之间的相对位置。选出三个红色位置，其余涂蓝。代价是红点的深度之和，加上每对同色点从根出发时的公共路径长度。</p>
+<div class="steps"><span class="stage" id="stage">第 1 步 · 八个位置</span><button id="back">上一步</button><button id="next" class="primary">删除一对</button><button id="reset">重置</button></div>
+<div class="duo">
+<figure><svg id="graph" role="img" viewBox="0 0 444 330" aria-labelledby="graph-title graph-detail"><title id="graph-title">格点路径与代价</title><desc id="graph-detail">横坐标是深度。根到四个点的位置有分叉，红色方块标记选中点，蓝色圆形标记其余点。</desc></svg>
+<figcaption><span class="sample red"></span>红色方块　<span class="sample"></span>蓝色圆点　空心为已删位置<br>横轴表示深度，纵向只用来分开路径。</figcaption></figure>
+<div><label for="choice" class="caption">试选红点组合</label><div class="row controls"><select id="choice"></select><button id="best">找最低代价</button></div>
+<div id="answer" aria-live="polite"><div class="caption">红点深度 ＋ 红红公共路径 ＋ 蓝蓝公共路径</div>
+<div class="quote"><span class="math" id="cost">9 + 2 + 6 = 17</span></div>
+<p class="out" id="status"></p><p class="caption" id="advice"></p></div></div>
+</div>
+<details><summary>查看原始数据和择点规则</summary>
+<p class="data">t = (11, 3, 7, 23, 12, 2, 6, 0)<br>r = (3, 5, 7, 4, 9, 3, 5, 2)</p>
+<p>第 i 个格子的基是 (1, tᵢ) 和 (0, 2<sup>rᵢ</sup>)。在这组数据里，两点的公共路径长度等于它们的 t 值之差能连续整除 2 的次数。程序逐项计算当前保留位置的全部选法。图的边长按横轴读取。</p>
+<p>在最优组合中，按 8、4、1 依次挑一个红点。按第九篇引理 5，给红点 i 选择使交换代价最小的蓝点 j，然后同时删去这两个点。剩下的组合仍是最优。每次代价只在同一步的选法之间比较。</p>
+</details>
+</section>
+<section>
+<div class="tag">03　/　The proof</div><h2>算完这个例子，还少哪几步？</h2>
+<p>固定五个蓝色输入后，三个红色输入各有两种基向量，给出 2 × 2 × 2 = 8 个坐标。不同的删除顺序可以保留指定的红点子集。文稿用它们构造一个对角元为单位的三角矩阵。</p>
+<p>另外 6 个方向在固定输入时都变成零。第九篇第 4 节用一组带六个参数的行列式处理它们。第 5、6 节再处理剩余方向不够或多个位置重合的情况。树形算例只示范选择过程，完整结论还依赖几何论证。</p>
+</section>
+<section id="paper"><div class="tag">04　/　Reading list</div><h2>五篇英文预印本</h2>
+<article class="note"><span class="math">IX</span><div><h3>至多九条复椭圆曲线的乘积</h3><p>也讨论任意多条曲线的乘积上余维或维数至多 4 的类。一般的十条曲线在中间维数仍留下问题。</p></div><a href="papers/eight-curves.pdf">15 页 PDF</a></article>
+<article class="note"><span class="math">VIII</span><div><h3>复乘椭圆曲线与高皮卡数 K3 曲面</h3><p>允许同源的曲线有不同的自同态环。对皮卡数为 20 的 K3 曲面，区分一般的奇素数结论和附加条件下的整系数结论。</p></div><a href="papers/cm-products.pdf">11 页 PDF</a></article>
+<article class="note"><span class="math">VII</span><div><h3>奇素数处的霍奇类</h3><p>包括皮卡数为 19 的射影 K3 曲面的任意次自乘积。结论允许以 2 的幂为分母。</p></div><a href="papers/odd-powers.pdf">15 页 PDF</a></article>
+<article class="note"><span class="math">VI</span><div><h3>Kummer 曲面的三次与四次自乘积</h3><p>从皮卡数为 3 的阿贝尔曲面出发，用循环覆盖处理额外的整除条件。</p></div><a href="papers/rank-three.pdf">10 页 PDF</a></article>
+<article class="note"><span class="math">V</span><div><h3>辛群不变量与雅可比簇</h3><p>满辛霍奇群假设下，将所有自乘积上的整数问题归结到二次自乘积。包括很一般曲线的雅可比簇。</p></div><a href="papers/symplectic-powers.pdf">8 页 PDF</a></article>
+</section>
+</main><footer><span>此页可离线使用 · 无需联网计算</span><nav><a href="https://github.com/Ericnotme/weijia-open-studio/tree/main/preprints/hodge-powers-ii">GitHub 预印本与代码</a><a href="https://www.claymath.org/millennium/hodge-conjecture/">克雷数学研究所原题</a></nav></footer>
+<noscript>启用 JavaScript 可操作图表。关闭脚本时仍可阅读正文和文稿。</noscript>
+<script>
+'use strict'
+const el=id=>document.getElementById(id)
+const modes=document.querySelectorAll('#modes button')
+function count(n) {
+ const g=n-n%2
+ let rank=1
+ for(let j=1;j<=g/2;j++)rank=rank*2*(2*j-1)/(j+1)
+ modes.forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.n)===n)))
+ el('dimension').textContent=rank
+ el('slots').textContent=g
+ el('cells').replaceChildren()
+ for(let i=1;i<=n;i++) {
+  let a=document.createElement('div')
+  a.className=i>g?'odd':i>8?'extra':''
+  a.textContent=i>g?'0':'1'
+  el('cells').append(a)
+ }
+ el('result').textContent=[
+ '六个位置的部分有五个独立方向。较早的研究也已处理这个情形。',
+ '第七个位置可以取第 0 或第 2 次。最多仍有六个位置取第 1 次。',
+ '八个位置有 14 个方向。第九篇分成 8 个和 6 个两组处理。',
+ '第九个位置只需放一个点或整个曲线。八个位置的论证就够用。',
+ '十个位置可全取第 1 次，有 42 个方向。直接沿用这个构造，还需要处理 26 维的核。'
+ ][n-6]
+}
+modes.forEach(b=>b.addEventListener('click',()=>count(Number(b.dataset.n))))
+count(9)
+
+const t=[11,3,7,23,12,2,6,0], depth=[3,5,7,4,9,3,5,2]
+const active=[1,2,3,4,5,6,7,8], order=[8,4,1], names=['八','六','四','两']
+function dist(i,j){
+ let value=Math.abs(t[i-1]-t[j-1]),v=0
+ while(value && value%2===0){value/=2;v++}
+ return v
+}
+function pairs(S){let v=0
+ for(let i of S)for(let j of S)if(i<j)v+=dist(i,j)
+ return v
+}
+function ways(S,k){
+ if(!k)return [[]]
+ if(S.length<k)return []
+ const tail=S.slice(1)
+ return ways(tail,k-1).map(a=>[S[0],...a]).concat(ways(tail,k))
+}
+function measure(S,R){
+ const B=S.filter(x=>!R.includes(x)),a=R.reduce((s,i)=>s+depth[i-1],0),b=pairs(R),c=pairs(B)
+ return {S,R,B,a,b,c,total:a+b+c}
+}
+function stepInfo(S,step) {
+ const choices=ways(S,S.length/2-1).map(R=>measure(S,R))
+ const best=choices.reduce((a,b)=>a.total<=b.total?a:b)
+ const remove=order[step]
+ if(remove===undefined)return {best,choices}
+ const score=j=>depth[j-1]+S.reduce((s,i)=>i===j?s:s+(best.R.includes(i)?1:-1)*dist(i,j),0)-2*dist(remove,j)
+ const partner=best.B.reduce((a,b)=>score(a)<=score(b)?a:b)
+ return {best,choices,remove,partner}
+}
+const stages=[]
+let seq=active.slice()
+for(let i=0;i<4;i++){
+ let c=stepInfo(seq,i)
+ if(i && !c.best.R.every(x=>stages[i-1].best.R.includes(x)))throw Error('Unexpected optimum')
+ stages.push(c)
+ seq=seq.filter(x=>x!==c.remove && x!==c.partner)
+}
+const ns='http://www.w3.org/2000/svg'
+function draw(tag,attr,value){
+ const node=document.createElementNS(ns,tag)
+ for(let [k,v] of Object.entries(attr)) node.setAttribute(k,v)
+ if(value!==undefined)node.textContent=value
+ el('graph').append(node)
+}
+const pos=d=>24+43*d
+const yy=[46,46,116,116,183,238,299,183]
+function graph(data){
+ el('graph').querySelectorAll('path,text,rect,circle').forEach(n=>n.remove())
+ for(let i=0;i<10;i++) {
+  draw('path',{class:'grid',d:'M'+pos(i)+' 29V320'})
+  draw('text',{x:pos(i),y:17},i)
+ }
+ const line=(a,b,c,d)=>draw('path',{class:'branch',d:'M'+pos(a)+' '+b+'V'+d+'H'+pos(c)})
+ line(0,147,2,82);line(2,82,5,46);line(2,82,7,116)
+ line(0,147,1,224);line(1,224,9,183);line(1,224,2,269);line(2,269,3,238);line(2,269,5,299)
+ for(let [i,y] of [[0,147],[2,82],[1,224],[2,269]])draw('circle',{cx:pos(i),cy:y,r:4,fill:'var(--muted)'})
+ active.forEach(i=>{
+  const x=pos(depth[i-1]),y=yy[i-1],off=!data.S.includes(i),red=data.R.includes(i)
+  if(red)draw('rect',{x:x-16,y:y-16,width:32,height:32,rx:5,class:'leaf red'})
+  else draw('circle',{cx:x,cy:y,r:16,class:off?'removed':'leaf'})
+  draw('text',{x,y:y+6,class:off?'number off':'number'},i)
+ })
+ el('graph-detail').textContent='深度从左向右。红点为'+(data.R.join('、')||'空集')+'，蓝点为'+data.B.join('、')+'。'
+}
+let current=0
+function show(index){
+ const {choices,best,remove,partner}=stages[current]
+ const data=choices[index]
+ const ok=data.total===best.total
+ el('choice').value=index
+ el('cost').textContent=[data.a,data.b,data.c].join(' + ')+' = '+data.total
+ el('status').textContent='一共 '+choices.length+' 种选法。'+(ok?'当前为最低代价。':'当前比最低代价高 '+(data.total-best.total)+'。')
+ el('advice').textContent=!ok?'找出最低代价后，可以继续删除一对。':remove?'下一步会删去红点 '+remove+' 和蓝点 '+partner+'。':'最后留下蓝点 '+best.B.join(' 和 ')+'，它们共享一段长度为 1 的路径。'
+ el('next').disabled=!ok||current===3
+ el('back').disabled=current===0
+ el('best').disabled=ok
+ el('choice').disabled=choices.length===1
+ graph(data)
+}
+function go(step){
+ current=step
+ const {choices,best}=stages[step]
+ el('stage').textContent='第 '+(step+1)+' 步 · '+names[step]+'个位置'
+ el('choice').replaceChildren()
+ choices.forEach((c,j)=>el('choice').add(new Option(c.R.length?'红点 '+c.R.join('、'):'没有红点',j)))
+ show(choices.indexOf(best))
+}
+el('choice').addEventListener('change',e=>show(Number(e.target.value)))
+el('next').addEventListener('click',()=>go(current+1))
+el('back').addEventListener('click',()=>go(current-1))
+el('reset').addEventListener('click',()=>go(0))
+el('best').addEventListener('click',()=>go(current))
+go(0)
+</script>
+</html>

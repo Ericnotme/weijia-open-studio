@@ -1,0 +1,406 @@
+\input{layout.tex}
+\newcommand{\RunningTitle}{VII \quad Hodge classes at odd primes}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Hg}{\mathrm{Hg}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\vol}{\varepsilon}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\Reg}{\mathcal R}
+\newcommand{\D}{\mathrm{D}}
+\newcommand{\sO}{\mathcal O}
+\newcommand{\Rhalf}{\Z[1/2]}
+\newcommand{\trn}{\mathrm t}
+\newcommand{\NSa}{\mathrm{NS}}
+\hypersetup{pdftitle={Hodge classes at odd primes on powers of abelian and K3 surfaces}}
+\begin{document}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\Front{Note VII \quad Integral structure at odd primes}{Hodge classes at odd primes on powers of abelian and K3 surfaces}
+
+\Lead{Abstract}
+For a complex abelian surface with scalar Hodge endomorphisms on its transcendental lattice, we give an argument for algebraicity over \(\Z[1/2]\) on every power. This includes primes dividing the discriminant. The proof studies equivariant functions on a scheme of frames of fixed Gram matrix in the exterior square of a rank-four lattice. When the special fibre has two components, a cubic tensor compensates for a possible pole on one of them. The conclusion extends to Kummer surfaces and to K3 surfaces with a Shioda--Inose structure. In particular it applies to all powers of any projective K3 surface of Picard number nineteen.
+
+\section{Results and proof strategy}
+For a smooth projective complex variety \(Y\) write \(\IHC_R(Y)\) if the image of the cycle class map with coefficients in \(R\) is the space of integral Hodge classes tensored with \(R\), in every codimension. The rings used are localizations of \(\Z\). In particular \(\IHC_{\Rhalf}\) means that some power of two times each integral Hodge class is integrally algebraic. The power can depend on the class.
+
+Let \(A\) be a complex abelian surface, \(S=\Km(A)\) its Kummer K3 surface, and \(T_Y=\NS(Y)^\perp\) in degree two for a surface \(Y\). We impose
+\[
+                 \End_{\Hdg}(T_{A,\Q})=\Q.                         \tag{1}
+\]
+Write \(X\) for a K3 surface with a symplectic involution whose quotient has minimal resolution \(S\), whenever such an \(X\) is included.
+
+\begin{theorem}\label{main}
+Under (1), for all nonnegative integers \(i,j,k\) we have
+\[
+                   \IHC_{\Rhalf}(A^i\times S^j\times X^k).
+\]
+One can also use several such \(X\)'s with the same quotient resolution.
+\end{theorem}
+
+\begin{corollary}\label{k3}
+Let \(X\) be a projective K3 surface satisfying
+\(\End_{\Hdg}(T_{X,\Q})=\Q\) and admitting a primitive embedding
+\(T_X\hookrightarrow U^3\), where \(U\) is the integral hyperbolic plane. Then \(\IHC_{\Rhalf}(X^m)\) holds for every \(m\). This includes every projective K3 surface of Picard number nineteen.
+\end{corollary}
+
+\newpage\Lead{Where the issue arises}
+The rational assertions in these families are known. Over the rationals a fixed Gram matrix describes a homogeneous space, and exterior tensors can be handled with the usual invariant theory. Two steps can introduce integral denominators. The form on a frame can degenerate modulo a prime even when the vectors remain independent. Also, polarization of a polynomial of high degree can divide by a factorial. We give a separate argument for each issue.
+
+Put
+\[
+   V=H^1(A,\Z),\quad W=\bigwedge^2 V,\quad N=\NS(A)\subset W,
+   \quad b=\rk N,\quad r=6-b.
+\]
+Use the complex orientation on \(V\). On \(W\) let \((x,y)\) be the coefficient of the top class in \(x\wedge y\), and \(q(x)=(x,x)/2\). This is the split unimodular lattice \(U^3\). We have \(1\le b\le3\), since in rank two a transcendental Hodge structure of K3 type has imaginary quadratic multiplication. In ranks three and five (1) is automatic by Zarhin \cite{Z}. Indeed a CM field has even degree, and in the totally real case the dimension over the field is at least three.
+
+For every odd \(p\) work over \(R=\Z_{(p)}\). Let \(G=\SL(V_R)\). Fix a basis \(n=(n_1,\dots,n_b)\) of \(N\), put \(H=\operatorname{Stab}_{G_\Q}(n)\), and take
+\[
+                     M=V_R^{\otimes h}\otimes (V_R^*)^{\otimes c}
+\]
+in arbitrary nonnegative degrees \(h,c\). Duality \(*\) is linear duality. The order of slots may be permuted. Define an allowed construction in \(M\) to be a tensor built by linear combinations over \(R\), permutations, tensor products and contractions of a \(V_R\) against a \(V_R^*\), from the following inputs.
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item The identity in \(V_R\otimes V_R^*\) and the alternating volume tensors in \(V_R^{\otimes4}\) and \((V_R^*)^{\otimes4}\).
+\item All tensors in \(V_R^{\otimes2}\) and \((V_R^*)^{\otimes2}\) fixed by \(H\) over \(\Q\).
+\end{itemize}
+Volumes use unnormalized alternation. We are allowed to contract slots originally in the same tensor as well.
+
+\begin{theorem}\label{algebra}
+For any primitive nondegenerate sublattice \(N\subset W\) of rank \(1\le b\le3\), at every odd prime the allowed constructions span
+\[
+                              M\cap M_\Q^H .
+\]
+\end{theorem}
+
+Here \(N\) need not come from geometry. The proof occupies \S\S2--6. For nongeometric \(V\) start with an oriented free group of rank four.
+
+\Lead{From tensors to geometry}
+The exterior square gives the isogeny \(\SL_4\to\SO_6\) with kernel \(\{\pm1\}\) in characteristic different from two. For example, its kernel is scalar by the action on two-planes, and its differential is injective by the action on elementary wedges. Equality of dimensions gives the assertion. Over \(\Q\) the pointwise stabilizer of \(N\) downstairs is \(\SO(T_{A,\Q})\). By (1) and Zarhin \cite{Z}, the Hodge group on \(T_{A,\Q}\) is this entire group. The Hodge group on \(V_\Q\) fixes \(N\), maps onto that image, and contains \(-1\) by the Hodge circle on weight one. It therefore equals \(H\).
+
+In cohomology identify \(V^*\) with \(H^3(A,\Z)\) by the Poincar\'e pairing, suppressing Tate twists, which do not affect the Hodge group. Section~7 realizes the inputs and operations by algebraic cycles over \(\Rhalf\). In odd localizations an exterior square can be replaced by two vector slots, using alternating inclusion and half the exterior projection. This will give Theorem~\ref{main}.
+
+\section{The scheme of frames}
+Let \(\cY\subset W_R^b\) be cut out by the equations
+\[
+                (x_i,x_j)=(n_i,n_j)\qquad (1\le i\le j\le b).
+                                                                    \tag{2}
+\]
+Call a tuple a full frame if its columns are independent. The generic fibre is a smooth homogeneous space of \(G_\Q\). Indeed an isometry of the nondegenerate subspaces extends by Witt's theorem and its determinant can be corrected on the complement. The orbit map is smooth, as is also seen by the Lie algebra of the orthogonal group. Thus a tensor \(F\in M\cap M_\Q^H\) gives a regular equivariant map
+\[
+          f:\cY_\Q\longrightarrow M_\Q,\qquad f(gn)=gF,             \tag{3}
+\]
+by descent along the orbit map. This formula is understood over field extensions, with \(H\) the algebraic stabilizer.
+
+\begin{lemma}\label{scheme}
+The scheme \(\cY\) is flat, integral and normal, and (2) is a regular sequence, also on the closed fibre. The closed fibre is reduced. Over an algebraic closure of the residue field it is irreducible except when \(b=3\) and the Gram matrix is zero modulo \(p\). In that case it has two components, each with a dense orbit of full frames, defined over \(\F_p\).
+\end{lemma}
+\begin{proof}
+Let \(t\) be the nullity of the reduced Gram matrix. Work geometrically on the closed fibre. Split off the nondegenerate \(b-t\) vectors by an invertible change of columns. Their frames form a smooth homogeneous space. In the orthogonal complement we are left with \(t\) mutually orthogonal null vectors in dimension \(r+t\).
+
+For tuples of rank \(s\le t\) in this complement the dimension is
+\[
+               d_s=s(r+t-s)-s(s+1)/2+st.                          \tag{4}
+\]
+Choose the isotropic \(s\)-plane and then the spanning tuple. The isotropic Grassmannian dimension follows by the \(s(s+1)/2\) independent equations on a plane chart at any isotropic plane, using a dual plane. The drop \(d_t-d_{t-1}\) is \(r-t+1\) if \(t>0\) and earlier drops are larger. Thus the dimension is the expected one, since lifting a full frame allows arbitrary first-order variation of its Gram matrix. More explicitly, use vectors dual to the independent frame to realize any symmetric change, dividing by two. The full stratum is smooth.
+
+Witt extension gives one orbit of full frames if \(r>t\), since there is an unused nondegenerate direction for a determinant correction. If \(r=t\), necessarily \(r=t=b=3\). The two families of maximal isotropic three-planes are described explicitly in \S3. In each family the special linear group is transitive on ordered bases over the algebraic closure. For instance the stabilizer of a line acts on the corresponding three-plane by \(B\mapsto(\det B)^{-1}B\) for \(B\in\GL_3\), which is surjective on geometric points.
+
+The expected codimension in the polynomial ring gives a complete intersection on each fibre, with no embedded components. Lower strata cannot be components, by (4), so generic smoothness along the full stratum gives reducedness. Over \(R\) the equations together with \(p\) have the expected height along the closed fibre. The regular-sequence criterion in the regular ambient ring gives a complete intersection there with \(p\) a nonzero divisor, and the generic fibre has already been treated. This gives flatness and, by the integral generic fibre, integrality. The total space is Cohen--Macaulay. Its height-one points over \(p\) are smooth over \(R\) since they occur at full frames. Serre's criterion proves normality.
+\end{proof}
+
+The chosen \(n\) is a full frame modulo \(p\) by primitivity. Denote its component by \(C_+\). Formula (3) has no pole at the generic point of \(C_+\). In fact the map \(G_R\to\cY,\ g\mapsto gn\) sends the generic point of the closed fibre to that generic point by the orbit calculation. Both local rings are discrete valuation rings with uniformizer \(p\). The pullback \(gF\) is regular, so (3) has nonnegative valuation there. In the one-component case \(f\) is now regular everywhere by normality. In the other case its only possible polar divisor is the second component \(C_-\).
+
+\section{The two families and their cubics}
+We recall the coordinates, as the constants at \(p=3\) matter. For an oriented four-space \(E\) over a field of odd characteristic, identify \(\bigwedge^2 E\) with skew maps \(E^*\to E\). Write \(x^\#\) for the complementary skew map \(E\to E^*\) given by the volume pairing. In an oriented basis \(e_0,\ldots,e_3\), the pairs
+\[
+                a_i=e_0\wedge e_i,\qquad b_i=e_j\wedge e_k
+                       \quad ((i,j,k)\ \text{cyclic})
+\]
+are interchanged under \(\#\), using the dual basis on the other side. Then \(x x^\#=-q(x)I\) and
+\[
+                       x y^\#+y x^\#=-(x,y)I .
+\]
+The formulas hold over \(R\) as well.
+
+A maximal totally isotropic plane of dimension three in \(\bigwedge^2 E\) has form \(\ell\wedge E\) for a line \(\ell\), or \(\bigwedge^2 D\) for a hyperplane \(D\). Indeed the two-planes associated with its decomposable nonzero elements meet pairwise. Two distinct ones share a line and span a three-space. If a third misses that line it must be in the three-space, and a plane outside the three-space could not intersect all three. Otherwise they all contain the line. These alternatives give the two types. The operation \(\#\) interchanges them with the corresponding types for \(E^*\).
+
+Define
+\[
+      C_E(x,y,z)=\tfrac12\bigl(x y^\# z+(x y^\# z)^{\trn}\bigr)
+                             \ \in E\otimes E .                    \tag{5}
+\]
+It is equivariant for \(\SL(E)\), symmetric in the output slots and alternating in the three inputs. Indeed swapping either adjacent pair makes the sum of the two unsymmetrized products a scalar times a skew matrix. Define \(C_{E^*}\) using the three complementary inputs.
+
+On a plane of the first type, write \(x_i=u\wedge v_i\) with \(\ell=\langle u\rangle\). Direct evaluation gives
+\[
+ \begin{split}
+ C_E(x_1,x_2,x_3)&=\det(u,v_1,v_2,v_3)\,u\otimes u,\\
+ C_{E^*}(x_1^\#,x_2^\#,x_3^\#)&=0 .
+ \end{split}                                                       \tag{6}
+\]
+It suffices to compute at \(u=e_0,\ v_i=e_i\), then alternate in the quotient and use equivariance. The second type gives the complementary formulas. We often leave the three \(\#\)'s implicit.
+
+\begin{lemma}\label{div}
+In the two-component case let
+\[
+               e=\min_{i,j}v_p((n_i,n_j))\ge1
+\]
+and choose \(E=V_R\) or \(V_R^*\) so that \(C_-\) is the common-line family in \(\bigwedge^2 E\). Then \(C_E(n)\) is divisible by \(p^e\) over \(R\).
+\end{lemma}
+\begin{proof}
+Use the opposite description, so \(n\) has a common line modulo \(p\) and the cubic under consideration is the one vanishing on that family. Lift a basis adapted to the line. Over \(R/p^e\) the span of the three vectors is a graph over the \(a_i\), with basis
+\[
+                          a_i+\sum_j B_{ij} b_j .
+\]
+The zero Gram matrix forces \(B\) skew with zero diagonal. Replacing \(e_0\) by \(e_0+\sum c_j e_j\) produces all such matrices, since the three coefficients give the three independent off-diagonal entries up to signs. Thus there is a common factor over \(R/p^e\), and (6), a polynomial identity, applies there.
+\end{proof}
+
+\section{Lifting polynomial invariants without factorials}
+All invariant theory on a closed fibre below uses the algebraic group over \(k=\F_p\), not only its finite group of rational points. For the proofs one can extend to \(\overline k\) and descend linear surjectivity, since kernels defining rational invariants commute with extension of scalars.
+
+Recall that a good filtration has induced (costandard) modules as successive quotients. We use the following standard facts \cite[II.4]{Jan}, \cite[\S2.2]{HM}. Tensor products of modules with good filtrations have good filtrations by the tensor product theorem of Donkin and Mathieu. Direct summands and extensions preserve the property. Such modules have vanishing higher rational group cohomology. We also use Kempf vanishing for dominant line bundles on flag varieties. We use these facts degree by degree or on direct sums, for which rational cohomology commutes with filtered unions by the usual cochain complex.
+
+In particular, if an equivariant resolution
+\[
+                    0\longrightarrow D_s\longrightarrow\cdots
+                     \longrightarrow D_0\longrightarrow D\longrightarrow0
+\]
+has acyclic \(D_i\) for invariants, then \(D_0^G\to D^G\) is onto. This follows by breaking it into short exact sequences starting at the left. The analogous assertion for global sections will also be used.
+
+\begin{lemma}\label{good}
+For \(G=\SL_4\) over \(k\), every exterior power and every symmetric power of \(V_k,V_k^*,W_k,W_k^*\) has a good filtration.
+\end{lemma}
+\begin{proof}
+For the two four-dimensional modules the assertion is the fundamental representations and the symmetric powers of the standard module or its dual. The volume pairing identifies \(W_k\) and its dual. Filter its symmetric algebra by powers of the invariant quadric \(q\). The homogeneous parts of the quotient by \(q\) are the spaces of sections of the Pl\"ucker powers on \(\mathrm{Gr}(2,4)\), hence induced modules. Indeed that Grassmannian is the quadric in \(\bP^5\) and the hypersurface sequence gives surjectivity of restriction.
+
+For exterior powers of \(W_k\) it remains by complementary duality to treat the second and third. The second is a summand of the tensor square since \(p\ne2\). The two maps (5) induce an isomorphism
+\[
+                   \bigwedge^3 W_k\ \simeq\
+                 \Sym^2 V_k\oplus\Sym^2 V_k^*.                     \tag{7}
+\]
+For instance (6) gives every pure square in the first component with zero second component, and conversely for the other family. Pure squares span in odd characteristic, and both sides have dimension twenty. This argument uses no alternation projector of degree three.
+\end{proof}
+
+\begin{lemma}\label{lift}
+The following two lifting assertions hold over \(k\).
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item Every regular equivariant \(M_k\)-valued map on \(\cY_k\) is the restriction of an equivariant polynomial on \(W_k^b\).
+\item An equivariant polynomial on copies of \(W_k,V_k,V_k^*\) with values in \(M_k\) is a sum of evaluations of multilinear equivariant maps, repeating each variable according to its degree. Those maps can be chosen as tensor expressions in identities, volumes and contractions, and hence lifted to \(R\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For the first assertion resolve the coordinate ring by the Koszul complex of (2), tensored with \(M_k\). The equations are invariant and form a regular sequence by Lemma~\ref{scheme}. All terms are acyclic by Lemma~\ref{good} and the tensor product theorem, giving surjectivity on invariants. Homogeneity of the equations is unnecessary.
+
+For the second assertion work in a multidegree. For a variable whose space of linear forms is \(B\), use the positive-degree strand of the ordinary Koszul complex
+\[
+   \cdots\longrightarrow\bigwedge^2 B\otimes\Sym^{d-2}B
+        \longrightarrow B\otimes\Sym^{d-1}B
+        \longrightarrow\Sym^d B\longrightarrow0 .
+\]
+Tensor with all the other factors and \(M_k\). Lemma~\ref{good} again gives surjectivity on invariants. Iterate to obtain a multilinear lift. This operation is a lift through multiplication and works also for \(d\ge p\).
+
+A \(W_k\) slot or its dual is a direct summand of a two-fold tensor of standard or dual slots, by alternating inclusion and half the projection. For tensors of just vectors and covectors apply the mixed first fundamental theorem for \(\SL_4\), for example \cite[Thm.~6.0.6(1)]{LS}. If necessary add extra variables and then set them to zero. In the multilinear part the generators are pairings and determinants of four vectors or four covectors. Minors of the pairing matrix expand into products of pairings. Reading the free output positions as dual test variables gives exactly the indicated tensor expressions. All are defined over \(R\), and coefficients can be lifted from \(k\).
+\end{proof}
+
+\begin{proposition}\label{regular}
+Theorem~\ref{algebra} holds for values of maps (3) regular on \(\cY\).
+\end{proposition}
+\begin{proof}
+Let \(B\subset M\) be the \(R\)-module of evaluations at \(n\) of regular equivariant maps on \(\cY\), and \(B_0\) the submodule of evaluations of the lifted ambient tensor expressions of Lemma~\ref{lift}. Each element of \(B_0\) is allowed since the \(n_i\) and \(n_i^\#\) are invariant in their two-slot realizations. For any regular map reduce it modulo \(p\), lift using both parts of that lemma, and subtract. The difference is divisible by \(p\) on the entire scheme by flatness and the description of the closed fibre. After division it is still regular and equivariant. Hence \(B=B_0+pB\). The module \(B\) is finite as a submodule of \(M\), so Nakayama's lemma gives equality \(B=B_0\). No degree bound on the full coordinate ring is needed.
+\end{proof}
+
+\newpage\section{The other component}
+Suppose \(b=3\) and all Gram entries are divisible by \(p\). In the notation of Lemma~\ref{div} let \(E\) describe the second component \(C_-\) by common lines. Suppose \(f\) in (3) has a pole of order \(a>0\) there, using the largest pole order of its coordinates. Then
+\[
+                        P=p^a f,\qquad m=\lceil a/e\rceil             \tag{8}
+\]
+gives a regular map \(P\) on \(\cY\), by normality and \S2. Its order along \(C_+\) is at least \(a\).
+
+\subsection{The order on the rank-two locus}
+Consider the total space \(Z\) of three copies of the rank-three bundle
+\[
+             U=\ell\otimes(E_k/\ell)\subset W_k\otimes\sO
+                      \quad\hbox{on }\bP(E_k).
+\]
+Here \(\ell=\sO(-1)\) is the tautological line and \(W_k\) is identified with \(\bigwedge^2 E_k\), using \(\#\) when necessary. This local notation for \(U\) denotes a bundle. Forgetting \(\ell\) maps \(Z\) onto \(C_-\). A tuple of rank at least two has a unique such line, the intersection of two distinct two-planes. On this open set the inverse is regular, by constant rank on each chart of two independent entries. Define
+\[
+                       D=x_1\wedge_U x_2\wedge_U x_3\in\det U .
+\]
+Its zero locus is the irreducible reduced fibrewise determinant divisor. The generic point has rank two.
+
+\begin{lemma}\label{order}
+The pullback of \(\overline P|_{C_-}\) to \(Z\), where the bar denotes reduction modulo \(p\), vanishes along \(D=0\) to order at least \(m\).
+\end{lemma}
+\begin{proof}
+Study the generic rank-two tuple, where \(d_1=x_1\) and \(d_2=x_2\) are independent. Write \(G_0\) for their prescribed Gram matrix and \(b_0\) for the two prescribed pairings with \(x_3\). Over the smooth base of the first two vectors one may, \'etale locally, choose isotropic duals \(f_j\) with
+\[
+                   (d_i,f_j)=\delta_{ij},\qquad (f_i,f_j)=0 .
+\]
+Indeed such duals exist on the residual null frame, and the equations for the duals are smooth there by independence of the four vectors and invertibility of two. The spanned rank-four summand is unimodular. Split its orthogonal complement as a hyperbolic plane after another \'etale localization.
+
+With a free two-column \(z\) one can thus write
+\[
+       x_3=\sum_i z_i d_i+\sum_i(b_0-G_0 z)_i f_i+w ,
+\]
+where \(w\) has hyperbolic coordinates \(X,Y\) with \(q(w)=XY\). The last equation is
+\[
+              XY=\tfrac12\left((n_3,n_3)-2z^t b_0+z^tG_0z\right)
+                         =p^e u.                                  \tag{9}
+\]
+After division by \(p^e\) the right side gives a nonzero polynomial modulo \(p\) in the two free entries of \(z\), by the definition of \(e\). Thus \(u\) is a unit at the generic boundary. The coefficient ring localized at the generic point of its closed fibre is a discrete valuation ring with uniformizer \(p\).
+
+Interchange \(X,Y\) if necessary so that \(C_+\) has \(X=0\) and \(C_-\) has \(Y=0\) in the closed fibre. Clear any denominator that is a unit at the boundary. Using (9), a coordinate of \(P\) then takes the form
+\[
+                  c_0+\sum_{i>0}c_i X^i+\sum_{j>0}d_j Y^j .
+\]
+At the generic point of \(C_+\), \(Y\) is a unit with transcendental residue over the residue coefficient field. Substitution of \(X=p^e u/Y\) gives distinct Laurent powers, so valuation at least \(a\) implies
+\[
+                 v_p(c_i)+ei\ge a\qquad(i\ge0).
+\]
+On \(C_-\) modulo \(p\), all terms of exponent \(i<m\) vanish. There \(X\) is a local parameter for the rank-two boundary. It differs from a local equation for \(D\) by a unit since the third vector has one free component transverse to the first two. This proves the order assertion, which can be checked \'etale locally.
+\end{proof}
+
+\subsection{Dividing the determinant}
+By the lemma, smoothness of \(Z\) and irreducibility of the divisor, the expression
+\[
+                            \overline P/D^m                         \tag{10}
+\]
+is a regular equivariant section with values in \((\det U^*)^m\otimes M_k\) on \(Z\). This means a polynomial along the three vector-bundle fibres. We need a lift of the section while retaining equivariance.
+
+\begin{lemma}\label{section}
+For \(m\ge1\) every section as in (10) is induced by an equivariant \(M_k\)-valued polynomial in three arbitrary \(W_k\) variables and one vector \(u\in E_k\), homogeneous of degree \(2m\) in \(u\). Here the vector supplies the homogeneous coordinate of the line in \(\bP(E_k)\).
+\end{lemma}
+\begin{proof}
+Put \(Q_0=E_k/\ell\) on \(\bP(E_k)\). Then \(U^*=\ell^*\otimes Q_0^*\) and \(\det U^*=\sO(2)\) using the fixed volume. In any three fibre degrees \(l_i\) the target before taking group invariants is the space of global sections of
+\[
+             (\det U^*)^m\otimes\bigotimes_{i=1}^3\Sym^{l_i}U^*
+                         \otimes M_k .                            \tag{11}
+\]
+We show that restriction from constant \(W_k^*\) in place of each \(U^*\) is onto on invariant sections, replacing one variable at a time.
+
+First, any tensor product of symmetric or exterior powers of \(U^*\), twisted by \((\det U^*)^d\), \(d\ge0\), has zero higher cohomology and a good filtration on its global sections. To see this, apply the good filtration theorem for the three-dimensional Levi group to the polynomial factors on \(Q_0^*\). The successive bundles have form
+\[
+          \sO(|\lambda|+2d)\otimes\mathbb S_\lambda Q_0^* ,
+                \qquad \lambda_1\ge\lambda_2\ge\lambda_3\ge0 ,
+\]
+where \(\mathbb S\) is the induced Schur functor. For clarity, the flag calculation uses subspaces starting with \(\ell\). Refine \(Q_0\) by a full flag and take the tensor product of the duals of the four successive lines to the powers
+\[
+                     (|\lambda|+2d,\lambda_1,\lambda_2,\lambda_3).
+\]
+The last three give the stated Schur bundle by relative Kempf vanishing. The whole weight is dominant, so Kempf vanishing on the full flag gives both assertions. This also works for the dual choice of \(E_k\), by the automorphism exchanging standard and dual representations.
+
+For one variable use the exact bundle sequence
+\[
+                        0\to U\to W_k^*\otimes\sO\to U^*\to0 ,
+\]
+since \(U\) is maximal isotropic. Resolve the corresponding symmetric power of \(U^*\) by the degree strand of its Koszul complex. Its terms are
+\[
+             \bigwedge^j U\otimes\Sym^{l_i-j}W_k^*,
+                              \quad 0\le j\le\min(3,l_i).
+\]
+Tensor with all the other factors in (11), some of which may still be constant. For \(j>0\) use
+\[
+                   \bigwedge^j U=\bigwedge^{3-j}U^*\otimes\det U .
+\]
+The twist exponent decreases from \(m\) to \(m-1\), still nonnegative. By the preceding flag calculation every term has vanishing higher cohomology, and after taking global sections the constant factors preserve good filtrations by Lemma~\ref{good} and the tensor product theorem. Thus global sections give an exact resolution, and taking invariants gives the required surjection. Each replacement starts with exponent \(m\) again, since each is a separate surjection.
+
+After lifting all three slots the base contributes
+\(H^0(\sO(2m))=\Sym^{2m} E_k^*\). This is the required polynomial in \(u\). A regular section is a finite sum of fibre multidegrees because the base is quasi-compact and the total space is a vector bundle.
+\end{proof}
+
+\newpage\section{Removing the pole}
+\begin{proof}[Proof of Theorem~\ref{algebra}]
+If the map is regular we have Proposition~\ref{regular}. Otherwise apply Lemma~\ref{section} and the multilinear lifting of Lemma~\ref{lift} to (10). In each lifted expression separate the \(2m\) occurrences of \(u\) into \(m\) pairs. Replace each pair, in its two labelled positions, by the tensor \(C_E(x_1,x_2,x_3)\). This gives an equivariant polynomial \(L\) over \(R\) on unrestricted triples. It may be inhomogeneous in the original three variables.
+
+On \(C_-\), the replacement multiplies (10) by \(D^m\). Indeed, for \(x_i=u\wedge v_i\) the trivialization
+\(\det U=\ell^{\otimes2}\) sends \(D\) to \(\det(u,v_1,v_2,v_3)u^{\otimes2}\), exactly (6). On \(C_+\) every term of \(L\) vanishes modulo \(p\), since \(m\ge1\). The map \(P\) also vanishes there. The special fibre is reduced, so \(P-L\) is divisible by \(p\) on the entire scheme \(\cY\).
+
+At \(n\), Lemma~\ref{div} shows that \(C_E(n)/p^e\) is an integral two-slot input fixed by \(H\). Each term of \(L(n)/p^a\) is an allowed construction since the remaining multiplier is \(p^{em-a}\) with \(em\ge a\). In particular
+\[
+                         f'=f-L/p^a
+\]
+is equivariant on the generic fibre with integral value at \(n\), and \(p^{a-1} f'\) is regular on \(\cY\). The induction on \(a\) terminates and proves the theorem.
+\end{proof}
+
+The factor \(p^e\) here cannot always be omitted from this method. For example in graph coordinates \(n_i=a_i+\sum M_{ij}b_j\), the lower three-by-three block of twice the vanishing-family cubic in the dual coordinates is \(M+M^{\trn}\), by direct multiplication. Taking \(M\) divisible by \(p^e\) with \(M+M^{\trn}\) of exact content \(p^e\) gives precisely that valuation. This describes the polynomial input, without asserting minimality among geometric generators.
+
+\Lead{Example with an actual pole}
+Let \(t=p^e\), and take \(M=\diag(t,-t,-t)\) in these coordinates. The initial frame is primitive and nondegenerate with Gram matrix \(2M\). At this frame (5) gives
+\[
+           C_{V^*}(n)=\diag(t^3,t,-t,-t).
+\]
+For any \(s\ge1\), the equivariant map \(C_{V^*}(x)^{\otimes s}/t^s\) has integral value at \(n\), yet it has a pole of order \(es\) at the generic point of \(C_-\), since the numerator is generically nonzero there modulo \(p\). The reduced numerator on \(Z\) vanishes along the rank-two divisor to exactly order \(s\), by (6). Thus the bound \(m=\lceil a/e\rceil\) is attained in arbitrarily high tensor degrees. The expression at \(n\) uses just \(s\) copies of an integral two-slot input.
+
+\newpage\section{Algebraic cycles on the powers}
+We now use the abelian surface \(A\) of \S1. Put \(B=\widehat A\) and let \(P\in H^1(A,\Z)\otimes H^1(B,\Z)\) be the class of the normalized Poincar\'e bundle on \(A\times B\).
+
+\begin{lemma}\label{fourier}
+The divided class \(P^3/3!\) is algebraic over \(\Rhalf\). It induces an integral isomorphism in cohomology from \(H^1(B)\) to \(H^3(A)\), up to the Tate twist.
+\end{lemma}
+\begin{proof}
+We recall the factor two supplied by Beauville's Prym theorems \cite{Bea}, as used in \cite[Thm.~B and \S4]{Hex}. Every principally polarized complex fourfold \((J,\theta)\) admits a cycle of curve dimension representing
+\[
+                            2\,\theta^3/3! .
+\]
+Indeed one can use a homomorphism from \(J\) to a product of Jacobians pulling the product polarization back to \(2\theta\). This is the normalization in \cite[Prop.~2.2, Thms.~5.4 and 6.5(i)]{Bea} for the generalized Prym, using the Jacobians of the components of the normalization. For a product of Jacobians itself the doubled Abel curves suffice. In the former case push the Abel curves by the transpose homomorphism under the principal polarizations. On first homology their sum is the inverse symplectic tensor for the product. Its image is twice the inverse symplectic tensor on \(J\), by the pullback identity. This is the indicated class by the Poincar\'e formula.
+
+An ample divisor class \(D\) on any abelian fourfold is the pullback of a principal class under an isogeny, by quotienting by a maximal isotropic subgroup of the polarization kernel \cite[\S23]{Mum}. Thus \(2D^3/3!\) is integrally algebraic. For an arbitrary divisor \(D\) choose an ample \(H\) and use the same assertion for \(D+tH\) at all sufficiently large integers \(t\). The fourth finite difference of the cubic vanishes. Descending one integer at a time gives the assertion at \(t=0\) with integral coefficients. Apply this to \(P\) and invert two.
+
+In dual integral bases \(P\) is a sum of four cross terms, one for each pair of dual letters. In the divided cube each three-element subset occurs with coefficient \(1\) up to sign. Pairing the three letters from \(B\) with one further letter of \(H^1(B)\) therefore gives the complementary three-letter basis on \(A\), up to signs.
+\end{proof}
+
+\subsection{The inputs}
+The identity tensor in \(V\otimes V^*\) is algebraic over \(\Rhalf\) by composing \(P\) with the divided cube and integrating over \(B\). The same calculation as in the lemma gives the identity up to a global sign. Equivalently this is one of the middle K\"unneth components of the diagonal. Its transpose supplies the other odd projector. Subtracting these two and the two endpoint projectors from the diagonal gives the degree-two projector as well. This use of the Poincar\'e kernel is consistent with the integral Fourier calculations of \cite{BdGF}.
+
+Every invariant in \(V^{\otimes2}\) over \(R\) is a Hodge class of type \((1,1)\) on \(A^2\) after clearing denominators prime to \(p\), hence algebraic by Lefschetz. For \((V^*)^{\otimes2}\) take the inverse images on \(H^1(B)^{\otimes2}\) under the two isomorphisms of Lemma~\ref{fourier}. They are again integral at \(p\) and of type \((1,1)\). Represent them by divisors and apply the two divided cubes. This realizes, in particular, the divided cubic input in the proof of Theorem~\ref{algebra}.
+
+For the alternating four-vector tensor take the component of the pullback of the origin by addition \(A^4\to A\) in degrees \((1,1,1,1)\). Every permutation occurs once by exterior expansion. For the dual volume take the small diagonal in \(A^4\) in degrees \((3,3,3,3)\). Pairing with one first-degree letter per position evaluates their product on \(A\), the determinant, again with a global sign depending only on conventions. Both components are algebraic over \(R\) by the projectors above.
+
+Tensor products and permutations are realized by exterior products and factor permutations, with the usual Koszul signs. A contraction is restriction to the diagonal in the two slots and integration over that factor. Exterior projection is restriction to the diagonal of two degree-one slots. Thus every operation used is geometric.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Apply the K\"unneth decomposition to \(A^i\). The zero and fourth degrees require only units and points. Embed each degree-two slot in two copies of \(V\) by \(x\wedge y\mapsto x\otimes y-y\otimes x\). The retraction is half the exterior projection. All other slots are \(V,V^*\) up to twists. These are integral Hodge operations over \(R\). The embedded Hodge tensor is invariant under \(H\) by \S1. Apply Theorem~\ref{algebra} and the constructions just given, then the retractions. This proves algebraicity at every odd prime on any power of \(A\).
+
+Blow up the sixteen two-torsion points of \(A\). The resulting surface maps to \(S\) with degree two. Pullback followed by pushforward multiplies by two and the blowup adds algebraic exceptional summands. Therefore any number of copies of \(S\) can be included in the product over \(\Rhalf\), using the blowup formula for each factor.
+
+Finally, for an \(X\) as in the statement, average the identity and the symplectic involution in degree two. The complementary summand has type \((1,1)\), hence consists of divisor classes. It splits through algebraic Tate classes over \(\Rhalf\), since the averaging projector is self-adjoint and the summands have perfect pairings. On the invariant summand, push to \(S\) by the quotient graph and pull back by its transpose. Their composition acts as twice the identity. Indeed over the free locus it is the sum of the graphs of the two group elements, and the discrepancy supported over the finitely many fixed points in either position acts trivially in degree two. Use the algebraic middle projector on \(X\) and points and units for the other degrees.
+
+These splittings may be applied to all factors independently. Combining the local conclusions is legitimate because the cycle classes in each degree form a subgroup of a finite free abelian group. This proves the theorem.
+\end{proof}
+
+\newpage\begin{proof}[Proof of Corollary~\ref{k3}]
+Morrison's characterization \cite[Thm.~6.3]{Mor}, also \cite[Thm.~7]{Ku}, gives a Shioda--Inose structure from the primitive embedding. Thus an \(A\) as in Theorem~\ref{main} exists with rationally Hodge-isomorphic transcendental space. In rank three the endomorphism hypothesis is automatic. Any even lattice of rank three embeds primitively in \(U^3\). Given its Gram matrix \(G_0\), choose an integral triangular \(B\) with \(B+B^{\trn}=G_0\), possible by evenness, and send the \(i\)-th basis vector to \(e_i+\sum B_{ij} f_j\) in a hyperbolic basis.
+\end{proof}
+
+\section{Checks and scope}
+The companion file \texttt{checks/odd\_frames.py} tests the following steps.
+\begin{itemize}
+\setlength{\itemsep}{3pt}
+\item For twice the cubics of (5), with the upper triangular entries as coordinates on symmetric matrices, the joint map in (7) has absolute determinant \(16\,384=2^{14}\). The two identities in (6) and their duals are expanded as polynomials over \(\Z\) in the sixteen entries of \(u,v_1,v_2,v_3\).
+\item The lower-block calculation in \S6 is checked over a polynomial ring with nine variables. Both families are also tested on \(1\,800\) frames with powers of \(3,5,7,11,31\) and skew changes of basis.
+\item The exponent in (9) is tested in \(864\) numerical cases. A separate exterior-algebra calculation on twelve letters verifies the Poincar\'e contraction up to sign.
+\end{itemize}
+
+These checks concern identities and valuations only. They do not certify extension of functions, invariant lifting or the algebraic geometry. Related work on the alternating part of the Kummer problem over \(\Rhalf\) includes \cite{R169}. Our argument concerns unrestricted tensor powers, including mixed odd cohomological degrees on the abelian side. It does not deal with a possible obstruction at two. Companion Note VIII gives separate arguments for certain K3 families at that prime.
+
+\newpage\begingroup\small
+\begin{thebibliography}{99}
+\raggedright\setlength{\itemsep}{4pt}
+\bibitem{Bea} A. Beauville, \emph{Prym varieties and the Schottky problem}, Invent. Math. 41 (1977), 149--196. \href{https://math.univ-cotedazur.fr/u/beauvill/pubs/pv.pdf}{Author's copy}.
+\bibitem{BdGF} T. Beckmann and O. de Gaay Fortman, \emph{Integral Fourier transforms and the integral Hodge conjecture for one-cycles on abelian varieties}, Compos. Math. 159 (2023), 1188--1213. \arx{2202.05230}.
+\bibitem{HM} C. Hague and G. McNinch, \emph{Some good-filtration subgroups of simple algebraic groups}, J. Pure Appl. Algebra 217 (2013). \arx{1205.1719}.
+\bibitem{Jan} J. C. Jantzen, \emph{Representations of Algebraic Groups}, second edition, Mathematical Surveys and Monographs 107, AMS, 2003, Part II, \S4.
+\bibitem{Ku} A. Kumar, \emph{K3 surfaces associated with curves of genus two}. \arx{math/0701669}.
+\bibitem{LS} V. Lakshmibai and P. Shukla, \emph{Standard monomial bases and geometric consequences for certain rings of invariants}. \arx{math/0506088}.
+\bibitem{Mor} D. R. Morrison, \emph{On K3 surfaces with large Picard number}, Invent. Math. 75 (1984), 105--121. \href{https://doi.org/10.1007/BF01403093}{DOI 10.1007/BF01403093}.
+\bibitem{Mum} D. Mumford, \emph{Abelian Varieties}, Oxford University Press, 1970, \S23.
+\bibitem{Z} Yu. G. Zarhin, \emph{Hodge groups of K3 surfaces}, J. reine angew. Math. 341 (1983), 193--220.
+\bibitem{R169} \texttt{cm\_symmetry\_scout}, \emph{Alternating Hodge tensors over \(\Z[1/2]\) and an integral Kummer curve through Fermat}, \rst{169}, 2026. Research draft.
+\bibitem{Hex} \emph{A complex abelian variety is a direct summand of a product of Jacobians exactly when its first K\"unneth projector is integrally algebraic}, \href{https://hexagonmath.org/pdf/2611.01067v5}{Hexagon 2611.01067v5}, 9 December 2026. AI-generated preprint. We use the Prym observation and include its derivation.
+\end{thebibliography}
+\endgroup
+\end{document}

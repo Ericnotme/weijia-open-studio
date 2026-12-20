@@ -1,0 +1,404 @@
+\input{layout.tex}
+\newcommand{\RunningTitle}{IX \quad Products of elliptic curves}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\vP}{\mathrm v}
+\newcommand{\cod}{\operatorname{codim}}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\ZZp}{\mathbb Z_p}
+\newcommand{\QQp}{\mathbb Q_p}
+\newcommand{\cat}{\operatorname{Cat}}
+\newcommand{\sat}{\operatorname{sat}}
+\newcommand{\red}{\mathcal T}
+\newcommand{\blue}{\mathcal B}
+\newcommand{\bP}{\mathbb P}
+\hypersetup{pdftitle={Integral Hodge classes on products of up to nine elliptic curves}}
+\begin{document}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\Front{Note IX \quad The eight degree-one factors}{Integral Hodge classes on products of up to nine elliptic curves}
+
+\Lead{Abstract}
+The first case addressed here is the multilinear part in degree eight on a product of eight mutually isogenous non-CM elliptic curves. We give a local construction at every prime and for arbitrary configurations of the eight rank-two cohomology lattices. The main step is to hold five inputs fixed and construct eight independent restrictions to the other three. The six-dimensional kernel consists of individual determinant functionals. A separate lattice construction handles repeated positions. We include the small residue field argument at two.
+
+\section{Results}
+All products are over \(\C\). By an integral cycle we mean an integral linear combination of algebraic cycles, allowing negative coefficients. We write \(\IHC\) for surjectivity of the integral cycle class map onto integral Hodge classes in every codimension.
+
+\begin{theorem}\label{nine}
+Every product of at most nine elliptic curves satisfies \(\IHC\). On an arbitrary product of \(n\) elliptic curves, every integral Hodge class in codimension \(c\) with \(\min(c,n-c)\le4\) is integrally algebraic.
+\end{theorem}
+
+The conclusion for arbitrary products in low codimension is obtained by counting the degree-one factors in each K\"unneth summand. In particular the ninth factor in the first statement does not require an analysis of a ninth multilinear invariant.
+
+\begin{theorem}\label{mixed}
+More generally, consider any product of elliptic curves and fix a K\"unneth multidegree. Suppose that in each non-CM isogeny class at most eight factors have degree one. Then every integral Hodge class in this summand is integrally algebraic. There is no restriction on the number of CM factors.
+\end{theorem}
+
+\Lead{Previous results}
+We use Imai's calculation of Hodge groups \cite{Imai}. Integral results include the one-cycle theorem for products of Jacobians \cite{BdGF}, the matching bases of Liu \cite{Liu}, and the theorem and four-factor example of \cite{R136}. In that example, products of divisors miss index three. The contribution here concerns integral algebraicity, since rational algebraicity follows from classical invariant theory.
+
+The closest sources are the research posts and preprint of \texttt{whitelok}. The argument of \cite{W117} covers seven non-CM curves, certain arbitrary powers, and the role of the local lattice tree. The preprint \cite{W215} gives an eight-slot result for sufficiently extended ends, bounded configurations at two and three, and further families. The depth criteria in \cite{W121} use the valuation of Veronese determinants and the method of independent formal parameters. We draw on these constructions. We give the determinant normalization argument in \S2 using an elementary shortest-path proof, in place of invoking valuated matroid intersection as in \cite[\S2]{W215}.
+
+\Lead{What is added}
+We minimize the valuation jointly on all eight labels, then prove that \emph{any specified red label} can be deleted along with a suitable blue partner while retaining optimality. This gives eight restrictions at the original lengths. The kernel of restriction can be handled directly, without first requiring seven independent quadratic terms on the entire configuration. We treat the obstruction to choosing actual fixed directions at small primes, including the case of three labels at one vertex.
+
+\subsection{Reduction to one isogeny class}
+The point and unit projectors and their complement on an elliptic curve are integral algebraic. It suffices to treat one block at a time and to discard positions of degree zero or two. By \cite{Imai} the rational Hodge group is the product over the distinct isogeny classes. The rational invariants factor, and so do their integral lattices because each invariant intersection is a direct summand of its underlying free abelian group. The CM classes are covered by the mixed-order argument of Note VIII, Theorem 1 \cite{VIII}.
+
+For one non-CM class the group on first cohomology is the diagonal \(\SL_2\) after identification by isogenies. Only an even number of slots contributes. Write the number as \(2m\). Identify the tensor with a multilinear functional by testing against first cohomology in all slots and integrating. The product pairing is unimodular. The space \(H\) of rational invariant functionals has dimension
+\[
+           \cat_m=\binom{2m}m-\binom{2m}{m-1}
+                        =1,2,5,14\quad(m=1,2,3,4).
+\]
+The formula follows by subtracting the weight-two multiplicity from the weight-zero multiplicity. Products of brackets over perfect matchings span it by the first fundamental theorem \cite{DP}. Use \([x,y]=\det(x,y)\).
+
+At a prime \(p\) put \(K=\QQp,\ R=\ZZp\), with valuation \(\vP(p)=1\). In the rest of the proof \(H\) denotes the space over \(K\). The first cohomology lattices \(L_i\) are in a common two-space \(V\) over \(K\). We must span
+\[
+                H_R=H\cap\bigotimes_{i=1}^{2m} L_i^*
+\]
+by the \(R\)-span of the integral algebraic classes. Call such elements \emph{represented}. The \(R\)-span is a closed lattice in its linear span and is taken separately at each prime. Equality everywhere implies integral equality by finite generation. On completion, intersection with the rational Hodge space gives precisely the indicated lattice, by saturation.
+
+\section{Determinants as cycles}
+For columns \(u_i\in K^m\) set
+\[
+             D_u(x_1,\ldots,x_{2m})
+                   =\det(u_1\otimes x_1,\ldots,u_{2m}\otimes x_{2m})
+                                                                    \tag{1}
+\]
+in fixed volume coordinates on \(K^m\otimes V\). This is an element of \(H\). We will often use an integral scalar normalization of a determinant that was initially written over \(K\).
+
+\begin{lemma}\label{geo}
+Every integral multiple in the sense \(\lambda D_u\in H_R,\ \lambda\in K\), is represented. This also applies to a product of such determinants on disjoint even blocks.
+\end{lemma}
+\begin{proof}
+For a nonzero determinant it suffices to represent its primitive normalization, obtained by dividing by the content of its coordinates in the dual lattice. The case of several blocks is also a single determinant by direct sum of the coefficient spaces.
+
+First take a common elliptic curve \(E_0\) and isogenies \(\phi_i:E_0\to E_i\). Identify the lattices by the pullbacks. For integral coefficient columns the map \(E_0^m\to\prod E_i\) which in position \(i\) uses the linear combination \(u_i\) followed by \(\phi_i\) has image of dimension \(m\). Indeed a nonzero determinant gives full rank on first cohomology. The proper pushforward has multilinear functional (1), up to a global sign, by exterior product. Passing to the reduced image divides this by the degree onto the image. The valuation of that degree is the least valuation of \emph{all} maximal minors of the pullback matrix. Restriction to the abelian subvariety is onto on integral first cohomology because its homology lattice is primitive. The remaining map is an isogeny and its lattice index equals its degree.
+
+The pullback matrix has two columns per target. A transversal selects one from each pair. Take a transversal basis of least determinant valuation among transversals and express the remaining columns in it as a square matrix \(B\), keeping the paired indices. All principal minors of \(B\) are integral, by the transversal minimality.
+
+There exist integer prices \(w_i\) such that
+\[
+                    \vP(B_{ij})+w_j-w_i\ge0                         \tag{2}
+\]
+for every nonzero entry. For a proof, draw edges \(j\to i\) of weight \(\vP(B_{ij})\). If there is a negative cycle, let \(\mu<0\) be the minimum mean weight of a directed cycle. Subtract \(\mu\) from every edge. There are no negative cycles now, so shortest-path distances from an added zero source give potentials making every adjusted cost nonnegative. Some directed cycle consists of zero adjusted costs. Choose a shortest such cycle. It has no additional zero-cost chord on its vertex set, including a loop on a longer cycle. Thus in the corresponding principal minor only the cycle permutation has all adjusted costs zero. The potentials cancel and all permutations have the same shift by \(\mu\) times the size. A unique term of strictly negative least valuation contradicts integrality.
+
+With no negative cycle in the original graph, integer shortest-path distances give (2). Add a common constant so they are nonnegative. Multiplying the \(i\)-th target map by \(p^{w_i}\) scales both its columns, so in the new transversal basis the remaining matrix is integral. The minimum over all minors now equals the transversal minimum. The reduced image therefore gives the primitive normalization up to a unit. All its transversal coordinates changed by the same factor before normalization.
+
+Finally, arbitrary \(p\)-adic columns can be approximated by integral ones after scalar rescaling. Nonzero content and the primitive reduction modulo any fixed power of \(p\) can be preserved by a sufficiently close approximation. Use the closedness of the represented submodule. Changing the initial rational or local coordinates, or scaling each lattice within its homothety class, changes the functional in this argument only by an overall scalar after identifying input bases, and hence changes the primitive normalization only by a unit.
+\end{proof}
+
+\Lead{A warning about the lemma}
+The normalization applies to one determinant. In general one cannot add two determinants and divide the sum by its content using this proof. The fact that an entire kernel below consists of single determinants will be important.
+
+\section{An optimal colouring and its restrictions}
+We use the tree of homothety classes of rank-two \(R\)-lattices. Adjacent classes have representatives one contained in the other with index \(p\). At a vertex the \(p+1\) possible directions correspond to the lines in its reduction. A label is a position in our tuple. Several labels may be at the same vertex.
+
+Choose a root with lattice \(R^2\). Put the lattice at each label \(i\) in the form
+\[
+                 L_i=R v_i+R p^{r_i}w_i,
+      \qquad (v_i,w_i)\text{ a basis of } R^2.
+\]
+Here \(r_i\) is the depth. For distinct labels \(i,j\) let \(d_{ij}\) be the length of the common initial part of their paths from the root. These descriptions follow directly from elementary divisors. At depth \(r>0\) the primitive generator determines a projective line modulo \(p^r\), and taking its reductions gives all the ancestors. Two such paths agree for \(\min(r_i,r_j,\vP[v_i,v_j])\) steps. A primitive generator at a vertex can be pointed in any outgoing direction away from the root by adding a multiple of \(p^{r_i}w_i\). At the root all directions are possible.
+
+We may temporarily work in a valued extension with infinite residue field. Give each label an independent indeterminate \(Z_i\) with the Gauss valuation, and replace \(v_i\) by \(v_i+p^{r_i}Z_iw_i\). Then
+\[
+            \vP[v_i,v_j]=d_{ij}\qquad(i\ne j).                      \tag{3}
+\]
+Indeed if the common part ends at the shallower label, the coefficient of its indeterminate already has the required valuation when the original bracket has higher valuation. We will also use (3) with some generators chosen over \(R\). The numbers \(d_{ij}\) have the four-point property. Among
+\[
+       d_{ai}+d_{bj},\quad d_{bi}+d_{aj},\quad d_{ab}+d_{ij}
+\]
+the least is attained at least twice. This follows from (3) and the bracket identity for four vectors.
+
+\subsection{The cost of a colouring}
+For a block of \(2k\) labels take \(k-1\) red labels \(T\) and \(k+1\) blue labels \(B\). For any subset \(S\) of the block, including sets of size \(k\), write
+\[
+   C(S)=\sum_{i\in S}r_i+
+       \sum_{\{i,j\}\subset S}d_{ij}
+        +\sum_{\{i,j\}\subset S^c}d_{ij}.                           \tag{4}
+\]
+Minimize \(C(T)\) among the colourings of the prescribed sizes. The minimizers are independent of the root. In fact \(2d_{ij}=r_i+r_j-\operatorname{dist}(i,j)\), and the total coefficient of \(r_i\) in (4) after substitution is \(k/2\) in either colour.
+
+Write
+\[
+    L(x)=r_x+\sum_{h\in T,\ h\ne x}d_{xh}
+                  -\sum_{h\in B,\ h\ne x}d_{xh}.
+\]
+Here \(L(x)\) is a number, distinct from the lattice \(L_x\). For \(a\in T,\ b\in B\), swapping them changes the cost by
+\[
+                    \Delta_{ab}=L(b)-L(a)-2d_{ab}.                   \tag{5}
+\]
+In particular, if the root is a blue label \(b\), then \(L(a)\le0\) for each red \(a\) in a minimizing colouring. Along the path to that red label, \(L(a)\) is the sum over edges of the number of red labels beyond the edge minus the number of blue labels beyond it, counting \(a\) itself.
+
+\begin{lemma}\label{ex}
+A colouring minimizes (4) if and only if all the changes (5) are nonnegative.
+\end{lemma}
+\begin{proof}
+Up to a constant, (4) equals
+\[
+        \sum_{i\in T}\Big(r_i-\sum_{j\ne i}d_{ij}\Big)
+                              +2\sum_{\{i,j\}\subset T}d_{ij}.
+\]
+For \(k>1\) this is twice the valuation of a maximal minor. Take columns
+\(\nu_{k-2}(v_i)\), where \(\nu_s(a,b)=(a^s,a^{s-1}b,\ldots,b^s)^{\mathrm t}\), and scale column \(i\) by an element of valuation \((r_i-\sum_{j\ne i}d_{ij})/2\). We can adjoin a square root of \(p\). Use (3) and the homogeneous Vandermonde identity. If no single exchange decreases the valuation, every other column has integral coordinates in the chosen basis, by Cramer's rule. All minors then have valuation at least as large. For \(k=1\) the colouring is forced.
+\end{proof}
+
+\begin{lemma}[Nested deletion]\label{nested}
+Suppose \(T\) minimizes (4). For any \(i\in T\), choose \(j\in B\) minimizing \(L(j)-2d_{ij}\). Delete \(i,j\). The inherited colouring on the smaller block is minimizing.
+\end{lemma}
+\begin{proof}
+The new value of \(L(x)\) for a remaining label is \(L(x)-d_{xi}+d_{xj}\). Thus the change in \(\Delta_{ab}\) for a remaining red \(a\) and blue \(b\) is
+\[
+                   D=d_{ai}+d_{bj}-d_{bi}-d_{aj}.
+\]
+If \(D\ge0\) there is nothing to prove. Otherwise the four-point property gives \(d_{ai}+d_{bj}=d_{ab}+d_{ij}\). The choice of \(j\) and the old inequality \(\Delta_{aj}\ge0\) yield
+\[
+ \Delta_{ab}\ \ge\ 2(d_{bi}-d_{ij})+2d_{aj}-2d_{ab}=-2D.
+\]
+In both cases the new exchange cost is nonnegative. Apply Lemma~\ref{ex}.
+\end{proof}
+
+\section{The image of a restriction map}
+Return to \(2m\) labels. Take a minimizing colouring with red set \(\red\) and blue set \(\blue\). Suppose we have chosen actual generators \(v_b\) over \(R\) on \(\blue\) so that (3) holds, using formal generators for \(\red\). In the next section we address the existence of these choices. Consider the restriction
+\[
+      \rho:H_R\longrightarrow \bigotimes_{i\in\red}L_i^*,
+      \qquad f\longmapsto f\big|_{x_b=v_b\ (b\in\blue)} .           \tag{6}
+\]
+
+\begin{proposition}\label{rho}
+Under this hypothesis the represented elements map onto the target of (6), of rank \(2^{m-1}\). The statement holds for arbitrary \(m\).
+\end{proposition}
+\begin{proof}
+For \(J\subseteq\red\), use Lemma~\ref{nested} until the surviving red set is \(J\). Record the deleted red-blue pairs. On the surviving block of size \(2k\), where \(k=1+|J|\), take (1) with columns \(\nu_{k-1}(v_i)\). On each deleted pair take the bracket, the case \(k=1\) of the determinant construction. Each block now has a minimizing colouring with the prescribed counts. In particular in each deleted pair the minimizing set of size zero is empty.
+
+We compute the content on one block over the Gauss extension. A common change of basis with unit determinant up to a unit factor, followed by rescaling by units, puts all the generators in the form \(v_i=(1,t_i)\). Such a chart exists over the infinite residue field. We can use \(p^{r_i}(0,1)\) as the second lattice generator. The transformations on the coefficient columns are also invertible over the valuation ring, by the action on homogeneous monomials. Evaluate on
+\[
+               x_i=(1,t_i+e_i),\qquad e_i=p^{r_i}z_i .
+\]
+The coefficients in the squarefree variables \(z_i\) are the coordinates of the functional in these bases. After transposing, each row is
+\[
+        (1,t_i,\ldots,t_i^{k-1},\
+            t_i+e_i,(t_i+e_i)t_i,\ldots,(t_i+e_i)t_i^{k-1}).
+\]
+Subtract columns of the first group from the first \(k-1\) columns of the second. This leaves \(e_i,e_it_i,\ldots,e_it_i^{k-2}\) and the final column \(t_i^k+e_it_i^{k-1}\). For \(k=1\) the list before the final column is empty. A coefficient with support \(S\) can occur only in degrees \(k-1\) and \(k\). In each such case its valuation is exactly \(C(S)\), by the two Vandermonde determinants on \(S\) and its complement.
+
+For \(|S|=k\) we can remove an \(i\in S\) without increasing \(C\). Choose a path down the tree whose traversed edges have at least as many labels of \(S\) as of \(S^c\) beyond them. At any visited vertex with no local \(S\)-label, some nonempty child branch still has this property. Stop at a local \(i\in S\). Then
+\[
+         r_i+\sum_{j\in S\smallsetminus\{i\}}d_{ij}
+                        -\sum_{j\notin S}d_{ij}\ge0
+\]
+by summing along that path. The left side equals \(C(S)-C(S\smallsetminus\{i\})\).
+
+Consequently the minimum valuation is the cost of the inherited minimizing colouring on each block. Divide each block by \(p\) to this power. The product is integral. In (6) set \(z_b=0\) at every blue label. In the surviving block we get a unit times exactly \(\prod_{i\in J} z_i\), as only \(|J|=k-1\) variables remain there. Each deleted pair contributes a polynomial in its own red variable with unit constant term. The resulting \(2^{m-1}\) restrictions have an invertible triangular coefficient matrix ordered by degree and then by subset.
+
+
+It remains to descend the spanning assertion. Use the original bases of the input lattices throughout this descent. Before making the common change of coordinates for the computation, our normalized product is a polynomial in the independent \(Z_i\) for the red labels. Gauss integrality gives integrality of every coefficient as a functional in the original input bases. Each coefficient is itself a scalar times one product of determinants. Indeed each \(Z_i\) occurs only in the coefficient column of its own slot, with that slot's input vector still free. By multilinearity we simply choose a coefficient in that column. Lemma~\ref{geo} applies. All blue generators in (6) are actual vectors, so these coefficients have represented restrictions over \(R\). After extension they span by the triangular matrix, since the changes of the red input bases and the blue unit scalings are invertible. If their reductions did not span over \(\F_p\), they could not span after residue field extension. This proves the assertion over \(R\).
+\end{proof}
+
+\subsection{The kernel for at most eight labels}
+\begin{proposition}\label{kernel}
+Under the hypotheses of Proposition~\ref{rho}, for \(m\le4\) every element of \(H_R\) is represented.
+\end{proposition}
+\begin{proof}
+It remains to cover the kernel of (6). Over \(K\) its dimension is \(\cat_m-2^{m-1}\), hence zero for \(m=1,2\), one for \(m=3\), and six for \(m=4\).
+
+For four labels \(b\) with pairwise distinct projective generators \(v_b\), write \(F_4\) for the determinant with coefficient columns \(v_b\) in dimension two. It vanishes when the four inputs are set to these vectors, as the \(v_b\otimes v_b\) span a space of dimension at most three. It is nonzero, by evaluating on two copies of each of two independent vectors, using (3). For \(m=3\) take \(F_4\) on the four blue labels times the bracket of the two red inputs. Lemma~\ref{geo} gives the whole integral kernel.
+
+For \(m=4\) denote the three red inputs by \(x,y,z\). Take five coefficient columns \((q_b,0)\), \(q_b=\nu_2(v_b)\), on the blue slots and use
+\[
+                       (u,1),\quad(w,1),\quad(0,1)
+\]
+in \(K^3\oplus K\) on the three red slots, for \(u,w\in K^3\). At the five fixed inputs the blue columns have rank at most four, since \(q_b\otimes v_b\) has entries among the four cubic monomials. Thus the determinant is in the kernel.
+
+For the dependence on \(u,w\), let \(F_u(x)\) be the six-column determinant formed by the five columns \(q_b\otimes x_b\) with their inputs still variable and the column \(u\otimes x\). Expansion in the last two rows gives, up to signs fixed by the order,
+\[
+                          [y,z]F_u(x)-[x,z]F_w(y).
+\]
+The map \(u\mapsto F_u\) is injective. Set \(x\) and any two blue inputs equal to one basis vector, and all other blue inputs to the other. The evaluation is, up to sign, \(\det(u,q_i,q_j)\) times the nonzero determinant on the complementary three, using (3). Those pair tests separate \(u\), since any three \(q_b\) form a basis. Setting \(x=z\) and then \(y=z\) separates the two summands in the expansion. Hence this is a six-dimensional linear space \emph{of single determinants}. It is the entire rational kernel over \(K\). Every integral member is represented by Lemma~\ref{geo}, without needing separate integral bases for the two summands.
+\end{proof}
+
+\section{Choosing the fixed generators at small primes}
+At a vertex \(v\) let \(b_v,r_v\) denote the numbers of blue and red labels there, using subscripts on vertices here for local counts. Let \(k_v\) be the number of incident directions containing blue labels off \(v\).
+
+\begin{lemma}\label{choice}
+If \(b_v+k_v\le p+1\) at every vertex with \(b_v>0\), the generators required by (6) exist.
+\end{lemma}
+\begin{proof}
+Every direction there containing any labels also contains blue labels. Otherwise root the tree at \(v\) and choose a red label \(a\) in the red-only branch. Then \(L(a)>0\), contradicting (5) for a blue label at the root. Assign to the blue labels at each \(v\) distinct unused directions. Choose the original root to be a blue position. At any other blue position the direction back to this root is occupied, so the assigned directions can be realized by continuing paths with primitive generators. This gives (3) for all the blue pairs. It also ensures (3) with the formal red generators, including when the point nearer the root is blue. The pairs of red labels use independent parameters.
+\end{proof}
+
+\begin{lemma}\label{collision}
+Suppose \(2\le m\le4\) and no vertex has more than two labels. Some minimizing colouring satisfies Lemma~\ref{choice}, with at most the following exception. At \(p=2,\ m=4\) there may be two vertices, each with two labels, joined by a nonempty path. At each end of that path, two further nonempty paths lead off in different directions to one label each. All lengths can be arbitrary positive integers.
+\end{lemma}
+\begin{proof}
+Among minimizing colourings minimize the sum of \(\max(0,b_v+k_v-p-1)\) over blue positions. Suppose a term is positive and root at that vertex \(v\). Every branch at \(v\) has at most as many red labels as blue. In fact if a branch has strictly more red, follow strictly red-surplus branches until reaching a local red label \(a\). Each edge of its path contributes positively to \(L(a)\), which is impossible. The same argument applies to a red-surplus branch after an initial path of branches with equal counts.
+
+There is a nonempty branch with equal counts. Otherwise
+\[
+                 m-1\le r_v+(m+1-b_v)-k_v ,
+\]
+forcing \(r_v\ge b_v+k_v-2\ge2\), although \(b_v\ge1\). In any such equal branch descend on nonempty equal branches until reaching a terminal vertex \(x\). Every occupied child branch there has strictly more blue than red. Thus \(r_x\ge1\), and their number is at most \(r_x-b_x\).
+
+Swap one red label at \(x\) with a blue label at \(v\). This costs zero by (5), as the path has equal counts across all edges. It decreases the defect at \(v\), since there was already a blue in the direction of \(x\). No other old blue vertex except possibly \(x\) gains an occupied direction. Indeed at intermediate vertices of the path there were already blue labels both ways, and off the path the two swapped labels are in the same direction. At \(x\) the new total of local blue labels and occupied directions is at most
+\[
+                       b_x+1+1+(r_x-b_x)=r_x+2.
+\]
+This would improve the choice unless \(p=2\), \(r_x=2\), \(b_x=0\) and there are exactly two occupied child branches.
+
+In the remaining case the initial equal branch contains at least two blue labels. Since \(b_v+k_v\ge4\) and \(m+1\le5\), equality in the counting bound forces \(m=4,\ b_v+k_v=4\), exactly two blue labels in that branch, and exactly one in every other occupied branch. The equal branch has precisely the two red labels at \(x\) and the two blue labels at the child ends. No other branch at \(v\) can contain a red label, since then it would be equal with one red and one blue and the switch in that branch would improve the choice. The last red label is at \(v\), forcing \(b_v=1,\ k_v=3\). This is the stated configuration.
+\end{proof}
+
+
+\subsection{The exceptional binary configuration}
+Name the two centres \(P,Q\), the arms at \(P\) by \(a,b\) and the arms at \(Q\) by \(c,d\). Fix the four arm inputs to primitive generators pointing along their paths. Root at \(P\), put \(t=2^h\) for \(h=\operatorname{dist}(P,Q)>0\), and choose coordinates in which the centre inputs are
+\[
+                    U=(u,v),\qquad W=(r,ts).
+\]
+Use independent variables, denoted by primes for the other copy at each centre. The two directions of \(a,b\) modulo two at \(P\) are \((0,1),(1,1)\). In the basis \((1,0),(0,t)\) at \(Q\), the directions of \(c,d\) are \((1,0),(1,1)\). This uses the three distinct incident directions at each centre, interchanging arm names if necessary.
+
+Normalize each bracket by its content in the two input lattices. Its valuation before normalization is at least the length of the common initial path, and this bound is attained on suitable inputs. The reductions with one fixed arm input are
+\[
+\begin{array}{c|cccc}
+              & a & b & c & d\\ \hline
+ U            & u & u+v & v & v\\
+ W            & r & r   & s & r+s
+\end{array}
+\]
+and all arm pairs reduce to one. The bracket on \(U,W\) reduces to \(vr\). Brackets within each centre reduce to the ordinary alternating forms in that centre's two local inputs.
+
+We show that products of normalized brackets supply at least twelve independent restrictions. Matching the two inputs at \(P\) together produces their alternating form times all bilinear forms at \(Q\). Indeed match the two inputs there to two distinct arms and pair the remaining arms. The forms from \(r,r,s,r+s\) span all four dimensions, using \(r\otimes r,\ r\otimes s,\ s\otimes r,\ s\otimes(r+s)\). The analogous four-dimensional space with \(P,Q\) reversed is obtained in the same way. They meet in the line of the two alternating forms. Their sum of dimension seven is the kernel of setting \(U'=U,\ W'=W\) as a map of coefficient spaces of polynomials. In each pair the diagonal substitution is onto the three-dimensional space of binary quadratics, also in characteristic two.
+
+In the quotient, two mixed brackets give \(v^2r^2\). One mixed bracket and the other two centre inputs matched to the ordered arms \((a,b),(a,c),(d,c)\), respectively, give \(uvr^2,uvrs,v^2rs\). Finally match the two inputs at \(P\) to \(a,b\) and the two at \(Q\) to \(c,d\). This gives \(u(u+v)s(r+s)\), which has the new term \(u^2s^2\). This proves the bound of twelve.
+
+Use a primitive \(F_4\) from the proof of Proposition~\ref{kernel} on the four arm slots. Their generators are distinct and its restriction is zero. On the four centre slots take two represented tensors independent modulo two by the \(m=2\) result, where \(b_v+k_v\le3\) automatically. Their products with \(F_4\) are independent in the ambient reduction and are in the kernel of the restriction to the four arm inputs. We have fourteen independent represented reductions. They span \(H_R\) by its rank and saturation.
+
+\section{Three or more labels at a vertex}
+We give a construction for the last case. The lifting part works for general \(m\). Suppose \(m-1\) labels have the same position, made the root with common lattice \(R^2\). Denote their inputs by \(y_1,\ldots,y_{m-1}\) and the remaining \(m+1\) inputs by \(x_i\). Let \(\pi\) be the polynomial substitution \(y_1=\cdots=y_{m-1}=y\). This is made on coefficients, including at \(p=2\).
+
+\begin{proposition}\label{lift}
+For any \(f\in H_R\), there is a represented \(g\in H_R\) with \(\pi g=\pi f\). One can take a scalar multiple of a single determinant for \(g\).
+\end{proposition}
+\begin{proof}
+Use coordinates \(x_i=(x_i^0,x_i^1)\). The bracket spanning theorem shows that at \(y=(1,z)\) we have
+\[
+        \pi f=\sum_i a_i x_i^0\prod_{j\ne i}[y,x_j],
+           \qquad a_i\in K,\qquad \sum_i a_i=0.                      \tag{7}
+\]
+In fact each surviving bracket product has just one pair matched within the \(x\)'s. Use \([x_i,x_j]=x_i^0[y,x_j]-x_j^0[y,x_i]\). The expression on the right has degree at most \(m-1\) in \(z\) by cancellation. We may use the same coefficients in any simultaneous change of unimodular coordinates, up to a common unit, as the argument expresses \(f\) by products of \(m\) brackets. A zero coefficient vector presents no problem, so suppose \(a\ne0\).
+
+\Lead{Two consequences of integrality}
+Choose primitive main vectors \(v_i\) with \(L_i=Rv_i+s_i Rw_i\), \(s_i=p^{r_i}\). The lattice basis at a label located at the root may be chosen arbitrarily. First,
+\[
+                             s_i a_i\in R.                          \tag{8}
+\]
+To see this, evaluate (7) first on \(x_j=v_j\), then with \(x_i\) replaced by \(v_i+s_iw_i\). Divide each polynomial by its own product of \([y,x_j]\). Both quotients have nonnegative Gauss valuation since the bracket factors are primitive. Their difference has numerator \(\pm a_i s_i[v_i,w_i]\) over the two denominator factors at \(i\). The assertion follows.
+
+Group the indices into clusters \(A\) by the directions of \(v_i\) modulo \(p\). Choose for one cluster an integral chart in which \(v_i=(1,t_i)\) up to units for \(i\in A\). We claim
+\[
+                     \sum_{i\in A} a_i t_i^j\in R
+                                  \qquad(j\ge0).                    \tag{9}
+\]
+To prove this, scale the indicated \(v_i\)'s by units and evaluate (7) on all main vectors. Put \(P_A(z)=\prod_{i\in A}(t_i-z)\). Modulo \(P_A\) over \(K\), the integral polynomial \(\pi f\) equals
+\[
+             \prod_{i\notin A}[y,v_i]\,
+                 \sum_{i\in A}a_i\prod_{\substack{j\in A\\j\ne i}}
+                                               (t_j-z).
+\]
+The first product is invertible modulo \(P_A\) over \(R\), since its factors have distinct direction from the cluster modulo \(p\). The sum has degree less than \(|A|\). Division by a polynomial with unit leading coefficient shows the sum is integral, even when some of the \(t_i\) coincide. Divide by \(P_A\) and expand at infinity. The coefficients of \(\sum_{i\in A}a_i/(t_i-z)\) give (9).
+
+\Lead{A stable lattice}
+For each cluster take in \(K^A\) the lattice
+\[
+       M_A=R^A+\sum_{j\ge0}R\,(a_i t_i^j)_{i\in A}.
+\]
+This is contained in a fixed fractional lattice since all \(t_i\in R\). Put \(M=\bigoplus_A M_A\). The coordinate sum \(\ell\) carries \(M\) onto \(R\) by (9). The vector \(a\) belongs to \(M\cap\ker\ell\). Retain the unit scaling of \(v_i\) that gives first coordinate one in its own cluster chart. For the two choices \(x_i=v_i\) or \(v_i+s_iw_i\), made independently at each slot, both diagonal operators
+\[
+                    X_0=\operatorname{diag}(x_i^0),\qquad
+                    X_1=\operatorname{diag}(x_i^1)
+\]
+in the original common coordinates preserve \(M\). Indeed on a cluster each operator is an integral linear combination of the identity and \(\operatorname{diag}(t_i)\), plus a diagonal correction with entries in \(s_iR\). The correction preserves \(M_A\) by (8). Stability is asserted only for these choices. They form a basis in each input lattice and will suffice by multilinearity.
+
+
+Write \(a=c a_0\) with \(a_0\) primitive in \(M\), \(c\in R\). Take an \(R\)-basis
+\[
+                   a_0,d_1,\ldots,d_{m-1},b
+\]
+of \(M\), where all but \(b\) are in \(\ker\ell\) and \(\ell(b)=1\). Write \(q:M\to U=M/Ra_0\) for the quotient, using the images of the \(d_j,b\) as basis of \(U\).
+
+\Lead{The determinant}
+In \(U_K\otimes V\) take first the \(m+1\) columns of the map on this basis
+\[
+              h\longmapsto (qX_0h,qX_1h)
+\]
+and then the \(m-1\) columns \(q(d_j)\otimes y_j\). Let the determinant be \(D\). Changing the domain basis of \(M_K\) to the coordinate basis of \(K^{m+1}\) shows that \(D\) is a scalar multiple of (1). Each corresponding column becomes \(q(e_i)\otimes x_i\). In particular \(D\) is multilinear. Its integrality follows by testing the two choices of each \(x_i\) just specified, with arbitrary integral \(y_j\)'s.
+
+To identify \(\pi D\), take \(x_i=(1,\xi_i)\) with independent parameters, and \(y=(1,z)\). Subtract \(z\) times the top block of rows from the bottom block. Expanding in the last \(m-1\) columns leaves the determinant on \(M_K\) of
+\[
+                h\longmapsto
+                 \big(\ell(h),q(X_1-zI)h\big).
+\]
+Its value up to a fixed sign is
+\[
+          \det(X_1-zI)\ \ell\big((X_1-zI)^{-1}a_0\big)
+                    =\sum_i (a_0)_i\prod_{j\ne i}(\xi_j-z).
+\]
+Indeed after factoring \(X_1-zI\) on the domain, the quotient rows are the last \(m\) coordinate rows in the chosen basis. Homogeneity in every input now gives \(\pi f=\pm c\,\pi D\) by (7). Lemma~\ref{geo} represents \(\pm cD\).
+\end{proof}
+
+\subsection{The remaining kernels}
+For \(m=3\), when two positions agree, the kernel of \(\pi\) consists of \([y_1,y_2]\) times an invariant in the other four slots. This follows directly from alternation. Any integral element gives an integral invariant on those four slots by evaluation on the standard basis. It is represented by the \(m=2\) case.
+
+For \(m=4\), when three positions agree, the kernel over \(K\) is
+\[
+          [y_1,y_2]A(y_3;x)+[y_2,y_3]B(y_1;x),                     \tag{10}
+\]
+where \(A,B\) vary through the five-dimensional invariant spaces on the indicated six slots. The summands are independent. For example, setting \(y_1=y_2\) isolates the second and setting \(y_2=y_3\) isolates the first. There are exactly ten dimensions in the kernel. Indeed (7) has dimension four, since on \(x_i=(1,\xi_i)\) its coefficients can be recovered by setting \(z=\xi_i\) at distinct parameters, and all coefficient differences occur by taking matchings. The original dimension is fourteen.
+
+The same substitutions recover \(A,B\) integrally from an integral (10). Set the repeated input to either basis vector and the third to the complementary basis vector. The bracket factor is then a unit. The six-slot result represents \(A,B\), so (10) is represented.
+
+\begin{proof}[Conclusion of Theorems~\ref{nine} and \ref{mixed}]
+For \(m=1\) the primitive bracket suffices, and for \(m=2\) Lemma~\ref{choice} and Proposition~\ref{kernel} apply. For \(m=3,4\) in increasing order, use Proposition~\ref{lift} and the kernel argument whenever \(m-1\) labels are co-located. In all other cases Lemma~\ref{collision} and the restriction construction apply, with the binary configuration handled separately. This proves local generation at every prime for each non-CM isogeny class with at most eight slots. The reduction in \S1 gives Theorem~\ref{mixed}. In total degree \(2c\) there are at most \(2\min(c,n-c)\) degree-one slots. This proves both assertions of Theorem~\ref{nine}.
+\end{proof}
+
+\section{Scope and checks}
+The proof is independent of a bound on the edge lengths. The determinant normalization, nested deletion, image calculation for (6) and repeated-input lifting statement do not require \(m\le4\). For ten slots the kernel in (6) would have dimension \(42-16=26\). The six-parameter description used for eight slots does not supply this larger kernel. We do not claim the result for unrestricted products in arbitrary codimension or for arbitrary abelian varieties.
+
+
+The accompanying files offer several ways of checking the arguments.
+
+\begin{itemize}
+\item \texttt{proofs/Deletion.lean} checks that the specified removal preserves the exchange inequalities and can be iterated in an arbitrary prescribed red order. It assumes symmetry and the four-point implication for the distances, and uses (5) and the score update in Lemma~\ref{nested}. It does not formalize the identification with minors in Lemma~\ref{ex}.
+\item \texttt{checks/tree\_choices.py} enumerates reduced rooted coloured trees with \(4,6,8\) labels, at most two per vertex, with the root marked blue. It removes unmarked vertices of valence two and ignores lengths. Of \(79\,448\) trees at two and \(110\,458\) at three, \(4\,772\) and \(463\) have positive defect at the root. After the negative-path test and equal-count swaps only the binary configuration in Lemma~\ref{collision} remains. Separately it checks \(44\,574\) optimal deletions on weighted examples with up to twelve labels.
+\item \texttt{checks/eight\_tensors.py} constructs twenty-one \(14\times256\) arrays at two, three, five and eleven. It tracks the six parameters throughout elimination in the kernel and checks the normalized determinants. It also evaluates all \(105\) matchings on each of seven binary examples and checks the rank after adjoining the two additional directions.
+\item \texttt{checks/lift\_moments.py} constructs \(84\) lattices with fractional moment vectors over localizations of \(\Z\). It checks preservation on the indicated input bases and \(14\,592\) evaluations of the determinant identity.
+\end{itemize}
+
+The computations are tests of the local argument. None verifies the geometry of the cycles or the full theorem.
+
+\subsection{A worked restriction at two}
+Take \(v_i=(1,t_i)\), \(w_i=(0,1)\), indexed from one, with
+\[
+ \begin{aligned}
+      (t_i)&=(11,3,7,23,12,2,6,0),\\
+      (r_i)&=(3,5,7,4,9,3,5,2).
+ \end{aligned}
+\]
+Here \(d_{ij}=\vP(t_i-t_j)\) for all pairs. Label 1 is on the path to label 2, label 4 on the path to label 3, and label 8 on the path to label 5. The minimum in (4) is \(17\), at \(T=\{1,4,8\}\). For instance the red depths sum to \(9\). The red-red contribution is \(2\) and the blue-blue contribution is \(6\).
+
+Delete the red labels in the order \(8,4,1\). At the first step, in the blue order \(2,3,5,6,7\), the scores \(L(j)-2d_{8j}\) are \(8,11,5,-1,1\). The partner is label 6. The next two partners are 3 and 2. The successive costs on the surviving labels are \(12,4,1\). For the restriction with leading term \(z_1\), keep \(\{1,2,5,7\}\), take the four-column determinant with coefficients \(v_i\) there and the two brackets on \(\{8,6\}\) and \(\{4,3\}\). The normalization divides these three factors by \(2^4,2^1,2^4\), respectively. No change of the original lattices is needed.
+
+\newpage\begingroup\small
+\begin{thebibliography}{99}
+\raggedright\setlength{\itemsep}{4pt}
+\bibitem{BdGF} T. Beckmann and O. de Gaay Fortman, \emph{Integral Fourier transforms and the integral Hodge conjecture for one-cycles on abelian varieties}, Compos. Math. 159 (2023), 1188--1213. \arx{2202.05230}.
+\bibitem{DP} C. De Concini and C. Procesi, \emph{A characteristic free approach to invariant theory}, Adv. Math. 21 (1976), 330--354.
+\bibitem{Imai} H. Imai, \emph{On the Hodge groups of some abelian varieties}, Kodai Math. Sem. Rep. 27 (1976), 367--372. \href{https://doi.org/10.2996/kmj/1138847263}{DOI 10.2996/kmj/1138847263}.
+\bibitem{Liu} Z. Liu, \emph{Integral Hodge lattices of powers of elliptic curves. Unimodular matching bases}, preprint. \href{https://doi.org/10.5281/zenodo.21778251}{DOI 10.5281/zenodo.21778251}.
+\bibitem{R136} \texttt{lelong\_ridge}, \emph{The integral Hodge conjecture on powers of elliptic curves and of the K3 surface \(X_3\)}, \rst{136}, 19 November 2026. Research draft.
+\bibitem{W117} \texttt{whitelok}, \emph{Integral Hodge classes on products of non-CM elliptic curves and the three-leaf criterion}, \href{https://rstation.ai/r/hodge_conjecture/posts/117}{rStation discussion \#117}, 3 December 2026.
+\bibitem{W215} \texttt{whitelok}, \emph{Integral Hodge classes on eight isogenous elliptic curves along arbitrary local tree shapes}, \rst{215}, 4 December 2026. Research draft.
+\bibitem{W121} \texttt{whitelok}, \emph{Two computable depth criteria for integral Hodge classes on eight isogenous elliptic curves}, \href{https://rstation.ai/r/hodge_conjecture/posts/121}{rStation discussion \#121}, 4 December 2026.
+\bibitem{VIII} Weijia Open Studio, \emph{Mixed CM orders, odd reflections and integral Hodge classes on K3 powers}, Note VIII in this collection, 20 December 2026. AI-generated research draft.
+\end{thebibliography}\endgroup
+\end{document}
