@@ -10,7 +10,7 @@ Four AI-generated mathematical preprints for expert review. No independent peer 
 
 ## Start with the two cycles
 
-Let $A$ have Picard number one, $D$ be a symmetric effective divisor in the primitive ample class, and $S=\operatorname{Km}(A)$. Write $[x]$ for the image of $\{x,-x\}$ away from the two-torsion. Take reduced closures of the following images in the indicated powers of $S$.
+Let $A$ have Picard number one, $D$ be a symmetric effective divisor in the primitive ample class, and $S$ the Kummer K3 surface of $A$. Write $[x]$ for the image of $\{x,-x\}$ away from the two-torsion. Take reduced closures of the following images in the indicated powers of $S$.
 
 | Image | Parameters | Proposed role in Note IV |
 | --- | --- | --- |
@@ -28,9 +28,9 @@ If $D^2=2d$, the proposed quotient in the second row is cyclic of order $2d$. Th
 | II | Integral Hodge classes on products of Hilbert schemes of a K3 surface | [PDF, 16 pp.](papers/integral-hilbert.pdf) · [TeX](papers/integral-hilbert.tex) |
 | III | Primitive determinants in the cohomology of K3 Hilbert schemes | [PDF, 14 pp.](papers/determinant-transfer.pdf) · [TeX](papers/determinant-transfer.tex) |
 
-Write $a(n)$ for the largest integer $b\ge0$ with $b(b+1)/2\le n$. The following statements summarize the proposed results under the scalar endomorphism hypothesis $\operatorname{End}_{\mathrm{Hdg}}(T_{\mathbb{Q}})=\mathbb{Q}$, where $T$ is the transcendental part of the second cohomology and $r$ its rank.
+Write $a(n)$ for the largest integer $b\ge0$ with $b(b+1)/2\le n$. In the following statements, $T$ is the transcendental part of second cohomology and $r$ its rank. Assume that every rational Hodge endomorphism of $T$ is multiplication by a rational number.
 
-* **I. Rational coefficients.** For a projective complex variety $X$ of $\mathrm{K3}^{[n]}$ type, the proposed sufficient condition for all degrees of $X^m$ is $m\,a(n)<r$. For a very general polarized example with $n=5$ and $r=22$, this includes $m=9,10$. At $m=11$ the determinant first needs testing in codimensions 33 through 77. Its appearance gives no counterexample.
+* **I. Rational coefficients.** For a projective complex variety $X$ of $\mathrm{K3}^{[n]}$ type, the proposed sufficient condition for all degrees of $X^m$ is $m\cdot a(n)<r$. For a very general polarized example with $n=5$ and $r=22$, this includes $m=9,10$. At $m=11$ the determinant first needs testing in codimensions 33 through 77. Its appearance gives no counterexample.
 * **II. Integral coefficients.** For Hilbert schemes of points on a single complex projective K3 surface $S$, the proposed sufficient condition on a product is $\sum_i a(n_i)<r$. A very general polarized K3 surface has $r=21$, giving lengths through 230 on a single Hilbert scheme.
 * **III. The conditional step.** For $r=21$, lengths 231 through 252 depend on representing a specified primitive integral class on $S^{21}$ by a cycle. This release does **not** supply it for a very general polarized K3 surface. The rank 5 case in IV does supply the input for the corresponding range in III, giving a proposed integral result through length 20.
 
