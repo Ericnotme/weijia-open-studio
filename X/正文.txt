@@ -1,0 +1,10 @@
+把成都做成《权力的游戏》的片头，第一枚齿轮用什么？
+
+金沙的太阳神鸟。
+
+我和 AI 做了一段 60 秒的片头。光从都江堰流进城，安顺廊桥刚拼好，一艘灯船就过来了。
+
+最后 8 秒，太阳神鸟还得回来开一次门。
+
+配乐和 4K 剧照
+https://github.com/Ericnotme/weijia-open-studio/releases/tag/chengdu-opening-v1
