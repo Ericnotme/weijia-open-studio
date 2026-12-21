@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>从八个余数出发 · 六维费马超曲面</title>
+<style>
+:root{--bg:#f6f5ef;--paper:#fffefb;--ink:#152e36;--sec:#476069;--muted:#586c70;--rule:#d8dfda;--green:#02665b;--pale:#e0f1e9;--rust:#a13f21;--peach:#fde9df;--blue:#336181;--gap:clamp(18px,3vw,42px);--font:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;--book:Georgia,"Noto Serif CJK SC","Songti SC",serif}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.75 var(--font);-webkit-font-smoothing:antialiased}a{color:var(--green);text-underline-offset:4px}button,input,select{color:inherit;font:inherit}button,select{cursor:pointer}button:disabled{cursor:default;opacity:.5}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ca833c;outline-offset:3px}button{border:1px solid var(--rule);border-radius:6px;background:var(--paper);padding:.4rem .85rem;font-size:14px}button:hover:enabled{border-color:var(--green)}button[aria-pressed=true],.active{color:white;background:var(--green);border-color:var(--green)}input,select{background:var(--paper);border:1px solid #b9c8c4;border-radius:6px;padding:.45rem .7rem;max-width:100%;min-width:0}select{font-weight:550;font-size:15px}
+main,header,footer{max-width:1180px;margin:0 auto;padding-inline:clamp(16px,4vw,50px)}header{display:flex;align-items:center;justify-content:space-between;padding-block:24px;border-bottom:1px solid var(--rule);gap:14px;flex-wrap:wrap}header b{font:600 17px var(--book);letter-spacing:1px}header nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}header a{font-size:14px;text-decoration:none}header a:hover{text-decoration:underline}header a.pdf{text-decoration:none;border:1px solid var(--green);border-radius:6px;padding:4px 14px}
+.hero{padding-block:clamp(30px,5vw,62px) 28px;display:grid;grid-template-columns:1.65fr 1fr;gap:var(--gap);align-items:center}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.35;text-wrap:balance}h1{font-family:var(--book);font-size:clamp(31px,4.3vw,53px);margin:13px 0 16px;letter-spacing:-.025em}h2{font-family:var(--book);font-size:clamp(23px,3vw,31px);margin:6px 0 10px}h3{font-size:17px;font-weight:650}p{color:var(--sec);text-wrap:pretty}.eyebrow{font-size:12px;letter-spacing:.13em;font-weight:700;color:var(--green)}.subtitle{font-size:17px;max-width:39rem}.heroaside{position:relative;border-block:1px solid #adbfb8;padding:22px 0}.heroaside .formula{font:italic 26px var(--book);margin:0 0 12px}.heroaside p{font-size:14px}.notice{display:flex;align-items:baseline;gap:15px;padding:14px 18px;background:#eee8d8;border-left:4px solid #9e7741;font-size:14px}.notice strong{white-space:nowrap}.section{padding-top:36px;margin-bottom:12px}.intro{margin:0 0 22px;max-width:55rem}.tag{font-variant-numeric:tabular-nums;font-size:12px;letter-spacing:.11em;color:var(--green);font-weight:700}section{scroll-margin-top:10px}small,.small{font-size:13px;line-height:1.7;color:var(--muted)}.panel{background:var(--paper);border:1px solid var(--rule);border-radius:12px;overflow:hidden}.pad{padding:clamp(15px,2.45vw,27px)}.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.bar label{display:flex;gap:9px;align-items:center;max-width:100%;font-size:14px}.actions{display:flex;flex-wrap:wrap;gap:8px}.bar.top{border-bottom:1px solid var(--rule)}.subbar{padding-top:18px}.subbar input{flex:1;min-width:180px;font:16px/1.6 ui-monospace,monospace;font-variant-numeric:tabular-nums}.subbar span{font-size:14px}.math{font:italic 19px var(--book)}.number{font-variant-numeric:tabular-nums}.status{border-radius:5px;padding:5px 10px;background:var(--pale);font-size:14px;color:var(--green);font-weight:650}.bad{color:var(--rust);background:var(--peach)}.cols{display:grid;grid-template-columns:1.16fr 1fr;align-items:start}.cols>div{min-width:0}.cols>div+div{border-left:1px solid var(--rule)}
+#calc{padding-top:22px}.calc-head,.calc-row{display:grid;grid-template-columns:40px minmax(82px,1fr) minmax(72px,1.75fr) minmax(42px,.55fr);align-items:center;gap:10px}.calc-head{font-size:12px;color:var(--muted)}.calc-row{font-variant-numeric:tabular-nums;font-size:15px;line-height:37px;border-bottom:1px solid #edf0eb}.calc-row span:nth-child(1){color:var(--muted);font-size:13px}.calc-row b,.calc-head span:last-child{text-align:right}.strip{height:8px;border-radius:6px;background:#e8eeeb;overflow:hidden}.strip i{display:block;height:100%;background:var(--green);border-radius:6px}.warn .strip i{background:var(--rust)}.sum{display:flex;align-items:baseline;gap:9px;justify-content:flex-end;padding-top:12px;color:var(--green)}.sum b{font-size:23px}.sum.warn{color:var(--rust)}.hint{font-size:13px;margin-top:10px}.units{display:grid;grid-template-columns:repeat(auto-fit,minmax(34px,1fr));gap:5px;padding-top:17px}.units button{border-color:transparent;background:var(--pale);color:var(--green);padding:0;font:500 13px var(--font);font-variant-numeric:tabular-nums;height:33px}.units button.failure{color:var(--rust);background:var(--peach)}.units button[aria-pressed=true]{color:#fff;background:var(--ink)}#unitnote{font-size:14px;margin:14px 0}.spacer{border-top:1px solid var(--rule);padding-top:16px;margin-top:19px}#result{font-size:14px}.footnote{padding:16px 21px;border-top:1px solid var(--rule);font-size:14px;background:#f2f6f1}.footnote button{padding:3px 10px;margin-left:4px}.lengths{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:16px}.lengths div{display:flex;align-items:center;gap:6px;flex-wrap:wrap;align-content:start}.lengths button{font-size:14px;padding:3px 10px;min-width:43px}.lengths span{width:100%;margin-bottom:3px;color:var(--muted);font-size:13px}.proof{background:#122e36;color:white}.proof button{color:var(--green);font-weight:650}.proof p{color:#d7e6e5}.proof .tag{color:#a6dfce}.proof a{color:white}.eqn{text-align:center;font:clamp(17px,2.25vw,23px)/1.7 var(--book);margin:16px 0;overflow-wrap:anywhere}.eqn .a{color:#91dfbf}.eqn .b{color:#fed29a}.eqn .c{color:#aac9ff}.numbers{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--rule);padding:18px 0;margin:20px 0;gap:9px}.numbers b{display:block;font:600 clamp(23px,2.7vw,32px)/1.45 var(--book);font-variant-numeric:tabular-nums}.numbers .good{color:var(--green)}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:center;font-size:14px}th{font-weight:550;font-size:13px;background:#f1f6f3}td,th{border-bottom:1px solid var(--rule);padding:8px 6px}td:last-child,th:last-child{text-align:right}td.zero{color:var(--green);font-weight:600}td.hot{color:var(--rust);font-weight:600}td:first-child,th:first-child{text-align:left}#triples{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.smalltable{overflow-x:auto;margin-top:14px}.tone{color:var(--green)}footer{font-size:13px;padding-block:25px 50px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;color:var(--muted)}footer a{margin-left:8px}button[hidden]{display:none}#error{color:var(--rust);font-size:14px}.small a{font-size:inherit}
+@media(max-width:820px){.hero,.cols{grid-template-columns:1fr}.hero{gap:18px}.heroaside{padding:13px 0;border-bottom:none}.heroaside .formula{font-size:23px;margin-bottom:7px}.cols>div+div{border-left:none;border-top:1px solid var(--rule)}.lengths{grid-template-columns:repeat(3,1fr);gap:16px}.notice{display:block}.notice strong{display:block}.numbers{grid-template-columns:repeat(2,1fr)}.units{grid-template-columns:repeat(auto-fit,minmax(37px,1fr))}.eqn span{display:inline-block}}
+@media(max-width:500px){.subtitle{font-size:15px}.heroaside .formula{font-size:21px}header nav{gap:12px}header{padding-block:17px}.subbar input{width:100%}.bar label{flex-wrap:wrap}.calc-head,.calc-row{gap:6px;grid-template-columns:24px 87px minmax(42px,1fr) 42px}.calc-row{font-size:14px}.lengths button{min-width:36px;padding-inline:8px}.numbers small{font-size:12px}th,td{font-size:12px;padding:8px 4px}.notice{padding:12px}.actions button{padding:5px 11px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.strip i{transition:width .15s ease-in-out}}
+</style>
+<body>
+<header><b>费马超曲面　/　研究草稿</b><nav><a href="#balance">平衡条件</a><a href="#identity">分布关系</a><a href="#curves">曲线商</a><a href="paper.pdf" class="pdf">论文 PDF ↗</a></nav></header>
+<main>
+<section class="hero">
+<div><div class="eyebrow">代数几何　·　2026 年 12 月 21 日</div><h1>从八个余数出发</h1>
+<p class="subtitle">怎样在六维费马超曲面上找出需要研究的有理霍奇类？先看八个数同时乘以一个可逆元后，余数之和会不会改变。</p></div>
+<div class="heroaside"><div class="formula">x₀<sup>d</sup> + x₁<sup>d</sup> + ⋯ + x₇<sup>d</sup> = 0</div>
+<p>八个齐次坐标给出七维复射影空间。一个光滑方程把复维数降到六。次数 <i>d</i> 可以是任意不小于 2 的整数。</p></div>
+</section>
+<div class="notice"><strong>审阅状态</strong>AI 生成的特例候选证明，尚未独立审阅。一般霍奇猜想仍未解决。下方演算只检查有限数据。</div>
+<noscript>此导读需要浏览器启用 JavaScript。也可以直接阅读同目录下的论文。</noscript>
+<section class="section" id="balance">
+<div class="tag">01　/　论文第 2 节与第 9.1 节</div>
+<h2>一次相等还不够</h2>
+<p class="intro">把一列数称为一个词。固定次数 <i>d</i> 和长度 <i>h</i>，把所有项同时乘以与 <i>d</i> 互素的 <i>t</i>，再各自除以 <i>d</i> 取余数。如果每个 <i>t</i> 都给出总和 <i>hd</i>/2，这个词就满足平衡条件。</p>
+<div class="panel">
+<div class="pad top bar">
+<label for="presets">例子 <select id="presets"></select></label>
+<div class="actions"><button id="mutate">保持总和，改两项</button><button id="reset">恢复原例</button></div>
+<div class="bar subbar" style="width:100%"><span id="info"></span><input id="word" autocomplete="off" spellcheck="false" aria-label="输入分子，以空格或逗号隔开"><button id="apply">检验输入</button></div>
+<p id="error" aria-live="polite"></p>
+</div>
+<div class="cols">
+<div class="pad">
+<div class="bar"><h3 id="current"></h3><div class="actions"><button id="prev" aria-label="上一个可逆元">←</button><button id="next" aria-label="下一个可逆元">→</button></div></div>
+<div id="calc"></div><div class="sum" id="sum"></div>
+<p class="hint" id="calcNote"></p>
+</div>
+<div class="pad">
+<div class="bar"><h3>逐个核对可逆元</h3><span class="status" id="verdict"></span></div>
+<p class="hint">点选下方任一倍数。深色表示当前项，浅绿表示符合，橙色表示不符合。</p>
+<div class="units" id="units"></div>
+<p id="unitnote"></p><button id="jump" hidden>查看首个不符合的倍数</button>
+<p id="result" class="spacer"></p>
+</div></div>
+<div class="footnote">试一试“保持总和，改两项”。在 <i>t</i> = 1 时仍然通过的词，可能在另一个倍数上失去平衡。</div></div>
+<h3 style="margin:26px 0 6px">十四个层级的长度表</h3>
+<p class="small">按稿中提出的最短长度排列。点层级可以载入对应的上界例子。长度按补入二分之一项之前计算。下界还要用到允许任意倍数的证明。</p>
+<div id="lengths" class="lengths"></div>
+</section>
+<section class="section" id="identity">
+<div class="proof panel pad">
+<div class="tag">02　/　论文第 7 节</div>
+<h2>为什么三项可以代表四项？</h2>
+<p>固定次数 30，用 [<i>a</i>] 表示分数 <i>a</i>/30 对应的形式符号。把层级 15 的四项代表元提升到次数 30 后，有下面这条恒等式。</p>
+<div class="eqn"><div>[1] + [20] + [24] =</div>
+<span class="a">([2] + [14] + [20] + [24])</span> + <span class="b">([1] + [16] − [2])</span> − <span class="c">([14] + [16])</span></div>
+<p>第一组是原代表元。第二组来自 1 和 16 加倍后模 30 都等于 2，第三组是一对相反数。在指定关系下，后两组都可以去掉。给左边补上 15，就得到长度四的平衡词。</p>
+<div class="bar" style="margin-top:20px"><button id="use15">核对次数 30 的例子 ↑</button><a href="paper.pdf#page=12">查看代数对应的论证 ↗</a></div>
+</div>
+</section>
+<section class="section" id="curves">
+<div class="tag">03　/　论文第 8 节与附录 A</div>
+<h2>曲线商上的负次数从何而来？</h2>
+<p class="intro">稿件用到六对曲线商。每一侧有三条曲线。参数线上每个特殊点的权重决定它上方的分支数，把这些分支都算进去，才知道典范除子在测试曲线上的次数是否为负。</p>
+<div class="panel pad">
+<div class="bar"><label>层级 <select id="level"></select></label><div class="actions"><button id="sideA">A 侧</button><button id="sideB">B 侧</button></div></div>
+<p class="hint" id="triples"></p>
+<div class="numbers" id="numbers"></div>
+<p id="reason"></p>
+<div class="smalltable"><table aria-label="逐行分支数"><thead><tr><th>点数</th><th>第 1 列</th><th>第 2 列</th><th>第 3 列</th><th>权重</th><th>每点分支</th><th>合计</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="hint">正数表示零点的阶，负数的绝对值表示极点的阶，星号表示取值为 1 的简单点，0 表示普通点。三元组依次给出 0、1 和无穷远处的权重。权重按层级取余数，每点分支数是这个余数与层级的最大公约数。</p>
+<p class="spacer">上表检查数值。要把负次数转化为霍奇类的代数性，还要证明曲线族覆盖、对数典范公式、商映射上的下降，以及代数对应的作用。详见<a href="paper.pdf#page=15">论文第 8 节</a>。</p>
+</div>
+</section>
+</main>
+<footer><span>所有演算都在本地完成。页面无需网络，不收集输入。</span><span><a href="README.zh-CN.md">中文说明</a><a href="REVIEW.md">审阅指南</a></span></footer>
+<script type="application/json" id="data">{"lengths":{"12":[12,[1,8,9]],"15":[30,[1,20,24]],"20":[20,[3,8,19]],"21":[42,[1,24,38]],"28":[28,[5,13,17,21]],"33":[66,[19,26,43,44]],"35":[70,[10,12,13,53,56,66]],"39":[78,[25,43,49]],"44":[44,[8,11,15,19,27,31,43]],"51":[102,[7,19,25,60,68,87,91]],"52":[156,[24,51,63,75,87,97,149]],"55":[110,[1,31,81,91,71]],"57":[114,[23,41,64,66,71,77]],"68":[204,[25,49,89,101,121,137,145,149]]},"products":{"35":[{"triples":[[4,2,29],[6,32,32],[3,21,11]],"groups":[[3,"*","0","-3"],[3,"-1","1","0"],[5,"0","*","1"],[5,"0","-1","1"],[10,"0","0","*"],[1,"3","2","-1"]]},{"triples":[[8,4,23],[12,29,29],[6,10,19]],"groups":[[2,"*","1","-1"],[2,"-1","1","0"],[4,"0","*","1"],[1,"0","-1","-4"],[3,"0","-1","1"],[7,"0","0","*"],[1,"2","0","-1"]]}],"44":[{"triples":[[29,18,41],[9,9,26],[33,20,35]],"groups":[[3,"*","-1","0"],[1,"-3","1","0"],[6,"0","*","-1"],[11,"0","0","*"],[8,"0","0","1"],[5,"0","1","-1"],[3,"1","-1","1"]]},{"triples":[[19,2,23],[27,19,42],[25,25,38]],"groups":[[1,"*","-1","0"],[1,"-1","1","-1"],[1,"0","*","1"],[2,"0","0","*"],[1,"0","0","-1"],[1,"1","0","1"]]}],"51":[{"triples":[[4,10,37],[28,28,46],[23,34,45]],"groups":[[6,"*","-2","0"],[3,"-2","1","0"],[12,"0","*","1"],[21,"0","0","*"],[17,"0","0","-1"],[9,"0","1","1"],[2,"3","0","-2"]]},{"triples":[[8,11,32],[19,48,35],[32,30,40]],"groups":[[2,"*","0","-1"],[2,"-1","1","0"],[3,"0","*","0"],[1,"0","-2","1"],[2,"0","0","*"],[1,"0","1","1"],[1,"2","-1","0"]]}],"52":[{"triples":[[23,2,27],[25,44,35],[27,26,51]],"groups":[[3,"*","0","-2"],[3,"-1","1","0"],[13,"0","*","0"],[4,"0","-3","-1"],[10,"0","0","*"],[10,"0","1","1"],[1,"3","-1","0"]]},{"triples":[[37,25,42],[27,32,45],[20,5,27]],"groups":[[11,"*","0","-1"],[5,"*","1","0"],[8,"-2","0","1"],[5,"0","*","1"],[13,"0","0","*"],[1,"1","0","-2"],[5,"3","-1","0"]]}],"57":[{"triples":[[15,8,34],[46,16,52],[27,38,49]],"groups":[[7,"*","-1","2"],[31,"*","0","-1"],[19,"-2","1","0"],[19,"0","*","0"],[31,"0","0","*"],[4,"1","-3","0"],[17,"2","0","1"]]},{"triples":[[17,50,47],[24,1,32],[20,38,56]],"groups":[[10,"*","-2","0"],[5,"-2","0","1"],[20,"0","*","-1"],[21,"0","0","*"],[19,"0","1","0"],[8,"1","0","2"],[1,"2","1","-1"]]}],"68":[{"triples":[[25,46,65],[4,19,45],[49,34,53]],"groups":[[3,"*","-2","0"],[3,"-1","-2","1"],[19,"0","*","1"],[7,"0","-1","-3"],[22,"0","0","*"],[17,"0","1","0"],[1,"3","2","-1"]]},{"triples":[[39,35,62],[47,41,48],[7,34,27]],"groups":[[4,"*","2","1"],[4,"-1","1","-1"],[18,"0","*","-1"],[17,"0","-1","0"],[22,"0","0","*"],[6,"0","1","3"],[1,"4","-1","0"]]}]},"boundary":[138,[14,25,31,74,79,86,92,103,117]]}</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), data=JSON.parse($("data").textContent);
+const levels=data.lengths, cases=data.products;
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const total=a=>a.reduce((s,x)=>s+x,0);
+const node=(name,txt,cls)=>{const x=document.createElement(name);if(txt!==undefined)x.textContent=txt;if(cls)x.className=cls;return x};
+const button=(txt,fn)=>{let el=node("button",txt);el.type="button";el.onclick=fn;return el};
+const press=(el,on)=>el.setAttribute("aria-pressed",String(on));
+let q=68,d,w,units,idx,tests,bad,side=0;
+function unitSums(word){return units.map(t=>total(word.map(a=>a*t%d)))}
+function choose(k,scroll=false){
+  q=Number(k);const sample=q===69?data.boundary:levels[q];d=sample[0];w=sample[1].slice();
+  units=Array.from({length:d-1},(_,i)=>i+1).filter(t=>gcd(d,t)===1);
+  $("presets").value=q;
+  for(const el of $("lengths").querySelectorAll("button"))press(el,Number(el.textContent)===q);
+  if(cases[q]){$("level").value=q;showSide(0)}
+  run();if(scroll)$("balance").scrollIntoView();
+}
+function checkWord(){
+  let raw=$("word").value.trim().split(/[\s,，、]+/);
+  if(raw.length!==w.length||!raw.every(x=>/^\d+$/.test(x)&&Number(x)>0&&Number(x)<d)){
+    $("error").textContent="请填写 "+w.length+" 个 1 到 "+(d-1)+" 之间的整数。下方保留上次计算结果。";return;
+  }
+  w=raw.map(Number);run();
+}
+function tweak(){
+  const original=(q===69?data.boundary:levels[q])[1];
+  for(let step=1;step<d;step++)for(let a=0;a<w.length;a++)for(let b=0;b<w.length;b++){
+    if(a===b||original[a]+step>=d||original[b]-step<1)continue;
+    const trial=original.slice();trial[a]+=step;trial[b]-=step;
+    if(unitSums(trial).some(s=>2*s!==trial.length*d)){w=trial;run();return}
+  }
+}
+function run(){
+  idx=0;tests=unitSums(w);bad=tests.filter(s=>2*s!==w.length*d).length;
+  $("error").textContent="";$("info").textContent="分子（"+w.length+" 项）";$("word").value=w.join("  ");
+  $("verdict").textContent=(units.length-bad)+" / "+units.length+" 符合";$("verdict").className="status"+(bad?" bad":"");
+  $("units").replaceChildren(...units.map((u,i)=>{
+    const el=button(u,()=>select(i));const fail=2*tests[i]!==d*w.length;
+    if(fail)el.classList.add("failure");
+    el.title="t = "+u+"，余数和 "+tests[i];el.setAttribute("aria-label",el.title+(fail?"，不符合":"，符合"));return el;
+  }));
+  $("jump").hidden=!bad;
+  $("unitnote").textContent=bad?bad+" 个可逆元的余数和不等于目标值，所以这个词不平衡。":"所有可逆元都满足条件。这个词通过了平衡检验。";
+  $("result").textContent=bad?"只差一个倍数，整个有理轨道的检验也会失败。":w.length===8?
+    "八个数对应六维费马超曲面的一个本原特征。还需要证明相应的霍奇类来自代数循环。":
+    w.length%2===1?"奇数长度的词可补上 "+(d/2)+" 这一项。补完以后，对应的费马超曲面维数为 "+(w.length-1)+"。":
+    "这个词对应的费马超曲面维数为 "+(w.length-2)+"。第 7 节解释了如何在不同维数间传递代数性。";
+  select(0);
+}
+function select(i){
+  idx=(i+units.length)%units.length;
+  const t=units[idx],aim=d*w.length/2,ok=tests[idx]===aim;
+  $("current").textContent="次数 "+d+"　·　倍数 "+t;
+  const calc=$("calc");calc.replaceChildren();calc.className=ok?"":"warn";
+  const head=node("div",undefined,"calc-head");
+  for(let s of ["项","乘法","余数占次数之比","余数"])head.append(node("span",s));calc.append(head);
+  w.forEach((a,j)=>{let b=a*t%d,el=node("div",undefined,"calc-row"),strip=node("div",undefined,"strip"),fill=node("i");fill.style.width=(100*b/d)+"%";strip.append(fill);
+    el.append(node("span",j+1),node("span",a+" × "+t),strip,node("b",b));calc.append(el)});
+  $("sum").className="sum"+(ok?"":" warn");$("sum").replaceChildren(node("span","余数和"),node("b",tests[idx]),node("span",ok?"= 目标值":"≠ 目标值"),node("b",aim));
+  $("calcNote").textContent="目标值 = "+w.length+" × "+d+" ÷ 2 = "+aim+"。"+(ok?"当前倍数符合条件。":"当前倍数已经排除这个词。");
+  Array.from($("units").children).forEach((e,j)=>press(e,j===idx));
+}
+function showSide(s){
+  side=s;const n=Number($("level").value),A=cases[n][s],t=A.triples;
+  press($("sideA"),!s);press($("sideB"),!!s);
+  $("triples").textContent="三元组　"+t.map(a=>"("+a.join(", ")+")").join("　");
+  const degrees=[0,0,0],table=$("rows");table.replaceChildren();
+  let G=0,l=n;
+  for(const [k,...ops] of A.groups){
+    let W=0;
+    ops.forEach((a,i)=>{const b=a==="*"?1:Number(a);if(a!=="*"&&b>0)degrees[i]+=k*b;W+=Math.abs(b)*t[i][a==="*"?1:(b>0?0:2)]});
+    W%=n;const g=gcd(n,W);l=gcd(l,W);G+=k*g;
+    const row=node("tr");[k,...ops,W,g,k*g].forEach((a,i)=>row.append(node("td",a,i===4?(W?"hot":"zero"):"")));table.append(row)
+  }
+  let base=n*total(degrees),diff=G-base;
+  $("numbers").replaceChildren();
+  for(const [name,num] of [["层级 × 三列次数之和",base],["分支总数 G",G],["正余量",diff],["正规化的分支数",l]]){
+    const el=node("div");el.append(node("small",name),node("b",num,name==="正余量"?"good":""));$("numbers").append(el)
+  }
+  $("reason").textContent="三列的次数为 "+degrees.join("、")+"。按稿中的公式，典范次数总和至多为 "+n+" × ("+degrees.join(" + ")+") − "+G+" = "+(-diff)+"。正规化后有 "+l+" 个连通分支，每个分支上的上界为 "+(-diff/l)+"。";
+}
+for(const k of [...Object.keys(levels),69]){
+  const n=k===69?data.boundary[0]:levels[k][0];
+  $("presets").add(new Option((k===69?"边界例子":"层级 "+k)+" · 次数 "+n,k));
+}
+for(let h=3;h<=8;h++){const x=node("div");x.append(node("span","长度 "+h));for(let k of Object.keys(levels).filter(k=>levels[k][1].length===h))x.append(button(k,()=>choose(k,true)));$("lengths").append(x)}
+for(let k of Object.keys(cases))$("level").add(new Option(k,k));
+$("level").onchange=()=>showSide(side);$("sideA").onclick=()=>showSide(0);$("sideB").onclick=()=>showSide(1);
+$("presets").onchange=()=>choose($("presets").value);$("reset").onclick=()=>choose(q);$("mutate").onclick=tweak;$("apply").onclick=checkWord;
+$("word").onkeydown=e=>{if(e.key==="Enter")checkWord()};
+$("prev").onclick=()=>select(idx-1);$("next").onclick=()=>select(idx+1);
+$("jump").onclick=()=>select(tests.findIndex(s=>2*s!==d*w.length));
+$("use15").onclick=()=>choose(15,true);
+choose(68);
+</script>
+</body></html>

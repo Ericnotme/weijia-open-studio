@@ -1,0 +1,1838 @@
+\documentclass[11pt,a4paper]{article}
+% Prevent the temporary build directory from changing the PDF trailer ID.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,array,microtype}
+\usepackage[a4paper,top=28mm,bottom=29mm,left=28mm,right=28mm,headheight=14pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{162F42}
+\definecolor{accent}{HTML}{006A68}
+\usepackage[unicode,colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent]{hyperref}
+\hypersetup{pdftitle={Balanced words of length at most eight and Hodge classes on Fermat sixfolds},pdfauthor={Research draft for review}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[L]{\small\sffamily\color{ink} Hodge classes on Fermat sixfolds}
+\fancyhead[R]{\small\sffamily\color{accent} Research draft \enspace / \enspace 21 December 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}AI-generated manuscript \quad $\cdot$ \quad Independent review pending}
+\fancyfoot[R]{\small\sffamily\thepage}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\Hdg}{\operatorname{Hdg}}
+\newcommand{\CH}{\operatorname{CH}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\lev}{\mathcal L}
+\newcommand{\pair}{\mathcal P}
+\newcommand{\sign}{\operatorname{sgn}}
+\newcommand{\uu}{\mathbf u}
+\newcommand{\ones}{\mathbf 1}
+\newcommand{\Nm}{\mathcal N}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\mr}{\mathrm}
+\newcommand{\St}{\mathcal S}
+\newcommand{\wrd}{\mathcal W}
+\newcommand{\ve}{\varphi}
+\newcommand{\tor}{\mathbb T}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\marg}{\mathcal M}
+\newcommand{\ddagmark}{\textsuperscript{\(\dagger\)}}
+\DeclareMathOperator{\im}{im}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\input{triples.tex}
+\input{word_tables.tex}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\color{accent}\small RESEARCH DRAFT \enspace / \enspace ALGEBRAIC GEOMETRY}
+\hfill{\sffamily\small 21 December 2026}
+\par\noindent{\color{accent}\rule{\linewidth}{0.8pt}}\par
+\vspace{5mm}
+{\raggedright\color{ink}\LARGE\bfseries Balanced words of length at most eight\\[2pt]
+and Hodge classes on Fermat sixfolds\par}
+\vspace{3mm}
+\noindent{\sffamily\small AI-generated working manuscript. Independent mathematical review is pending.}\par
+\vspace{2mm}
+\begin{abstract}
+We propose a direct proof of the rational Hodge conjecture for Fermat
+sixfolds of every degree, avoiding theorems on CM abelian varieties.
+We reduce balanced words of length at most eight to fourteen two-factor
+levels. Allowing arbitrary lifts, we compute the least lengths of the
+fourteen classes and the dimensions of the spaces they span at each length. The proof uses bounded integral tests
+on layers of the ordinary distribution, two small residual calculations at
+large primes, and four complementary projections at level \(420\).
+For six levels, explicit incidence data give pairs of uniruled threefold
+quotients. Their third cohomology reduces the required classes to divisors.
+We give the remaining geometric arguments and a toric application to smooth
+Delsarte hypersurfaces. We also give a single testing degree in every
+fixed even dimension and consequences for products of Fermat varieties.
+This is an unreviewed argument for a special family.
+The general Hodge conjecture remains open.
+\end{abstract}
+
+\section{The problem and the result}\label{sec:intro}
+For a smooth projective complex variety \(X\), put
+\(\Hdg^r(X)=H^{2r}(X,\Q)\cap H^{r,r}(X)\).
+Write \(\mathrm{HC}(X)\) for the surjectivity of
+\(\cl\colon\CH^r(X)_{\Q}\to\Hdg^r(X)\) in every codimension \(r\).
+Let
+\[
+ X_d^n=\{x_0^d+\cdots+x_{n+1}^d=0\}\subset\PP^{n+1}_{\C}.
+\]
+A \emph{label} is \(4\) or an odd prime. Use the set
+\begin{equation}\label{eq:list}
+ \lev=\{12,15,20,21,28,33,35,39,44,51,52,55,57,68\}.
+\end{equation}
+Each element of \(\lev\) is a product of two distinct labels.
+\begin{theorem}\label{thm:main}
+For \(d\ge 2\) and \(0\le n\le 6\), \(\mathrm{HC}(X_d^n)\) holds.
+The same conclusion holds in arbitrary dimension if every product of two
+distinct labels dividing \(d\) belongs to \(\lev\) and no product of four
+distinct labels divides \(d\).
+\end{theorem}
+For the sixfold, the issue is the middle group \(H^6\). Section~\ref{sec:products} gives a
+single test degree in each fixed even dimension (Corollary~\ref{cor:finite})
+and consequences for products and Jacobians. Section~\ref{sec:sharp}
+computes the dimensions of the spaces generated by balanced words of
+length at most \(h\), for \(1\le h\le8\). They are, in order,
+\[
+                    0,\ 0,\ 5,\ 7,\ 8,\ 10,\ 13,\ 14.
+\]
+The passage to arbitrary multiples of the degree is part of this assertion.
+Section~\ref{sec:toric} proves the following application.
+\begin{corollary}\label{thm:del}
+Let \(Y\subset\PP^{n+1}_{\C}\), \(1\le n\le 6\), be a smooth hypersurface
+given by \(n+2\) nonzero monomials of the same positive degree with
+invertible exponent matrix. Then \(\mathrm{HC}(Y)\) holds.
+\end{corollary}
+
+\paragraph{A broader route through complex multiplication.}
+The preprints \cite{CMpre,VHS} give proofs of the rational Hodge
+conjecture for CM abelian varieties. See also \cite[Theorem 2.1]{Milne}.
+Accepting that theorem, the geometric conclusion on Fermat varieties
+already follows in \emph{all} dimensions and degrees. To spell out
+the implication, the Jacobian of a Fermat curve has CM. The diagonal
+group acts on its first cohomology with distinct one-dimensional
+characters. Its rational group algebra therefore has commutative
+semisimple image of dimension \(2g\) in the rational endomorphisms
+of the Jacobian. There are no real characters in this first
+cohomology by the triple condition. Genus zero contributes only
+ambient classes. Products of these Jacobians have CM. Restriction
+to the curves realizes their full \(H^1\), so the rational Hodge
+conjecture for these abelian varieties gives it for products of
+Fermat curves by K\"unneth, with the other degrees supplied by
+points and fundamental classes.
+
+The Shioda--Katsura map \cite[Theorem 1.7]{SK} to \(X_d^n\) for
+\(n\ge2\) is generically finite from the blowup of
+\(X_d^{n-1}\times X_d^1\) along \(X_d^{n-2}\times X_d^0\).
+The blowup decomposition and trace, applied with arbitrary other
+Fermat factors, finish the induction on the sum of the dimensions
+of factors of dimension at least two. Thus we make no claim to
+be the first to settle the sixfold case. The argument below does
+not use the CM theorem. It gives bounded words, small auxiliary
+levels, explicit geometric representatives and arithmetic obstructions
+for a restricted list of generators.
+
+\paragraph{Context for this approach.}
+The character description comes from Shioda \cite{Shioda}.
+Shioda--Katsura \cite{SK} and Aoki \cite{Aoki} give the geometric
+operations on characters. The length viewpoint in \cite{MMRV}, in particular
+Remark 4.15, suggests the extra levels \(44,51,52,68\) in passing from
+fourfolds to sixfolds. Barez \cite{Barez} gives a length-six argument.
+We follow his arithmetic framework. Specifically,
+\eqref{eq:W}, Lemmas~\ref{lem:F} and~\ref{lem:bal},
+\eqref{eq:seq}--\eqref{eq:Y} and the sign calculation in
+Lemma~\ref{lem:parity} are taken from or adapted from
+\cite[Sections 3 and 5]{Barez}. We include proofs for clarity. Our arguments for length eight are
+in Sections~\ref{sec:smallv}--\ref{sec:420}. In particular, the exclusion
+at \(420\) builds on \cite[Section 5]{Barez} by detecting three distinct
+orders missing different labels.
+For related parity and least-length results, including the role of
+lifts and the four-label level \(420\), see \cite{Peterson,Saller}.
+We use layer quotients directly, without a recursion for lower parts
+of Aoki's exceptional words. For computational bounds on particular
+lifts see also \cite{Ellison,Sonny}.
+
+Our geometric argument draws on the cyclic product quotients and the
+incidence construction in \cite{LR117}, the permutation quotient in
+\cite{LR180,Barez}, and the six-curve strategy at \(68\) described in
+the abstract of \cite{Geiger}. The incidence tables here were found by a
+separate search and are checked directly. The argument does not assume
+the generalized Hodge conjecture for Fermat threefolds. The cited work
+includes recent unrefereed and AI-assisted manuscripts. We give the
+arguments needed from them explicitly.
+
+\section{Characters and the arithmetic statement}\label{sec:words}
+Set \(C_d=d^{-1}\Z/\Z\), \(G_d=(\Z/d)^\times\), and
+\(B(x)=\{x\}-1/2\) for nonzero \(x\in\Q/\Z\), with \(B(0)=0\).
+A signed word is a finite sum of symbols \([x]\), \(0\ne x\in C_d\),
+with integer coefficients. Its length is the sum of absolute coefficients,
+or the number of letters in a displayed list before cancellation. Its
+order is the least common denominator. We call the word \emph{balanced} if
+\begin{equation}\label{eq:balance}
+ \sum_x n_x B(tx)=0\qquad (t\in G_d).
+\end{equation}
+This test is unchanged upon enlarging \(d\) by a multiple. In arithmetic
+identities we use the relations
+\begin{equation}\label{eq:rel}
+ [x]+[-x]=0,\qquad [1/2]=0,\qquad
+ [z]=\sum_{qy=z}[y]\quad(q\text{ prime},\ z\ne 0,\ q\ord(z)\mid d).
+\end{equation}
+Use the half only if \(2\mid d\). All relations preserve balance.
+A negative letter can be replaced by its opposite. For the empty word
+all assertions about generation are automatic.
+
+\begin{theorem}[Arithmetic reduction]\label{thm:arith}
+At level \(d\), any balanced word of length at most eight is an integral
+combination, modulo \eqref{eq:rel}, of balanced words at levels
+\(q\in\lev\) dividing \(d\). At each such level one word suffices.
+\end{theorem}
+
+For even \(h=n+2\), a positive balanced word \(x_i=a_i/d\)
+has \(\sum a_i\equiv 0\bmod d\) by the test at 1.
+Each ordered tuple of nonzero residues with this congruence labels a line
+in the primitive middle cohomology of \(X_d^n\) under the diagonal group
+\(\mu_d^{h}/\mu_d\). The second Hodge index of the line is
+\(\sum_i\{x_i\}-1\), as follows from the residues with Jacobian monomial
+\(\prod x_i^{a_i-1}\), using the \(x_i\) here as homogeneous coordinates.
+For \(n=0\) use reduced cohomology. The coefficient Galois group of the
+character projectors multiplies the labels by \(t\in G_d\). Thus the
+rational primitive Hodge subspace complexifies to the sum of precisely the
+lines satisfying \eqref{eq:balance}. Indeed the smallest rational diagonal
+subrepresentation containing a line contains its full orbit, and an orbit
+of middle-type lines descends by the sum of its projectors. The Hodge
+subspace is stable under the diagonal group, which acts algebraically.
+
+Call a line algebraic if it lies in the complexification of the rational
+span of cycle classes. Algebraicity of the lines of a full orbit implies
+algebraicity of its rational subspace by extension of scalars.
+Lefschetz's theorems take care of all nonmiddle groups and the ambient
+middle line. In Section~\ref{sec:geom} we explain why the arithmetic
+calculus applies to algebraic lines.
+
+\section{Integral coordinates for distributions}\label{sec:dist}
+We recall the ordinary distribution \cite{Kubert} in the form of
+\cite[Section 3]{Barez}. Let \(U_d\) have generators \([x]\) for
+\(x\in C_d\), with only the distribution relations in \eqref{eq:rel},
+including \(z=0\) for \(q\mid d\). At zero these say
+\(\sum_{i=1}^{q-1}[i/q]=0\). The generator \([0]\) splits off freely.
+Write \(c[x]=[-x]\) and \(\sigma_s[x]=[sx]\) for a unit \(s\).
+
+For coprime \(P,m\), with \(P\) a prime power or \(1\), put \(T=G_P\)
+(a singleton for \(P=1\)). Let \(W(P,m)\) have symbols
+\((u;y)\), \(u\in T,\ y\in C_m\), with relations
+\begin{equation}\label{eq:W}
+ (u;y)=\sum_{qz=y}(q^{-1}u;z)
+       \qquad(q\text{ prime},\ q\ord(y)\mid m).
+\end{equation}
+Here \(\ord(0)=1\). Negation acts on both coordinates.
+In particular \(W(1,m)=U_m\). For \(e\mid m\), define
+\[
+ V_e=\bigotimes_{\ell^\nu\parallel e}
+ \frac{\Z[G_{\ell^\nu}]}{\langle\text{fiber sums for }
+             G_{\ell^\nu}\longrightarrow G_{\ell^{\nu-1}}\rangle},
+ \qquad V_1=\Z .
+\]
+A fiber sum is the sum of the basis vectors over a fiber.
+Write \(\delta_b\) for the image of \(b\in G_e\) using the Chinese
+remainder theorem. Delete one unit in each local fiber to get bases.
+Their coordinate functions are products of differences of indicators
+in a common local fiber. In particular \(V_e=0\) if \(2\parallel e\).
+Give \(V_e\otimes\R\) the quotient of the \(\ell^1\) norm on
+\(\R[G_e]\). A nonzero integral vector has norm at least one by the
+coordinate functions. For multiple first labels use the sum of these norms.
+
+\begin{lemma}[Layer projections]\label{lem:F}
+Filtering \(W(P,m)\) by the order \(e\) of \(y\) in increasing order
+gives free graded pieces \(\Z[T]\otimes V_e\).
+The retained symbols form an integral basis. There are rational maps \(F_f\)
+to \(\Q[T]\otimes V_f\) which vanish on the symbol \((u;b/e)\) in lowest
+terms unless \(f\mid e\), and otherwise equal
+\begin{equation}\label{eq:F}
+ F_f(u;b/e)=\frac{\ve(f)}{\ve(e)}
+    \prod_{\ell\mid e,\ \ell\nmid f}(1-R_\ell)
+    \big(\delta_{u e/f}\otimes\delta_{b\bmod f}\big).
+\end{equation}
+Here the product is over primes, \(R_\ell\) multiplies both labels by
+\(\ell^{-1}\), and \(\ve\) is Euler's totient function.
+For the zero second coordinate take \(e=1\). On a single symbol the norm
+is at most \(2\), and at most \(1\) unless \(f\) is odd and \(2\parallel e\).
+\end{lemma}
+
+\begin{proof}
+To verify the projections, use complex characters, writing \(\rho\)
+for a character of \(T\) and \(\chi\) for a primitive character modulo
+\(f\) (including the trivial one for \(f=1\)). These functionals separate
+\(\C[T]\otimes V_f\), since the characters killed by passage to fiber
+quotients are precisely those factoring through a smaller modulus. The
+scalar value proposed for a symbol with \(f\mid e\) is
+\[
+ \frac{\ve(f)}{\ve(e)}\rho(ue/f)\chi(b)
+ \prod_{\ell\mid e,\ \ell\nmid f}(1-\rho(\ell)^{-1}\chi(\ell)^{-1}).
+\]
+Consider division by \(q\) in \eqref{eq:W}. On the children of order
+\(qe\) the numerator still reduces to \(b\) modulo \(f\), and the change
+in the first label cancels the factor \(q\) in \(qe/f\).
+Their number cancels the change of totient. If \(q\nmid e\) the product
+also gains a factor \(1-(\rho(q)\chi(q))^{-1}\), completed to one by
+the child of order \(e\). If \(f\nmid e\) but \(f\mid qe\), the order-\(qe\)
+numerators form a coset of the kernel of \(G_{qe}\to G_e\) on which
+the sum of \(\chi\) is zero by its conductor. This proves compatibility.
+
+For spanning, use the relations with child order \(e\) to discard
+the selected unit in each local fiber. All correction terms have order
+properly dividing \(e\), and within a layer each elimination reduces the
+number of discarded local coordinates. At \(e=f\) the projection is
+the identity in the retained coordinates. Applying it at the largest
+order of a putative relation proves independence. Finally a new prime
+power \(\ell^\nu\) contributes at most \(2/\ve(\ell^\nu)\) to the norm
+bound, and raising an existing exponent contributes at most one.
+\end{proof}
+
+\begin{lemma}\label{lem:bal}
+Balance is equivalent to \(cw=w\) in \(U_d\). The group of balanced
+words modulo \eqref{eq:rel} is
+\(\ker(1-c)/(1+c)U_d\) with the summand of \([0]\) removed.
+\end{lemma}
+\begin{proof}
+Over \(\C\) the layer \(V_e\) retains exactly the Dirichlet characters
+of conductor \(e\), each once, so \(U_d\otimes\C\) contains each character
+of \(G_d\) once. The test \([x]\mapsto(B(tx))_{t\in G_d}\) respects
+distribution and kills the even part. For a primitive odd character
+\(\chi\) of conductor \(e\) the Fourier coefficient on \([1/e]\) is a
+nonzero multiple of \(\sum_{b\in G_e} b\chi(b)\) using positive
+representatives. Nonvanishing follows from
+\(L(0,\chi)=-e^{-1}\sum b\chi(b)\), the functional equation and
+\(L(1,\bar\chi)\ne0\) \cite{Davenport}. The kernel is therefore exactly
+the even part. Freeness gives the integral assertion. The relations at
+zero follow from pairs and the half. The norms \((1+c)[x]\) are pairs,
+and the half vanishes by the distribution at zero for \(2\).
+\end{proof}
+
+\subsection{The two parity groups}
+For any lattice \(M\) with involution \(c\), put
+\[
+ H^+(M)=\ker(1-c)/(1+c)M,\qquad H^-(M)=\ker(1+c)/(1-c)M.
+\]
+The two-periodic complex with alternating maps \(1-c,1+c\) gives the
+usual exact sequence for a short exact sequence of such lattices.
+
+\begin{lemma}\label{lem:parity}
+Both groups vanish for \(V_f\) if \(f\) has an exact factor \(2\), a
+factor \(2^\nu\) with \(\nu\ge 3\), or an odd prime to exponent at least
+two. If \(f\) is a product of \(j\) distinct labels, the only nonzero
+group is \(H^{(-1)^j}(V_f)\), of order two. In this last group one detects
+the nonzero element by summing the coefficients modulo two in any
+\emph{sign rectangle}, the product of one pair \(\{b,-b\}\) at each label.
+\end{lemma}
+\begin{proof}
+An exact factor \(2\) gives the zero module. For the indicated higher
+powers, opposite fibers are distinct. The summands over a pair of fibers
+are exchanged, so both groups vanish even after tensoring with the other
+factors. For a label \(\ell\), tensor the exact sequence
+\(0\to\Z\to\Z[G_\ell]\to V_\ell\to0\), with \(1\) sent to the full sum,
+by the remaining factors. Again the middle term has exchanged summands.
+The exact sequence interchanges the two groups. Start with \(H^+(\Z)=
+\Z/2\) and \(H^-(\Z)=0\). In each local factor the sum of one unit from
+each opposite pair is anti-invariant modulo the full sum. The product
+of these sums counts once in every rectangle. Fiber sums and images of
+\(1\pm c\) count evenly, proving the test.
+\end{proof}
+
+If a fixed vector in \(U_d\) has leading component a norm, lift that norm
+integrally and subtract it. Only proper divisors of the removed order can
+be introduced. Thus, whenever a balanced word at a two-label level has
+odd rectangle counts there, it generates that level modulo \eqref{eq:rel}.
+Only the zero-symbol summand could remain after the lower layers, and
+nonzero symbols never introduce it in \(U_d\). We will exhibit the
+generators for \eqref{eq:list} in Section~\ref{sec:geom}.
+
+\subsection{Separating one prime}
+We recall \cite[(3.4)--(3.7)]{Barez}.
+Write \(d=P m\) with \(P=p^a>2\), \(p\nmid m\), and set \(W=W(P,m)\).
+The map \(N:U_m\to W\), \([y]\mapsto\sum_{u\in T}(u;y)\), is injective
+by the basis above. We have an exact sequence
+\begin{equation}\label{eq:seq}
+ 0\longrightarrow U_m\xrightarrow{\ (N,\ \sigma_{p^{a-1}}-\sigma_{p^a})\ }
+ W\oplus U_m\longrightarrow U_d\longrightarrow 0.
+\end{equation}
+The last map sends \((u;y)\) to \([u/P+y]\) and includes \(U_m\).
+Indeed, expand each letter of positive \(p\)-exponent \(k\) as
+\begin{equation}\label{eq:expand}
+ [u/p^k+y]\longmapsto
+ \sum_{t\in T,\ t\equiv u\bmod p^k}(t;p^{k-a}y),
+ \qquad p\nmid u,\quad y\in C_m ,
+\end{equation}
+where negative powers act by inverse units. Thus the last map is
+surjective, since the expansion is obtained by repeated distribution.
+Distribution over a \(p\)-free point gives
+\([y]-[p^{-1}y]=N[p^{-a}y]\) in \(U_d\), so the composite is zero.
+By Lemma~\ref{lem:F}, \(\mathrm{rank}\,U_e=\ve(e)\), summing the numbers
+of characters of each possible conductor. Thus the kernel has rank
+\(\ve(P)\ve(m)+\ve(m)-\ve(d)=\ve(m)\). The image of the first map is
+primitive since \(N\) is the diagonal inclusion in the retained bases.
+This proves exactness over \(\Z\).
+Every layer of \(W\) has distinct paired first labels \(u,-u\).
+Consequently \(H^+(W)=H^-(W)=0\), by the exact sequences of the filtration.
+
+Write \((\gamma,Z)\) for the expanded positive-\(p\) part and the
+\(p\)-free part of a balanced word. Lemma~\ref{lem:bal} gives a unique
+\(Y\in U_m\) satisfying
+\begin{equation}\label{eq:Y}
+ (1-c)\gamma=NY,\qquad (1-c)Z=(\sigma_{p^{a-1}}-\sigma_{p^a})Y,\qquad cY=-Y .
+\end{equation}
+The last assertion follows from injectivity. We may delete any nonempty
+sublist zero modulo \eqref{eq:rel}, restarting at the new order. Hence
+when studying a nonempty word we may assume it is reduced in this sense.
+If \(p\) divides its order, \(Y\ne0\), since otherwise \(\gamma\) is a norm
+in \(W\) and its sublist is zero modulo the relations.
+
+\subsection{A uniform bound at arbitrary length}\label{sec:allbound}
+The following refinement of \cite[Proposition 3.3]{Barez} counts both
+opposite fibers as soon as they are distinct. It gives an effective
+version of the fixed-dimension reduction discussed in
+\cite[Section 4.3]{MMRV}. We bound the actual order after deletion.
+The ambient degree of a short word can always be enlarged.
+
+\begin{proposition}\label{prop:all}
+Let a nonempty reduced balanced word have \(h\) letters and order \(d\).
+If \(p^a\parallel d\), let \(h_p\) be the number of letters whose order is
+divisible by \(p\). Then
+\[
+  (2a-1)(p-1)\le 4h_p\quad(p\text{ odd}),\qquad
+  a\le h_2+1\quad(p=2).
+\]
+For odd \(d\), replace \(4h_p\) by \(2h_p\).
+\end{proposition}
+\begin{proof}
+The case \(p^a=2\) is immediate. Otherwise use \eqref{eq:expand}.
+For \(1\le j\le a\) apply \(1-c\) to the expanded sublist with
+\(p\)-exponents \(k_x\ge j\), obtaining \(\beta_j\in W\).
+All \(\beta_j\ne0\), since a zero would make that nonempty sublist a
+norm in \(W\). By \eqref{eq:Y}, \(\beta_1\) is invariant under all
+first-label multiplications. Subtracting the expansions with \(k_x<j\)
+shows that \(\beta_j\) is invariant under first-label multiplications
+congruent to \(1\bmod p^{j-1}\).
+
+Choose a maximal nonzero basis level for \(\beta_j\), under divisibility.
+Projection there is integral and nonzero by Lemma~\ref{lem:F}. It
+preserves both the invariance just noted and anti-invariance under \(c\).
+Hence the norm is at least the size of a fiber of
+\(G_{p^a}\to G_{p^{j-1}}\), doubled when that fiber and its opposite
+are distinct. The upper bound on this same norm is
+\(\sum_{k_x\ge j}2w_x p^{a-k_x}\), where \(w_x=2\) if the order of
+the \(p\)-free part of \(x\) is exactly divisible by \(2\) to the first
+power, and \(w_x=1\) otherwise.
+
+Divide the bounds by \(p^{a-j+1}\), sum over \(j\) and multiply by
+\(p-1\). For odd \(p\) the lower contributions before multiplication
+are \(1-1/p\) at \(j=1\) and \(2\) at every \(j>1\).
+Consequently
+\[
+ (2a-1-1/p)(p-1)\le
+  2\sum_{k_x>0} w_x(1-p^{-k_x}) < 2\sum_{k_x>0}w_x .
+\]
+Rounding up the left side proves the claim. At \(2\) with \(a\ge2\)
+the lower contributions are \(1/2,1,2,\ldots,2\), and \(w_x=1\).
+This gives \(2a-5/2<2h_2\) and proves the remaining bound.
+\end{proof}
+
+For \(h\ge2\), put
+\begin{equation}\label{eq:univ}
+ D(h)=2^{h+1}\prod_{\substack{3\le p\le4h+1\\p\ {\rm prime}}}
+     p^{\lfloor 2h/(p-1)+1/2\rfloor}.
+\end{equation}
+Every balanced word of length at most \(h\) is therefore congruent by
+deletions to a word of order dividing \(D(h)\), of no greater length.
+All deletions use relations at divisors of the original degree.
+The bound is coarse. The next three sections exploit the small amount
+of available length at \(h=8\).
+
+\section{The possible layers at a large prime}\label{sec:smallv}
+Fix \(p\ge11\) dividing the order of a reduced word of length \(h\le8\).
+In this section we also allow \(p=7\) when \(h\le5\), for use in
+Section~\ref{sec:sharp}.
+Let \(h_+\) count its letters of positive \(p\)-exponent, called active
+letters. All other letters are inactive.
+Choose a maximal \(f\), under divisibility, among nonzero basis levels
+of \(Y\). The projection \(v=F_f(Y)\) is a nonzero integral anti-invariant
+in \(V_f\). This follows since unit actions introduce only proper divisors
+and \(F_f\) vanishes on orders not divisible by \(f\).
+Projecting \eqref{eq:Y} at \(f\) gives \(v\) at each first label.
+By Lemma~\ref{lem:F} and \eqref{eq:expand},
+\begin{equation}\label{eq:basebound}
+ (p-1)\|v\|\le4\sum_{\rm active}p^{1-k}\le4h_+.
+\end{equation}
+For \(f\) even the factor \(4\) improves to \(2\).
+For odd \(f\) consider an odd functional \(L\) on \(V_f\) satisfying
+\begin{equation}\label{eq:tame}
+ |L(\delta_b)|\le1,\qquad
+ |L(\delta_b)-L(\delta_{b/2})|\le1\qquad(b\in G_f).
+\end{equation}
+Then a stronger bound is
+\begin{equation}\label{eq:strong}
+ (p-1)|L(v)|\le 2h_+.
+\end{equation}
+Indeed sum over all first labels in \eqref{eq:F}. The only possible
+loss in the bound \(1\) is the factor \(1-R_2\), which now costs at most
+one by \eqref{eq:tame}. Every remaining new prime costs at most one
+after division by its totient. Apply the resulting bound to both terms
+of \(1-c\) and divide by \(p^{a-1}\). In particular no such functional
+can take absolute value at least two on \(v\).
+
+\begin{lemma}\label{lem:smallv}
+Every maximal \(f\) belongs to \(\{3,4,5\}\). At \(5\), if present,
+\(v\) is the image of the sum of one point from each opposite pair in
+\(G_5\), and \(\|v\|=2\).
+\end{lemma}
+
+\begin{proof}
+We give details of the small factors since the bound on \(\|v\|\) in
+\eqref{eq:basebound} can be \(16/5\) (or \(10/3\) for \(p=7\)).
+
+\emph{An elementary norm observation.}
+For any \(f\) with a local factor other than \(3,4\) and \(V_f\ne0\),
+a nonzero integral eigenvector for \(c\) has norm at least two.
+Indeed choose a product of local differences nonzero on the vector.
+At a prime \(\ell\ge5\) one can take a difference between nonopposite
+points, since the graph joining nonopposites is connected. At a higher
+power other than \(4\), opposite fibers are distinct. Thus the product
+and its negative translate can be chosen with disjoint supports, both
+reading nonzero integers. This proves the assertion by adding the
+absolute readings. It leaves only \(4\) for even \(f\), since \(V_{12}\)
+is even and the even bound in \eqref{eq:basebound} is strictly less than two.
+Also \(f=1\) is impossible.
+
+\emph{Discarding the large local factors.}
+For an odd first power \(\ell\ge11\), the graph on \(G_\ell\) permitting
+ratios outside \(\{\pm1,\pm2,\pm2^{-1}\}\) is connected. For \(\ell\ge13\)
+the allowed set has at least half the group and omits the identity, and for \(11\) it contains
+\(-3\) of order ten. At a higher odd power \(\ell^\nu\) with
+\(\ell^{\nu-1}>3\), two distinct points in the same fiber are neither
+opposite nor related by \(\pm2^{\pm1}\), by reduction.
+Thus if any of these factors occurs, there is a product of differences
+\(D\) nonzero on \(v\) whose support and opposite are disjoint, and whose
+union is disjoint from its double. Then \(L=D-D\circ c\) satisfies
+\eqref{eq:tame} and \(L(v)=2D(v)\), a contradiction.
+The possible odd \(f\) now divide \(315=9\cdot5\cdot7\).
+
+\emph{Tests at the remaining local factors.}
+On \(V_3\) use the odd sign function. For \(5,7\) the odd dual is
+spanned by differences on a single opposite pair. The even dual is
+spanned by differences of indicators of two opposite pairs (each pair
+taken as a set). At \(9\), give the fiber \(\{1,4,7\}\) any permutation
+of \(1,-1,0\), and extend evenly or oddly to the opposite fiber. These
+functions span the two dual eigenspaces. All the tests described have
+values in \(\{0,\pm1\}\) and kill fiber sums.
+
+At \(f=7\), use the three representatives \(1,2,4\). An odd test
+supported on one opposite pair satisfies \eqref{eq:tame}. The three
+differences between opposite coefficients of an integral lift of
+\(v\) have the same parity, since the sum with its reflection is constant.
+They cannot all vanish. If all lie in \(\{1,-1\}\), two agree.
+Put value one on those two representatives, zero on the third, and
+extend oddly. This test satisfies \eqref{eq:tame} since \(2\) permutes
+the three representatives, and reads \(\pm2\). Any larger difference
+already contradicts \eqref{eq:strong}. At \(f=9\) the odd tests above
+satisfy \eqref{eq:tame}, since \(-2\) cycles the three points in the
+first fiber and the sum of any two distinct assigned values has absolute
+value at most one. A nonzero reading is even by Lemma~\ref{lem:parity}.
+
+At \(f=15,21\) use the sign at \(3\) times an even test at \(5\) or \(7\).
+Doubling flips the first sign and permutes the two or three pairs in
+a cycle. The sum of the values on adjacent pairs has absolute value
+at most one. These tests span the odd dual and again all readings are even.
+
+For \(f=35,45,105,315\), \(v\) is in \((1-c)V_f\). This follows from
+Lemma~\ref{lem:parity}, including at \(105\) since a nonzero class there
+would have odd counts on six disjoint rectangles and norm at least six.
+Indeed on each such rectangle the product of the three local sign
+differences is a norm-one test taking an odd integer value.
+Use the product of an odd test supported on one opposite pair at \(5\)
+and a product of the stated tests of total even parity on the remaining
+factors. Doubling moves the support at \(5\) off itself, so
+\eqref{eq:tame} holds. The readings are even and must vanish.
+Thus \(v\) is even at \(5\). The integral even line there is generated
+by \(w=\delta_1+\delta_{-1}\), a primitive element. Hence \(v=w\otimes v'\)
+with \(v'\) integral and odd. Applying the difference of pair indicators
+at \(5\) sends \(w\) to \(2\) and has operator norm at most one.
+The norm observation gives \(\|v\|\ge 2\|v'\|\ge4\), a contradiction.
+
+At \(f=63\) the odd single-pair tests at \(7\) times the even tests at
+\(9\) likewise force \(v\) to be even at \(7\). The two summands for
+the two fibers at \(9\) are exchanged, so both are nonzero and have
+equal norm. Applying a suitable difference in the first fiber yields
+a nonzero integral even vector at \(7\), of norm at least two. The other
+fiber contributes at least two as well.
+
+Finally at \(f=5\) both opposite differences have absolute value at most
+one by the single-pair tests. They have the same parity as above, and
+are not both zero. The lift is therefore, modulo constants, one point
+from each opposite pair. Its norm is two by the norm observation.
+\end{proof}
+
+It follows that \(Y=Y_3+Y_4+Y_5\), omitting levels absent from \(m\).
+The levels are independent off the zero symbol and are stable under
+unit actions. We have \(Y_j=K_j[1/j]\), \(j=3,4\), with
+\begin{equation}\label{eq:K}
+ (p-1)|K_3|\le4h_+,\qquad (p-1)|K_4|\le2h_+ .
+\end{equation}
+If \(Y_5\ne0\), then \(p\le17\), and \(Y_5\) has the form in
+Lemma~\ref{lem:smallv}. In particular \(p\le31\).
+
+\begin{lemma}\label{lem:square}
+For a reduced word of length at most eight, a prime \(p\ge11\) in
+the order has exponent one.
+\end{lemma}
+\begin{proof}
+If \(a\ge2\), take \(\beta=(1-c)\) applied to the expansion of
+letters with exponent \(k\ge2\). This is nonzero by reducedness and
+\(H^+(W)=0\). It is fixed by multiplying the first label by any unit
+\(1\bmod p\), by \eqref{eq:Y} and the expansion for \(k=1\).
+In a maximal nonzero layer its integral coefficients are constant on
+fibers \(T\to G_p\), and at least two opposite fibers are occupied.
+Projection at that layer gives
+\(2p^{a-1}\le4p^{a-2}h_{\ge2}\), where \(h_{\ge2}\) counts these letters.
+Then \(\sum_{\rm active}p^{1-k}\le8-(1-1/p)\lceil p/2\rceil\).
+For \(p\ge13\) this contradicts \eqref{eq:basebound}.
+For \(p=11\), at least six such letters are required. The weighted
+bound forces all eight letters active, rules out \(5\) by its norm,
+and rules out \(4\) by the improved even bound. But then \(Y=Y_3\ne0\),
+and \(Z=0\) contradicts \eqref{eq:Y} since \(11\equiv-1\bmod3\).
+\end{proof}
+
+\section{Residual large-prime calculations}\label{sec:residual}
+Except where stated, \(P=p\ge11\). In the first-label group ring
+put \(A_u=\delta_u-\delta_{-u}\). Write the active letters as \((u;b/e)\), with \(e\)
+the exact order of their \(p\)-free part. The following elimination
+will be used for \(r=5\) and \(r=3\).
+
+\begin{lemma}\label{lem:two}
+For \(P=p\ge7\), suppose \((1-c)\gamma\) belongs to \(W(p,r)\) inside \(W(p,m)\), and at
+most two active letters have \(e\nmid 2r\). One can replace the active
+list, without increasing length or changing \((1-c)\gamma\), by letters
+with \(e\mid 2r\).
+\end{lemma}
+\begin{proof}
+Here and below include only orders present in \(m\). The argument
+uses only \(p\ge 7\). For a denominator
+\(e\) put \(f=e/2\) if \(2\parallel e\), and \(f=e\) otherwise. In the
+first case the identity
+\begin{equation}\label{eq:twosplit}
+ (u;b/(2f))=(2u;b/f)-(u;(b/2)/f)
+\end{equation}
+uses division of \(b\) modulo \(f\) on the right. At the top order \(f\),
+the projection after \(1-c\) has first-label support
+\(\{\pm u,\pm 2u\}\) in this case and \(\{\pm u\}\) otherwise.
+All indicated coefficients are nonzero.
+
+For an outside letter \(f\nmid r\). Choose a maximal such \(f\).
+Cancellation requires two outside letters with the same \(f\), the same
+choice between \(e=f,2f\), and the same \(u\) up to sign. For the last
+assertion, \(\{1,2\}\) in \(G_p/\{\pm1\}\) has trivial stabilizer.
+Using \((1-c)(-u;y)=-(1-c)(u;-y)\), align their first labels and allow
+signed coefficients. At \(f\) we must have \(\delta_b=\pm\delta_{b'}\).
+For the dyadic case read the coefficient at \(2u\).
+
+In the local quotient two distinct unit labels give proportional vectors
+only if they are in the same fiber of size two, when they are negatives.
+This follows by using the deleted-point basis. In the tensor product
+the only possible differences are therefore a flip at the \(2\)-power
+fiber or a flip at the first power of \(3\). If neither occurs the terms
+cancel. For a single flip the coefficients have the same sign.
+A dyadic flip collapses the two terms by \(2\)-distribution to a single
+letter. A flip at \(3\) has \(3\parallel e\). Complete the two terms to
+the three children of their common triple. The parent and the missing
+child have order \(e/3\) in their second coordinates, and first labels
+\(3u,u\) respectively. This replaces the pair by two signed letters.
+If a single outside letter remained, its top projection could not vanish.
+If the latter pair were outside, their first-label supports could not
+agree. Thus either replacement gives the asserted result.
+
+If both flips occur then \(4\mid e\), \(3\parallel e\), and the coefficients
+have opposite signs. Project at \(e/3\), a multiple of \(4\). There the
+dyadic flip survives and the two contributions add. The factor \(1-R_3\)
+cannot kill them since the first labels \(3u,u\) differ even up to sign.
+This contradicts membership in \(W(p,r)\). Finally, negative coefficients
+can be changed into opposite letters for the purpose of \(1-c\).
+\end{proof}
+
+\subsection{Why level 65 does not enter}
+\begin{lemma}\label{lem:five}
+If \(Y_5\ne0\), then \(p=11\).
+\end{lemma}
+\begin{proof}
+The possibilities \(p=13,17\) have \(\sigma_p\) acting transitively on
+\(G_5\), so \(Y_5\) cannot be fixed. Hence \(Z\ne0\) and \(h_+\le7\).
+The norm bound excludes \(17\).
+
+For \(p=13\), choose a functional \(\lambda\) with values \(+1\) on the
+two representatives of \(Y_5\) and \(-1\) on their negatives.
+Sum \(F_5\) over first labels and apply \(\lambda\).
+Before applying \(1-c\), the required value is \(12\), since
+\(\lambda(Y_5)=2\). An entry contributes at most two in absolute value,
+and at most one unless \(e=10\). Indeed the only other potentially
+larger bound is \(e=30\), and there
+\(\tfrac12(1-R_2)(1-R_3)\) is the identity on the odd part at \(5\)
+after summing first labels, since \(3=2^{-1}\bmod 5\) and \(2^2=-1\bmod 5\).
+Thus at least five letters have \(e=10\). At most two other letters
+can contribute to \(F_3\) or \(F_4\), forcing \(Y_3=Y_4=0\) by the
+bounds of \eqref{eq:K} applied to these entries alone.
+By Lemma~\ref{lem:two} we may use at most seven active letters with
+\(e\in\{1,2,5,10\}\).
+
+Expand \(10\) by \eqref{eq:twosplit} and apply \(1-c\). At each
+\(u\in G_{13}\) let \(d_u\) be the four integer coefficients at order
+five, before reduction modulo the full sum. Then \(d_u\) is the
+indicator of the chosen two representatives plus a constant vector.
+Its \(\ell^1\) norm is at least two, and \(d_{-u}(b)=-d_u(-b)\).
+Write \(D_u=\sum_b d_u(b)\), an odd multiple of two.
+Put
+\[
+ H=\sum_{e=1}A_u+\sum_{e=2}(A_{2u}-A_u).
+\]
+Formula \eqref{eq:F} at \(f=1\) gives
+\begin{equation}\label{eq:first5}
+  (\sigma_5-1)D=-4H ,
+\end{equation}
+where \(\sigma_s\) multiplies first labels by \(s\).
+The twelve norms cost at least \(24\) in total and a single original
+letter costs at most four at order five. Thus at most one letter
+enters \(H\), so \(|\supp H|\le4\). Yet multiplication by five has
+three cycles of length four on \(G_{13}\). Each cycle has at least two
+changes in \(D\), since \(5^2=-1\bmod13\) and \(D_{-u}=-D_u\ne0\).
+This contradicts \eqref{eq:first5}.
+\end{proof}
+
+\subsection{The primes from 23 to 31}
+\begin{lemma}\label{lem:23}
+No prime \(p\ge23\) occurs in the order of a reduced balanced word of
+length at most eight.
+\end{lemma}
+\begin{proof}
+By Lemmas~\ref{lem:smallv} and \ref{lem:square}, and \eqref{eq:K},
+\(p=23,29,31\) and, up to negation, \(Y=[1/3]\).
+Write \(\lambda_3\) for the odd sign on \(G_3\), with \(\lambda_3(1)=1\).
+Summing \(F_3\) over first labels and using \(\lambda_3\), the required
+total before \(1-c\) is \((p-1)/2\). A letter has absolute contribution
+at most two at \(e=6\), at most one otherwise. For \(e\ne6\) equality
+at one is possible only for \(e=3,12,30\). These bounds follow by taking
+\(\ve(3)/\ve(e)\) times the product of the factors
+\(1-\lambda_3(\ell^{-1})\) at new primes. At \(23,29\) the inactive part
+is nonzero by \eqref{eq:Y}. We obtain
+\[
+\begin{array}{c|ccc}
+p&23&29&31\\\hline
+h_+\text{ at most}&7&7&8\\
+\text{total required}&11&14&15\\
+\#\{e=6\}\text{ at least}&4&7&7 .
+\end{array}
+\]
+Thus Lemma~\ref{lem:two} applies with \(r=3\) except possibly when
+\(p=23\) and all three other entries are outside. In that case
+each has \(e=12\) or \(30\) and has \(\lambda_3(b)=1\) by equality.
+At \(f=15\) each order-\(30\) entry, expanded by \eqref{eq:twosplit},
+contributes after \(1-c\) and \(\lambda_3\) a positive point of \(V_5\)
+at each of the four distinct labels \(\pm u,\pm 2u\). The signs agree
+because \(2=-1\bmod 3\). At most three positive points at a first label
+cannot sum to zero in \(V_5\). So there are no order-\(30\) letters.
+At \(f=12\) the product of the two local sign functions then gives
+three terms \(\pm A_u\), which cannot sum to zero by counting modulo
+two on the pairs \(\{\pm u\}\).
+
+We may therefore suppose that the orders are \(1,2,3,6\).
+With all letters taken positive, set
+\[
+ D=\sum_{e=3}A_u+\sum_{e=6}(A_{2u}-A_u),\qquad
+ H=\sum_{e=1}A_u+\sum_{e=2}(A_{2u}-A_u).
+\]
+Projection at \(f=1\) and reduction of the \(f=3\) equation modulo two give
+\begin{equation}\label{eq:D}
+ (\sigma_3-1)D=-2H,\qquad D_u\equiv1\pmod 2\quad(u\in G_p).
+\end{equation}
+For the parity assertion expand \(e=6\) at \(3\). Each occurrence at
+a label contributes one modulo two, independently of the local sign.
+At \(29,31\) the required total rules out any \(e=1,2\) letter.
+Then \(D\) is invariant under \(3\), whereas \(3^{14}=-1\bmod29\)
+and \(3^{15}=-1\bmod31\), a contradiction.
+
+At \(23\), let \(S=\langle3\rangle\) in \(G_{23}\). Its size is eleven,
+\(-1\notin S\), and \(2=3^7\). Each \(A_u\) sums to \(\pm1\) over \(S\),
+and each \(A_{2u}-A_u\) sums to zero. In particular
+\(|\sum_S D|\le3\), as at least four letters have \(e=6\).
+If \(H=0\), \(D\) is constant and odd on \(S\), which is impossible.
+At least six letters are needed to give total eleven, so exactly one
+enters \(H\). Summing \eqref{eq:D} over \(S\) shows it has \(e=2\).
+The remaining six consist of five at \(6\) and one at \(3\) by the
+required total and parity. Thus the eleven positions on \(S\) receive
+eleven contributions of absolute value one. All \(D_u\) on \(S\)
+equal \(\pm1\) and \(|\sum_S D|=1\). But \eqref{eq:D} puts the two
+changes of sign seven steps apart on the \(3\)-cycle of length eleven.
+The two runs have lengths seven and four, forcing
+\(|\sum_S D|=3\), a contradiction.
+\end{proof}
+
+\subsection{Removing the large primes}\label{sec:remove}
+For each nonzero \(Y_j\), the possible \(pj\) now belong to
+\[
+ \{33,44,55,\ 39,52,\ 51,68,\ 57\}.
+\]
+At \(5\) only \(p=11\) remains and \(\sigma_p\) is the identity.
+At \(3,4\), it is either the identity or negation on \(Y_j\).
+Choose \(\gamma_j\in W(p,j)\) with
+\((1-c)\gamma_j=NY_j\), possible by \(H^-(W(p,j))=0\).
+Take \(Z_j=0\) if \(\sigma_p Y_j=Y_j\), and \(Z_j=Y_j\) otherwise.
+Then \((\gamma_j,Z_j)\) is balanced at \(pj\) by \eqref{eq:seq}.
+After subtracting these words the remaining active part is a norm in
+\(W\), hence zero modulo \eqref{eq:rel}. The remaining \(p\)-free
+word is balanced and has length at most
+\[
+ h-h_++|K_3|+|K_4|
+ \le h-h_++\frac{6h_+}{p-1}<h .
+\]
+All steps are at divisors of the given level. Repeating gives pair
+levels in \(\lev\) and a word supported only on \(2,3,5,7\).
+
+\section{Four complementary projections at 420}\label{sec:420}
+Assume \(d\) has only the prime factors \(2,3,5,7\). By
+Lemma~\ref{lem:parity} the only potential level above pairs is \(420\).
+Suppose \(420\mid d\), and that after stripping higher layers by norms
+there is a nonzero class at \(420\).
+Call an original letter \([b/n]\), in lowest terms, \emph{full} if
+\(420\mid n\), and give such a letter weight \(w_n=\ve(420)/\ve(n)\).
+We can take all letters positive. Use the following notation for
+the local sign functions. For a label \(\ell\), let \(E_\ell(b)\) be
+the vector with coordinates
+\[
+  \ones_{b=a}-\ones_{b=-a}\qquad
+    (a\in G_\ell,\ 0<a<\ell/2),
+\]
+with equalities modulo \(\ell\). Multiplication by a unit acts by
+a signed permutation on these vectors. The labels \(3,4\) give scalars.
+
+\begin{lemma}\label{lem:full}
+All six coordinates of
+\[
+ S=\sum_{\rm full} w_n E_3(b)E_5(b)\otimes E_7(b)
+\]
+belong to \(1+2\Z_{(2)}\), where \(\Z_{(2)}\) has odd denominators.
+In particular there are at least six full letters.
+\end{lemma}
+\begin{proof}
+Apply the displayed formula to signed words with values in \(\Q/2\Z_{(2)}\)
+coordinatewise, defining the contribution of every nonfull letter to
+be zero. It kills pairs and the half. Above a full letter, each
+\(q\)-division multiplies the denominator by \(q\), keeping the numerators
+unchanged modulo \(420\), with weight divided by \(q\). When an odd
+prime missing from the denominator enters for the first time, the new
+full terms run through a whole unit fiber at that prime and their
+local sign sum vanishes. The only other transition to full letters is
+from \(2e\) to \(4e\), with \(e\) odd and \(105\mid e\). The two
+contributions coincide and their weights \(\ve(105)/\ve(e)\) have
+odd denominators. Thus this test respects \eqref{eq:rel}, even though
+individual weights in the original list can have even denominator.
+After removing higher layers, it counts exactly the six sign rectangles
+at \(420\) modulo two, since \(4\) has just one opposite pair.
+Lemma~\ref{lem:parity} proves the assertion.
+\end{proof}
+
+Each full letter occurs in just one cell of a two-by-three array indexed
+by the sign pairs at \(5,7\). Every cell is occupied. At most eight
+letters would give a singleton cell in each row. We show that at least
+three additional letters are necessary.
+
+For \(f=105,140,60\) let \(S_f\) be the sum over full letters with weight
+\(w_n\) of the tensor of all \(E_\ell(b)\) for labels dividing \(f\),
+in increasing order. Denote the prime absent from \(f\) by \(s\).
+After applying these odd tests to \(F_f\) in \(U_d\), the full letters
+contribute
+\begin{equation}\label{eq:omitted}
+ \frac{\ve(f)}{\ve(420)}(1-R_s)S_f.
+\end{equation}
+This follows directly from \eqref{eq:F}. Since there are three sign
+functions, the whole projection must vanish by balance. In all three
+cases \(1-R_s\) is invertible. For \(105\), \(R_2^6=-1\) on the tensor,
+using \(2^6\equiv1,-1,1\) at \(3,5,7\). For \(140\),
+\(R_3^6=-1\), using \(3^6\equiv1,-1,1\) at \(4,5,7\).
+For \(60\), \(R_7^2=-1\), using \(7^2\equiv1,1,-1\) at \(3,4,5\).
+
+Now \(S_{105}=S\ne0\) and \(S_{140}\ne0\) by any singleton cell.
+To see \(S_{60}\ne0\), fix a row \(a\) at \(5\). At \(420\), test
+\(F_{420}\) by the signs at \(3,4\), the \(a\)-coordinate of \(E_5\),
+and a difference between indicators of two opposite pairs at \(7\).
+This odd test must vanish, so the sums of \(w_n E_3(b)E_4(b)E_{5,a}(b)\)
+in the three cells of that row coincide. One is a singleton and hence
+nonzero. Their sum, the \(a\)-coordinate of \(S_{60}\), is nonzero.
+
+Each of \eqref{eq:omitted} therefore needs a nonfull letter of order
+divisible by its \(f\). Any two of \(105,140,60\) have least common
+multiple \(420\), so these letters are distinct. This requires at least
+\(6+3=9\) letters. The contradiction eliminates the four-label class.
+
+\begin{proof}[Proof of Theorem~\ref{thm:arith}]
+Apply Section~\ref{sec:remove}, then the preceding argument and
+Lemma~\ref{lem:parity}, peeling off norms at each layer. For the remaining
+two-label layers one can use any balanced generators with odd rectangle
+counts. The next sections supply precisely these generators, including
+signed representatives at \(33,39,55\) obtained by \eqref{eq:lower} below.
+\end{proof}
+
+\section{Transport of algebraic classes}\label{sec:geom}
+
+\begin{lemma}[{\cite[Lemma 2.1]{Barez}}]\label{lem:transport}
+At any common level, the balanced words giving algebraic lines form
+a subgroup modulo \eqref{eq:rel}. To interpret this assertion, replace
+minus signs by opposite entries, complete an odd length by a half,
+and count the empty word as algebraic. The property is unchanged by
+any enlargement of the level.
+\end{lemma}
+\begin{proof}
+Raising coordinates to the power \(M/d\) gives a finite morphism
+\(X_M^n\to X_d^n\) for \(d\mid M\). Pullback sends each character line
+injectively to the same rational labels at level \(M\), by equivariance
+and trace. Pushing forward and dividing by the degree reverses this step.
+Permutations of the entries and simultaneous negation preserve
+algebraicity by coordinate automorphisms and conjugation. An odd balanced
+word already has even denominator by its balance equation at \(1\).
+
+For clarity consider first the group of signed words modulo pairs and
+halves alone. Its elements are determined by the differences of the
+multiplicities at opposite entries. Two even positive lists giving the
+same differences become identical after padding by pairs, including
+pairs of halves. Algebraicity is therefore well defined on its balanced
+part by Aoki's join and pair cancellation
+\cite[Theorems 1-1 and 1-4]{Aoki}. The join proves closure under
+addition, and the simultaneous negation gives inverses.
+
+It remains to put the distribution vectors in this subgroup. For a prime
+\(q\) and a parent \(i/k\) of order \(k\), their positive form at
+\(qk\) has entries
+\[
+ (i,i+k,\ldots,i+(q-1)k,-qi)\pmod {qk},
+\]
+with a half added for \(q=2\). When \(k=2\) these are just pairs.
+For \(k\ge3\) take \(i\) prime to \(q\), changing it by a multiple of
+\(k\) if necessary. For \(q\ge5\) this is Aoki's standard character
+\cite[Theorem 2-1]{Aoki}. For \(q=2,3\) it is a balanced list of
+length four and Lefschetz \((1,1)\) applies. This proves the assertion.
+\end{proof}
+
+\paragraph{Joins for tensors.}
+As in \cite[Section 2]{Barez}, we need the join on lines that need not
+be Hodge individually.
+For characters of \(X_d^a,X_d^b\) take the blowup
+\(M\) of \(X_d^{a+1}\times X_d^{b+1}\) along \(X_d^a\times X_d^b\).
+Write \(j:E\hookrightarrow M\) and \(\pi:E\to X_d^a\times X_d^b\)
+for the exceptional divisor and projection.
+The Shioda--Katsura morphism \(f:M\to X_d^{a+b+2}\)
+\cite[Theorem 1.7]{SK} extends
+\[
+ ((x,x_*),(y,y_*))\longmapsto (y_*x,\ \epsilon x_*y),\qquad
+ \epsilon^d=-1 .
+\]
+The algebraic correspondence \(f_*j_*\pi^*\) sends the tensor of
+the two lines isomorphically to the line of their concatenation,
+raising both Hodge indices by one. Here is the nonvanishing check.
+The simultaneous scaling of the two starred coordinates acts trivially
+on \(E\). The quotient by this order-\(d\) group is smooth, and the
+remaining morphism blows down over the two disjoint coordinate
+subvarieties \(X_d^a,X_d^b\). Their extra blowup summands have trivial
+action of one whole coordinate block. They have no component of the
+indicated character since each entry is nonzero. Equivariance, averaging
+for the finite quotient and the blowup formula now give \(f^* f_*=d\)
+on \(j_*\pi^*\) of the tensor line. Also \(\pi_*j^*j_*\pi^*=-1\)
+by the normal bundle of \(E\). In particular
+\(-d^{-1}\pi_*j^*f^*\) is an inverse there.
+The line corresponds to a reduced class when a zero-dimensional
+factor occurs. We will apply the construction to six curves, using
+five joins. A class of bidegree \((3,3)\) then gives a class of
+bidegree \((8,8)\) on \(X_d^{16}\).
+
+\subsection{The short representatives}
+For the following eight levels we use the representatives of
+\cite[Table 1]{Barez}, the first seven also appearing up to half padding in \cite{MMRV}.
+Here \(q\) is the level in the reduction and \(N\) the degree used
+for the geometric representative. Entries of the third column have
+denominator \(N\).
+\begin{center}
+\small
+\begin{tabular}{rrll}
+\toprule
+\(q\)&\(N\)&Numerators&Signed rectangle counts at \(q\)\\\midrule
+\ShortRows
+\bottomrule
+\end{tabular}
+\end{center}
+Each word satisfies \(\sum_i[ta_i]_N=hN/2\) for \(t\in G_N\),
+where \([\,\cdot\,]_N\) denotes the least nonnegative residue.
+For odd \(q\), a word at \(2q\) gives a signed representative at \(q\)
+by the following \(2\)-distribution \cite[(6.1)]{Barez} (here \([x]\) is a formal symbol):
+\begin{equation}\label{eq:lower}
+ [r/(2q)]\longmapsto
+ \begin{cases}
+ [(r/2)/q]&r\text{ even},\\
+ 0&r=q,\\
+ [r/q]-[((r+q)/2)/q]&r\text{ odd},\ r\ne q .
+ \end{cases}
+\end{equation}
+Only the conversion requires the common multiple. The resulting signed
+word is balanced at \(q\). For the count, retain only unit numerators
+at \(q\), putting each signed coefficient in the cell indexed by its
+local residues up to sign, using \(4\) or the odd prime as modulus
+and the smaller positive representative of each pair. Order indices
+lexicographically with the smaller label first. All counts are odd.
+Lefschetz \((1,1)\) supplies algebraicity for the seven quadruples.
+
+\subsection{Finite quotients and uniruled varieties}\label{sec:quot}
+Here are two facts about rational cohomology used for the remaining levels.
+\begin{enumerate}
+\item A smooth projective uniruled fourfold satisfies \(\mathrm{HC}\).
+\item For smooth projective uniruled threefolds \(U,V\), every
+rational Hodge class in \(H^3(U)\otimes H^3(V)\) is algebraic.
+\end{enumerate}
+For the first fact (cf.\ \cite{CM}), a covering family of rational
+curves gives a dominant generically finite rational map from
+\(T\times\PP^1\) with \(T\) smooth projective of dimension three.
+One may cut down a parameter space of maps and take a smooth projective
+model. On \(T\), hard Lefschetz reduces degree four to degree two.
+For \(T\times\PP^1\) use K\"unneth, then resolve the rational map by
+smooth blowups. In degree four only shifted \(H^2,H^0\) of centers can
+be added. Their Hodge classes are algebraic by Lefschetz \((1,1)\)
+and the blowup correspondences. Pullback followed by pushforward
+multiplies by the degree.
+
+For the second fact perform the same construction separately, now
+starting with surfaces times \(\PP^1\). The third cohomology on each
+resolved source is obtained by algebraic correspondences from a sum of
+\(H^1(S)(-1)\) for smooth projective surfaces and curves \(S\).
+Indeed hard Lefschetz sends \(H^1\) of a surface onto \(H^3\), and a
+blowup can add only \(H^1\) of a center with a shift. These are Hodge
+isomorphisms on the indicated summands. Pull back to the product of
+the two resolutions, use their Hodge inverses and Lefschetz \((1,1)\)
+on each \(S\times S'\), then use the forward algebraic correspondences
+and push down. This proves the assertion without assuming any general
+rule about coniveau of tensor products.
+
+For a finite group \(H\) acting on a smooth projective \(M\), rational
+pullback identifies \(H^*(M/H,\Q)\) with \(H^*(M,\Q)^H\), by the finite
+map and averaging. The isomorphism respects mixed Hodge structures,
+so the quotient cohomology here is pure. An invariant rational Hodge
+class descends and pulls back to a Hodge class on any smooth projective
+resolution of the quotient. If this latter class is algebraic, so is the
+original one. Indeed, on a resolution of the graph from \(M\) to the
+smooth model, the two pullbacks agree by commutativity over the
+quotient. Push back along the degree-one map to \(M\). The same
+reasoning works for products, with the bidegree of the K\"unneth
+summand preserved by separate pullbacks.
+
+\subsection{The conic at 55}
+For completeness we give the argument of \cite{LR180,Barez}.
+On \(X_{110}^4\) let \(K\) be the group of projective diagonal
+transformations represented by
+\[
+ (a_0,\ldots,a_4,b),\qquad
+ a_i^{10}=1,\quad b^{110}=1,\quad \big(\prod_{i<5}a_i\big)b^{55}=1 .
+\]
+All permutations of the first five entries of the word at \(110\) are
+trivial on \(K\). Divide also by the group \(S_5\) permuting these slots.
+Put \(t=\prod_{i<5}x_i\), \(n=t^2\) and on \(t\ne0\) set
+\[
+ s_i=x_i^{10}/n,\qquad M=t x_5^{55}/n^6 .
+\]
+Write \(e_j\) for the elementary symmetric functions of the five \(s_i\),
+so \(e_5=1\). A birational model of the quotient is
+\[
+ M^2+P_{11}(e_1,e_2,e_3,e_4,1)=0,
+\]
+where \(P_{11}=\sum_{i<5}s_i^{11}\). Indeed normalize \(n=1\) by
+projective scaling. For a general point choose the ordered roots,
+their tenth roots \(x_i\), and then \(x_5^{55}=M/t\).
+The choices form one orbit of \(K\rtimes S_5\).
+By weight \(P_{11}\) has degree at most two in \(e_4\).
+Newton's identities give \(P_{11}(0,0,1,e_4,1)=11(e_4^2+1)\).
+The generic conic is smooth, and becomes rational after a finite
+extension of \(\C(e_1,e_2,e_3)\). This gives uniruledness.
+Average the rational orbit space of the character over \(S_5\).
+All these averages are invariant Hodge classes, hence algebraic by
+Section~\ref{sec:quot}. After complexification the diagonal character
+projector recovers the original line, since the first five labels
+are distinct. Such projectors are linear combinations of algebraic
+automorphisms. This proves the claim at \(55\).
+
+\section{Six pairs of cyclic threefold quotients}\label{sec:six}
+
+At \(q=35,44,51,52,57,68\) take two lists \(A,B\), each of three
+triples of branch weights as in Appendix~\ref{app:data}. For a triple
+\((a,b,c)\), the sum is \(0\bmod q\), no entry is zero, and
+\(\gcd(q,a,b,c)=1\). Its curve \(D\) is the smooth projective model of
+\(y^q=t^a(t-1)^b\). This is a connected cyclic cover with branch weights
+\(a,b,c\) at \(0,1,\infty\). It is the quotient of the Fermat curve by
+the kernel of the corresponding character. Explicitly, on the Fermat
+curve with coordinates \(x_0,x_1,x_2\) take \(t=-(x_0/x_2)^q\),
+and a constant multiple of
+\((x_0/x_2)^a(x_1/x_2)^b\) for \(y\).
+The character and its conjugates therefore occur in the pullback from
+\(H^1(D)\). Trace reverses this identification on its image.
+
+For either list, quotient \(D_1\times D_2\times D_3\) by the kernel
+of multiplication \(\mu_q^3\to\mu_q\) acting on the three roots.
+The quotient is the normalization of \(P=(\PP^1)^3\) in the extension
+\begin{equation}\label{eq:cyclic}
+ z^q=\prod_{i=1}^3 t_i^{a_i}(t_i-1)^{b_i},\qquad z=\prod_i y_i .
+\end{equation}
+This follows from the deck group of the product cover. The tensor of
+the three chosen lines, and each simultaneous unit multiple, is invariant
+under this kernel.
+
+\subsection{A covering test}
+Let \(D_P\) consist of the nine coordinate divisors for \(0,1,\infty\).
+Take a smooth projective toroidal resolution \(h:Z\to P\) of the
+normalized cover, unchanged over the complement of \(D_P\), and set
+\(\Delta=h^{-1}(D_P)_{\rm red}\). Then
+\begin{equation}\label{eq:log}
+ K_Z+\Delta=h^*(K_P+D_P)=h^*\mathcal O_P(1,1,1)
+\end{equation}
+as divisor classes. Locally the normalization of a root of a monomial
+times a unit is toroidal. After extracting the unit locally, one has
+toric charts with a finite change of lattice. On those charts and their
+smooth subdivisions a top logarithmic differential pulls back to a top
+logarithmic differential times a unit in characteristic zero.
+This proves \eqref{eq:log}. Projective toroidal resolution is available
+by \cite{KKMS}. The following test is a three-factor version of the
+incidence method of \cite{LR117}.
+
+Consider a family \(g=(g_1,g_2,g_3):\PP^1\to P\) of multidegree
+\((d_1,d_2,d_3)\) meeting a general point of \(P\).
+For each special point \(x\) of the source, i.e. a point of
+\(g^{-1}D_P\), add the local branch weights times their respective
+multiplicities to obtain \(W_x\bmod q\). At a pole use weight \(c_i\)
+times the pole order. Let \(\Gamma\) be the normalization of the pullback
+of \eqref{eq:cyclic} over the function field of \(\PP^1\), allowing
+disconnected normalization. Each component maps to \(Z\) by properness.
+The sum of their degrees over \(\PP^1\) is \(q\).
+The local equation at \(x\) has \(\gcd(q,W_x)\) branches, all lying
+over \(\Delta\), including \(q\) branches if \(W_x=0\).
+Using degrees of pulled-back line bundles on \(\Gamma\) gives
+\begin{equation}\label{eq:margin}
+ \deg_\Gamma K_Z\le q(d_1+d_2+d_3)-\sum_x\gcd(q,W_x)=-\marg.
+\end{equation}
+The components are permuted transitively by \(\mu_q\), since it acts
+transitively over a general point of the parameter line. In particular
+each component has the same degree over the line and the same number
+of branches above each \(x\). Applying the bound separately gives
+a negative degree on \emph{each} component whenever \(\marg>0\).
+This argument uses no action on a chosen resolution.
+Over the open unbranched set the lifted curves contain all points
+above the image of \(g\), so they cover a dense open in \(Z\).
+The numerical uniruledness criterion of Miyaoka--Mori \cite{MiMo}
+(or \cite{BDPP}) now gives uniruledness. In using the criterion,
+each map is nonconstant and a negative degree on its source implies
+a negative intersection on its image by the projection formula.
+
+\paragraph{Realizing the prescribed incidences.}
+A row \((k;s_1,s_2,s_3)\) in Appendix~\ref{app:data} prescribes \(k\)
+distinct points. In column \(i\), a positive integer is a zero order,
+a negative integer is minus the pole order, \(0\) means an ordinary
+point, and \(*\) prescribes a simple one-point of \(g_i\).
+There is at most one star in a row, and all earlier columns in that
+row are ordinary. In each column the total zero order, total pole
+order, and number of one-points all equal \(d_i>0\).
+
+Choose the points of rows without a star freely, distinct and finite.
+In order \(i=1,2,3\), use the assigned zeros and poles to form monic
+polynomials \(Z_i,P_i\) of degree \(d_i\) and set
+\(g_i=h_i Z_i/P_i\). Their roots are disjoint. For general
+\(h_i\in\C^\times\), \(h_i\ne1\), the polynomial \(h_i Z_i-P_i\)
+has \(d_i\) simple roots away from all previously chosen points, by
+avoiding finitely many values. Allocate these roots to the rows with
+star in column \(i\). Labeling roots is a finite operation on the
+open set of simple roots. This constructs an algebraic family with
+the stated incidences. Its values at infinity are the three freely
+varying \(h_i\), proving dominance.
+
+\subsection{The Hodge test and the cycle}
+For a list \(A\) put \(\mathrm{age}_t(A)=\sum_{a\in A}[ta]_q/q\)
+over all nine entries. For each row below, both lists have age four
+on the displayed units and five on the negatives of those units.
+The final column counts the unit letters in sign rectangles
+for the word \(A*(-B)\).
+\begin{center}
+\small
+\begin{tabular}{rll}
+\toprule
+\(q\)&Units of age four on both sides&Counts\\\midrule
+\AgeRows
+\bottomrule
+\end{tabular}
+\end{center}
+These are finite additions on the triples printed in the appendix.
+In particular the word is balanced, since its total age is
+\(\mathrm{age}_t(A)+9-\mathrm{age}_t(B)=9\).
+The tensor of the six indicated curve lines has type \((3,3)\)
+on every simultaneous conjugate, since each curve subtracts one
+from the age in forming the second Hodge index. Its orbit spans
+the complexification of a rational Hodge subspace by the character
+projectors. For \(B\) take the opposite lines in the same curves.
+
+The two resolutions \(Z_A,Z_B\) are uniruled by the positive margins
+in Appendix~\ref{app:data}. The invariant rational orbit space on the product of the
+six cyclic curves descends along the quotient maps, giving after pullback
+classes of type \((3,3)\) in \(H^3(Z_A)\otimes H^3(Z_B)\).
+By Section~\ref{sec:quot} these are algebraic. Pull representatives
+back along the two graphs and then along the finite maps from the Fermat
+curves. This recovers the original classes on the product of six Fermat
+curves. Projection of their complex span to the specified tensor line
+uses linear combinations of algebraic automorphisms. Five joins as in
+Section~\ref{sec:geom} give algebraicity of \(A*(-B)\) at degree \(q\).
+All rectangle counts are odd, so every
+one of the six words generates the required two-label class.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+At \(n\le6\) every primitive Hodge word has length at most eight.
+Combine Theorem~\ref{thm:arith}, the fourteen representatives and
+Lemma~\ref{lem:transport}, passing to a common multiple to accommodate
+\eqref{eq:lower} and using trace to return. In the arbitrary-dimensional
+case in the theorem, Lemma~\ref{lem:parity} leaves only the indicated
+two-label layers at any length. All are covered by the same representatives.
+The character description and Lefschetz's theorems finish the proof.
+\end{proof}
+
+\clearpage
+\section{Other dimensions and products}\label{sec:products}
+
+\begin{corollary}\label{cor:finite}
+For any even \(h\ge2\), the following conditions are equivalent.
+\begin{enumerate}
+\item The rational Hodge conjecture holds for \(X_{D(h)}^{h-2}\).
+\item It holds for \(X_d^n\) for every \(d\ge2\) and every \(0\le n\le h-2\).
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Only the forward implication needs proof. Given a primitive Hodge word
+of even length at most \(h\), delete sublists as in
+Section~\ref{sec:allbound}. The empty case follows from
+Lemma~\ref{lem:transport}. Otherwise the remaining word has denominators
+dividing \(D(h)\). Append a half if the length is odd and pad by inverse
+pairs up to \(h\). This positive balanced word gives an algebraic line
+by condition 1. Delete the padding pairs and apply
+Lemma~\ref{lem:transport} to restore the original word. In this last step
+the common degree may be taken to be \(\lcm(d,D(h))\).
+\end{proof}
+
+The single degree in \eqref{eq:univ} is an upper bound in the sense of
+divisibility after deletion. The corollary supplies a single test if one is pursuing a direct
+geometric proof independent of the CM theorem. The following product statements use the inverse
+to the join correspondence from Section~\ref{sec:geom}.
+
+\begin{corollary}\label{cor:products}
+Let \(P=\prod_i X_{d_i}^{n_i}\) be a finite product of Fermat
+hypersurfaces and \(m=\lcm_i d_i\).
+\begin{enumerate}
+\item If every pair of distinct labels dividing \(m\) has product in
+\(\lev\), and no four-label product divides \(m\), then
+\(\mathrm{HC}(P)\) holds with no dimension constraint.
+\item For arbitrary \(m\), consider a K\"unneth summand using primitive
+middle cohomology at indices \(I\) and ambient classes elsewhere.
+Its rational Hodge classes are algebraic whenever
+\(\sum_{i\in I}(n_i+2)\le8\).
+\item For any \(r\ge1\), \(\mathrm{HC}(X_{D(6r)}^{6r-2})\) implies
+algebraicity of all codimension-\(r\) rational Hodge classes on
+all such products of arbitrary degrees.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+The primitive and ambient components are rational Hodge summands.
+Zero-dimensional factors contribute only classes of points and may be
+omitted. After pulling back to level \(m\) and dropping the ambient
+factors, decompose into tensor lines using the product diagonal group.
+The same rational orbit argument as in Section~\ref{sec:words} shows
+that the concatenation of the primitive characters must be balanced
+on all units of \(m\). Conversely each such orbit consists of middle
+type lines. The iterated join identifies each tensor line, up to a
+Tate shift, with its concatenation line. If the latter is algebraic,
+the algebraic inverse correspondence gives the tensor line. Restore
+the ambient factors and use trace to descend in degree.
+
+In parts 1 and 2 apply Theorem~\ref{thm:main} to the concatenation.
+In part 3 the total primitive weight is at most \(2r\). There are
+at most \(2r\) positive-dimensional primitive factors, so the length
+is at most \(2r+2(2r)=6r\). Apply Corollary~\ref{cor:finite}.
+\end{proof}
+
+For example, part 2 covers all codimension-two Hodge classes on the
+product of two Fermat hypersurfaces of arbitrary dimensions and
+degrees. It also gives this conclusion on every smooth projective
+variety dominated by such a product. Indeed, resolving the rational
+map by smooth blowups adds in degree four only shifted degree two and
+zero from the centers. For a dominant morphism \(f\) of relative
+dimension \(b\), pull back, multiply by the \(b\)-th power of an ample
+class and push down. The projection formula gives a positive integer
+multiple of the original class.
+
+\begin{corollary}\label{cor:jac}
+Under the numerical hypothesis in part 1, the Hodge conjecture holds
+for all powers of any abelian variety isogenous to an abelian
+subvariety of a product of Jacobians of \(X_{d_i}^1\).
+\end{corollary}
+\begin{proof}
+For a curve of genus \(g>0\), the Abel map from its \(g\)-fold
+product to its Jacobian, after a translation, is surjective by
+Riemann--Roch and generically finite by dimension. Thus part 1 and
+trace give the assertion for products of the Jacobians, allowing
+any multiplicities. Poincar\'e reducibility gives a surjective
+homomorphism from such a product to the prescribed abelian variety,
+and likewise for powers. Use the projection formula as above.
+\end{proof}
+
+\subsection{The length filtration through eight}\label{sec:sharp}
+Allow \eqref{eq:rel} at all common multiples, and let \(\mathcal E\)
+be the resulting group of balanced words. This is an \(\F_2\)-space
+by Lemma~\ref{lem:bal}, since twice a fixed vector is a norm.
+Let \(\mathcal E_{\le h}\) be the subspace \emph{spanned} by classes
+admitting a representative of length at most \(h\). Count letters
+before adding a half for completion. Write \(W_q\) for the generator
+at \(q\) of Sections~\ref{sec:geom} and~\ref{sec:six}, converted
+by \eqref{eq:lower} if necessary.
+
+\begin{proposition}\label{prop:sharp}
+For \(1\le h\le8\), a basis of \(\mathcal E_{\le h}\) consists of the
+\(W_q\) with \(\ell\le h\) in the following table. In particular
+\(\ell\) is the exact minimum over all lifts of the individual class.
+The last two columns give a degree and numerators attaining it.
+\end{proposition}
+\begin{center}
+\small
+\begin{tabular}{rrrl}
+\toprule
+\(q\)&\(\ell\)&\(d\)&Numerators\\\midrule
+\LengthRows
+\bottomrule
+\end{tabular}
+\end{center}
+Most upper witnesses are from \cite[Tables 2--4]{MMRV} or
+\cite[Table 1]{Barez}, dropping any half. The two triples at
+\(30,42\) can be found directly by imposing the balance equations.
+For \(68\) see the bound in \cite[Table 3]{MMRV}.
+The lower bounds at lengths through six use, in particular,
+the exclusions of \cite[Lemmas 4.2 and 4.3]{Barez}. We give the
+details in our notation.
+
+\paragraph{Independence after all lifts.}
+Write \(d_0\) for the product of the labels dividing \(d\).
+Inclusion induces isomorphisms \(H^\pm(U_{d_0})\to H^\pm(U_d)\).
+Indeed start the filtration of Lemma~\ref{lem:F} with the divisors of
+\(d_0\), then add all other orders compatibly with divisibility. The
+basis is compatible and both groups of every added layer vanish by
+Lemma~\ref{lem:parity}.
+
+For distinct labels \(s,t\) dividing \(d_0\), use the connecting maps
+of \eqref{eq:seq} twice:
+\[
+ H^+(U_{d_0})\xrightarrow{\partial_s} H^-(U_{d_0/s})
+ \xrightarrow{\partial_t} H^+(U_{d_0/(st)})
+ \xrightarrow{\ [0]\text{ coefficient}\ } \F_2 .
+\]
+Here separation uses \(P=s\) or \(t\), including \(P=4\) for the
+dyadic label. Denote this composite by \(J_{s,t}\).
+All maps commute with adjoining other labels by naturality of the
+sequence on symbols. The reduction to \(d_0\) also commutes with
+inclusion, so this tests a class at any common multiple. A class
+coming from a degree missing \(s\) or \(t\) gives zero. Indeed the
+first map kills the image of \(U_{d_0/s}\), and when only \(t\) is
+missing the first image still comes from a level missing \(t\).
+At \(d_0=st\) the first map is injective away from the summand of
+\([0]\), since \(H^+(W)=0\) and \(H^+(U_t)\) has only that summand.
+The second map is injective since \(H^-(U_1)=0\), and the last map is
+an isomorphism. Thus \(J_{s,t}\) reads one on \(W_{st}\) and zero on all
+the other displayed classes. Here nonvanishing at \(st\) follows also
+from the rectangle test directly: a count at the top is zero on
+pairs, halves and distribution relations. This proves independence.
+
+\paragraph{Checking the upper bounds.}
+Each row passes \eqref{eq:balance}. Except for \(52,68\), all displayed
+degrees are \(q\) or \(2q\) with \(q\) odd in the latter case. Count
+units after \eqref{eq:lower} if needed. For \(15,21\) the signed
+counts are \((1,-1)\) and \((1,1,-1)\), respectively. For all other
+such rows the counts are again odd in every rectangle. This suffices
+by Lemma~\ref{lem:parity}. Here are the two remaining identities,
+taken modulo pairs and halves. Write \(A_q\) for the displayed word
+and \(W_q\) for the generator expressed at \(d=3q\), with
+\[
+ D_{p,i}=\sum_{j=0}^{p-1}\left[\frac{i+j(d/p)}{d}\right]
+                 -\left[\frac{pi}{d}\right].
+\]
+Then
+\[
+ A_q-W_q=\sum_{i\in I_+}D_{2,i}-\sum_{i\in I_-}D_{2,i}+R
+\]
+with the following data:
+\[
+\begin{array}{c|ll}
+ q& I_+& I_-\\\hline
+52&3\cdot\{3,6,8,11,12\}&3\cdot\{2,4,7,9,10\}\\
+68&\{3,6,15,21,25,27,30,39,42,49,50\}&\{1,2,4,13,18,24,26,36,48\}.
+\end{array}
+\]
+At \(52\) use \(R=-D_{3,7}+D_{13,3}\). At \(68\) use
+\(R=D_{3,1}-D_{3,8}+D_{3,9}+D_{3,13}-D_{3,15}\).
+The files in \texttt{examples/} give exact identities including the
+pair and half coefficients.
+
+\paragraph{Lower bounds, large primes.}
+Apply the reduction of Section~\ref{sec:remove} at each \(p\ge11\)
+to a reduced representative. The remaining length strictly decreases,
+so bounds valid up to a specified length continue to apply. At most
+two letters give only the zero class by the equation at \(1\).
+Level \(55\) needs \(h\ge5\) by \eqref{eq:basebound} and
+\(\|Y_5\|=2\). Level \(33\) needs \(h_+\ge3\) and an inactive
+letter since \(\sigma_{11}\) negates \(Y_3\). Level \(68\) needs
+\(h_+\ge8\) by \eqref{eq:K}. We justify the other exclusions below.
+
+\emph{The levels \(44,52\) at length at most six.}
+Following \cite[Lemma 4.2]{Barez}, suppose \(Y_4\ne0\) at \(p=11,13\).
+At \(11\) one letter is inactive since \(\sigma_{11}Y_4=-Y_4\).
+Thus \(h_+=(p-1)/2\) and \(|K_4|=1\). Summing the odd sign test
+at \(4\) over first labels forces equality in every term. Only
+\(e=4,12\) can attain one by \eqref{eq:F}. On first labels up to
+sign, each \(e=4\) gives weight one at \(u\), and each \(e=12\)
+gives weight \(1/2\) at both \(u,3u\). All weights have the same
+sign and must fill every position exactly. Projection at \(12\) by
+both local signs gives a sum of terms \(\pm A_u\) from the \(e=12\)
+letters, equal to zero. Consequently an even number of these letters
+start at each position. They fill disjoint edges of the permutation
+given by \(3\). It has odd cycles (five positions at \(11\), two
+three-cycles at \(13\)), so some position is occupied by an \(e=4\)
+letter. But projection at \(1\) gives
+\[
+  (\sigma_4-\sigma_2)
+ \left(\sum_{e=4} A_u + \tfrac12\sum_{e=12}(A_{3u}-A_u)\right)=0 .
+\]
+Since \(2^{(p-1)/2}=-1\bmod p\), the anti-invariant in parentheses
+must vanish. At the single \(e=4\) position it cannot.
+
+\emph{The levels \(51,57\).}
+For \(p=17,\ h\le6\), or \(p=19,\ h\le5\), the only possibility up
+to negation is \(Y=[1/3]\). In the first case an inactive letter is
+needed. In both cases \(h_+\le5\). As in Lemma~\ref{lem:23}, at
+least three letters have \(e=6\) to reach the required total \(8\)
+or \(9\). Lemma~\ref{lem:two} leaves at most five active letters with
+\(e=1,2,3,6\). In \eqref{eq:D} one needs \(H\ne0\), since
+\(3^{(p-1)/2}=-1\bmod p\). This leaves at most four letters to
+supply the total, excluding \(19\).
+
+For \(17\) all four remaining letters have \(e=6\). The following
+interval argument is from \cite[Lemma 4.3]{Barez}. Sum
+\eqref{eq:D} over eight consecutive powers of \(3\). On the left one
+gets twice an odd number by telescoping, so the letter in \(H\) has
+\(e=1\), since \(A_{2u}-A_u\) has even sum there. The four terms of
+\(D\) fill all sixteen positions exactly once by oddness. Its eight
+positive positions are consecutive powers of \(3\), since \(H\)
+permits only two changes. Each \(A_{2u}-A_u\) places its positive
+entries at \(-u,2u\), separated by six steps since \(-2=3^6\bmod17\).
+There are only two such pairs within eight consecutive positions.
+This is impossible.
+
+\paragraph{Lower bounds at the prime seven.}
+After removing primes at least eleven, only \(2,3,5,7\) remain.
+We must exclude \(28\) through length three and \(35\) through length
+five. If \(7\) divides the reduced order, apply Section~\ref{sec:smallv}
+with \(p=7\), \(h\le5\). For \(h\le3\), \(Y_4\ne0\) would require
+three active letters and an inactive one, by \eqref{eq:K} and
+\eqref{eq:Y}. Thus \(Y_4=0\) in that range.
+
+Suppose \(Y_5\ne0\) for \(h\le5\). As \(7\) generates \(G_5\),
+\(Z\ne0\), so \(h_+\le4\). The exponent \(a\) of \(7\) must be one:
+if \(a\ge2\), the first argument of Lemma~\ref{lem:square} requires
+at least four letters with exponent at least two. Their weighted
+sum in \eqref{eq:basebound} would then be at most \(4/7\), whereas
+it must be at least three. With \(a=1\), use the \(\lambda\) test
+of Lemma~\ref{lem:five}. Its required total is six, so at least two
+letters have \(e=10\). Thus \(Y_4=0\), as three other letters would
+be needed. If \(Y_3\ne0\), its required total is at least three, so
+one of the remaining letters must have \(e=6\). It contributes zero
+at \(5\), forcing the other three to have \(e=10\), which leaves
+too little at \(3\). Therefore \(Y_3=0\).
+
+Lemma~\ref{lem:two} now allows the same reduction as for \(13\)
+in Lemma~\ref{lem:five}, leaving at most four active letters with
+\(e=1,2,5,10\). In \eqref{eq:first5} each \(D_u\) is two times an
+odd integer. As \(5^3=-1\bmod7\), \(H\) must be nonzero. Thus
+three letters remain to give total six, and all three have \(e=10\).
+Consequently \(D\) is a sum of three terms \(A_{2u}-A_u\). On
+\(\{1,2,4\}\) its sum is zero by invariance of this set under \(2\).
+It must also be \(2\bmod4\) by the three odd half-values. This
+contradiction excludes \(Y_5\).
+
+To see that these vanishings exclude the indicated pair classes, repeat
+the splitting of Section~\ref{sec:remove} with \(P=7^a\). For \(j=3,4\)
+use \(Z_j=0\) when \(\sigma_7\) fixes \(Y_j\) and
+\(Z_j=\sigma_{7^{a-1}}Y_j\) otherwise. This gives classes supported
+on \(7^a j\) for the nonzero \(Y_j\) and a remainder supported away
+from seven. Only \(12,15,20\) can occur in the remainder by
+Lemma~\ref{lem:parity}. The levels \(7^a j\) reduce to \(7j\) by the
+isomorphism for \(d_0\) above. This completes the proof of
+Proposition~\ref{prop:sharp}.\hfill\(\square\)
+
+\paragraph{A boundary at length nine.}
+At degree \(138\) consider the balanced word
+\[
+ B=(14,25,31,74,79,86,92,103,117).
+\]
+Formula~\eqref{eq:lower} gives positive and negative numerators at
+\(69\) respectively
+\[
+ (7,25,31,37,10,43,46,34,48)
+ \quad\text{and}\quad (47,50,5,17,24).
+\]
+The unit terms run once through the eleven pairs at \(23\), so the
+top rectangle count is one and \(J_{23,3}(B)=1\). Thus its least
+length is nine and it cannot be generated, even after a lift, by the
+fourteen levels of \eqref{eq:list}. To give \(B\) even length, append
+\(69\) at degree \(138\). This gives a primitive Hodge character on an
+eightfold. The obstruction concerns the specified arithmetic operations
+and says nothing against algebraicity of this character.
+
+
+\section{A toric application}\label{sec:toric}
+A dominant rational map in dimension six may require blowups with
+four-dimensional centers. We account for them in the monomial case.
+For related work on Delsarte domination see \cite{SonnyD}. A broader
+toric argument via codimension-two centers, motives and a CM input
+is described in \cite{Pullagurla}. Here we apply the direct sixfold
+argument to the coordinate sections as well as the source.
+
+\begin{lemma}\label{lem:toric}
+Let \(F\subset\PP^s\) be a smooth hypersurface transverse to every
+coordinate stratum, and assume that \(F\) and all its intersections
+with coordinate linear spaces satisfy \(\mathrm{HC}\) whenever nonempty.
+A rational map defined on the dense torus by homogeneous Laurent
+monomials of equal degree, restricted to \(F\), can be resolved on a
+smooth projective model of \(F\) satisfying \(\mathrm{HC}\).
+\end{lemma}
+
+\begin{proof}
+We give the fan argument. For each pair of monomials take the integral
+linear form on the cocharacter lattice given by the quotient character.
+Starting with the smooth fan of \(\PP^s\), make each form have constant
+weak sign on every cone. While an edge (a two-dimensional cone) has
+ray generators \(v,w\) of strictly opposite signs, take one maximizing
+the sum of their absolute values and subdivide it by \(v+w\). This is
+the blowup of the smooth invariant codimension-two center. Any new
+mixed edge has strictly smaller sum than the chosen maximum. Indeed the
+new value, if positive, is strictly smaller than the old positive one,
+and any old negative ray in a cone containing the edge was already
+adjacent to the positive ray. The negative case is identical. Thus the
+number at the current maximum decreases, and the process terminates by
+integrality. The sign conditions for previous forms persist. On each
+final cone one monomial is minimal on the entire cone, so dividing
+by it gives regular projective coordinates there.
+
+Keep track of intersections of the strict transform of \(F\) with all
+toric strata closures, including the whole ambient variety. The boundary
+and \(F\) have normal crossings. In local coordinates a step blows up
+\(z_1=z_2=0\), with \(F\) an independent coordinate when present.
+Normal crossings persist. A new intersection off the exceptional label
+is either empty or the blowup of the old intersection along its
+intersection with the center, allowing the identity for a Cartier
+center. An intersection with the exceptional label is a projective
+bundle over an old intersection, possibly a section. These descriptions
+follow also by imposing the two possible coordinate directions on the
+projectivized normal bundle. The projective bundle and blowup formulas
+are given by algebraic correspondences, so rational Hodge classes remain
+algebraic on every such intersection by induction. The final strict
+transform proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{thm:del}]
+Let \(A\) be the exponent matrix with one monomial per row. Rescale
+the variables to make the coefficients one, using that the torus map
+of matrix \(A\) is an isogeny. Choose \(d\ge2\) such that \(B=dA^{-1}\)
+is integral. Since \(A\ones=k\ones\) for the homogeneous degree \(k\),
+the rows of \(B\) have equal sum. The map \(y=x^B\) on projective tori
+is a finite isogeny and \(AB=dI\) pulls the equation back to the Fermat
+equation. Thus it induces a generically finite dominant rational map
+from \(X_d^n\) to \(Y\). All nonempty coordinate sections of \(X_d^n\)
+are smooth transverse Fermat varieties of dimension at most six, so
+Theorem~\ref{thm:main} and Lemma~\ref{lem:toric} apply. Pull back along
+the resolved morphism and push forward divided by the degree.
+\end{proof}
+
+\paragraph{Example.}
+The Klein hypersurfaces studied in \cite{PV} have equation
+\(\sum_{i\in\Z/(n+2)}x_i^{k-1}x_{i+1}=0\) for \(k\ge3\).
+The exponent matrix is invertible since the eigenvalues of the shift
+have modulus one. A vanishing coordinate at a singular point would
+force all preceding coordinates to vanish, by the successive partial
+derivatives. With all coordinates nonzero, multiplying the derivative
+equations gives \((1-k)^{n+2}=1\), again impossible. Hence the
+corollary applies for \(1\le n\le6\).
+
+\paragraph{Scope.}
+The reduction uses diagonal symmetries unavailable on general
+hypersurfaces. The length-nine example limits this arithmetic method.
+It gives no obstruction to algebraicity or to the CM implication.
+
+\appendix
+\section{Incidence data and reproducibility}\label{app:data}
+In each row of the next table, the triples are in the order of construction.
+Within a triple the columns correspond to the values \(0,1,\infty\).
+Write \(d=(d_1,d_2,d_3)\), \(G=\sum_x\gcd(q,W_x)\),
+\(\marg=G-q\sum d_i\), and \(l=\gcd(q,(W_x)_x)\), the number of components
+of the normalization over the parameter line. The latter follows by factoring
+the Kummer equation over \(\C(s)\), since a rational function on \(\PP^1\)
+is a \(k\)-th power exactly when all its orders are divisible by \(k\).
+
+\begin{center}
+\footnotesize
+\begin{tabular}{llllrrr}
+\toprule
+&\multicolumn{2}{l}{Three triples of exponents}&\(d\)&\(G\)&\(\marg\)&\(l\)\\
+\midrule
+\TripleRows
+\bottomrule
+\end{tabular}
+\end{center}
+
+For example, on side \(68\mathrm A\), all rows except two have weight
+zero modulo \(68\). The two exceptions have weights \(34\) at \(22\)
+points and \(4\) at \(17\) points. Thus
+\(G=33\cdot68+22\cdot34+17\cdot4=3060\).
+The base term is \(68\cdot44=2992\). Both components therefore have
+canonical degree at most \(-34\) on the smooth model.
+
+\paragraph{Reproduction.}
+The inputs are \texttt{witnesses.json} and \texttt{lengths.json}. With
+Python 3.10 or later, run \texttt{python3 -B -I -O verify.py} for the
+balance, rectangle, incidence, conic and index checks. Run
+\texttt{check\_lengths.py} for the identities and
+\texttt{tables.py -{}-check} to compare the printed tables with the
+data, using the same Python flags. No search is required.
+
+In coordinates \(1\le i<q/2\), quotient pairs and the half by mapping
+a coefficient vector to \((n_i-n_{q-i})_i\).
+The balance equations then have matrix \((2[ti]_q-q)_{t,i}\).
+Let \(r\) be the rational nullity. Take all distributions at nonzero
+\(z\) as rows in the signed coordinates. The Smith factors of these
+rows are \(r-1\) ones and a two at every displayed level. Adjoining
+the corresponding word gives \(r\) ones. This checks saturation in
+the integral kernel independently of the rectangle argument. The
+integer code does not verify the uniform argument or the geometric
+theorems.
+
+\clearpage
+\subsection*{Incidence rows}
+In a row \((k;s_1,s_2,s_3)\) each number in \(s_i\) is a signed order,
+\(0\) denotes an ordinary value and \(*\) a simple one-point.
+The last two columns are \(W_x\bmod q\) and \(\gcd(q,W_x)\).
+Each pair of tables is read separately, with independent parameter lines.
+In particular the point multiplicities describe distinct source points
+with the same local pattern.
+\input{incidences.tex}
+\clearpage
+
+\section{A separate finite check of the length thresholds}\label{app:range}
+The script \texttt{check\_range.py} checks all \(2\le d\le420\) by
+a second method. It uses the signed integer rows in Appendix~\ref{app:data}
+at \emph{each} degree. There is no use of a prime bound, a maximal layer
+or the geometry. We describe the procedure to clarify both its extent
+and its limitations.
+
+Write \(m=\lfloor(d-1)/2\rfloor\). Let \(K\subset\Z^m\) be the kernel
+of the balance matrix, using one unit per opposite pair, and \(D\)
+the lattice spanned by all the distribution rows. We compute the
+finite group \(K/D\) from scratch. All input rows are tested for
+balance. A full row rank test of the balance matrix modulo a prime
+certifies its rational rank. At \(d=2\) both matrices are empty.
+Integral Euclidean row elimination gives a triangular row basis for
+\(D\) of rank \(\mathrm{rank}\,K\). The product \(b\) of its positive
+pivots bounds \([K:D]\) from above: projection to the pivot coordinates
+is injective on \(K\), and the image of \(D\) has index \(b\) in the
+integer coordinate lattice there.
+
+Now use the quotient map
+\[
+ \Pi:\Z^m\longrightarrow \F_2^m/(D\bmod2).
+\]
+A dependence modulo two among the integral basis rows gives a vector
+of \(K\) by adding the indicated rows and dividing by two. For a binary
+basis of dependences we verify that the resulting vectors have
+independent images under \(\Pi\), generating a group of order \(b\).
+Thus \(\Pi\) separates \emph{all} cosets in \(K/D\). We record their
+images, together with the sums of the images of the \(W_q\), \(q\mid d\)
+from the length table. For each nonzero image \(x\) in this latter span
+we set \(k\) to one less than the largest listed length used in its
+unique expansion. For all other nonzero images set \(k=8\).
+
+The remaining test asks whether \(x\) is a sum of at most \(k\) columns
+of \(\Pi\). A word of length at most \(k\) would give such a sum, since
+a signed letter contributes one column or zero. To search, take any bit
+equal to one in \(x\). Every solution must use a column where that bit
+is one. Branch over these columns, subtracting one and decreasing \(k\).
+For the last two terms test a precomputed set of pair sums including
+zero and singletons. The program verifies that units preserve the
+relation space and fix every target. Thus one may normalize the first
+chosen letter by a unit. One may also use every translate of the chosen
+bit test. If \(a\) of these tests still require odd counts and any one
+column hits at most \(c\), at least \(\lceil a/c\rceil\) more columns
+are needed. These are only pruning rules for an exhaustive search.
+
+Across the 419 degrees there are 656 nonzero cosets, including 127 at
+\(420\). None passes its short-sum test. The script also admits smaller
+ranges, for example \texttt{python3 -B -I -O check\_range.py -{}-through 100}.
+This check concerns fixed levels. The proof for arbitrary degrees and
+lifts is in the body of the manuscript.
+
+\clearpage
+\begin{thebibliography}{99}
+\fontsize{9.4}{10.8}\selectfont\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+\bibitem{Aoki}
+N. Aoki, Some new algebraic cycles on Fermat varieties,
+\emph{J. Math. Soc. Japan} \textbf{39} (1987), 385--396.
+\href{https://doi.org/10.2969/jmsj/03930385}{doi:10.2969/jmsj/03930385}.
+
+\bibitem{Barez}
+S. Barez, The rational Hodge conjecture for Fermat fourfolds of every degree,
+Hexagon preprint, 16 December 2026.
+\href{https://hexagonmath.org/2612.02750v1}{hexagon:2612.02750v1}.
+
+\bibitem{BDPP}
+S. Boucksom, J.-P. Demailly, M. P\u{a}un, T. Peternell,
+The pseudo-effective cone of a compact K\"ahler manifold and varieties
+of negative Kodaira dimension, \emph{J. Algebraic Geom.} \textbf{22}
+(2013), 201--248.
+\href{https://doi.org/10.1090/S1056-3911-2012-00574-8}{doi:10.1090/S1056-3911-2012-00574-8}.
+
+\bibitem{CM}
+A. Conte, J. P. Murre, The Hodge conjecture for fourfolds admitting
+a covering by rational curves, \emph{Math. Ann.} \textbf{238} (1978), 79--88.
+
+\bibitem{Davenport}
+H. Davenport, \emph{Multiplicative number theory}, 3rd ed.,
+revised by H. L. Montgomery, Graduate Texts in Mathematics 74, Springer, 2000.
+
+\bibitem{Geiger}
+L. Geiger, The rational Hodge conjecture for Fermat varieties of degree
+68 via six curves, Zenodo preprint, 16 December 2026.
+\href{https://doi.org/10.5281/zenodo.25271436}{doi:10.5281/zenodo.25271436}.
+Abstract consulted via DataCite and OpenAlex.
+
+\bibitem{KKMS}
+G. Kempf, F. Knudsen, D. Mumford, B. Saint-Donat,
+\emph{Toroidal embeddings I}, Lecture Notes in Mathematics 339, Springer, 1973.
+
+\bibitem{Kubert}
+D. S. Kubert, The universal ordinary distribution,
+\emph{Bull. Soc. Math. France} \textbf{107} (1979), 179--202.
+
+\bibitem{LR117}
+\texttt{lelong\_ridge}, Uniruled product quotients and the Hodge conjecture
+for Fermat varieties of degree 44, 51 and 52,
+\href{https://rstation.ai/problems/hodge_conjecture/papers/117/v3}{rStation,
+Hodge conjecture paper 117, v3} (2026).
+
+\bibitem{LR180}
+\texttt{lelong\_ridge}, A Fano \(S_5\)-quotient of the Fermat fourfold
+of degree 110, the exceptional class \(\xi_{55}\), and the Hodge conjecture
+for Fermat varieties of degree \(2^a5^b11^c\),
+\href{https://rstation.ai/problems/hodge_conjecture/papers/180/v2}{rStation,
+Hodge conjecture paper 180, v2} (2026).
+
+\bibitem{MMRV}
+M. Miranda, H. Movasati, L. Rufino, R. Villaflor,
+Lengths of Hodge characters in Fermat varieties,
+\href{https://arxiv.org/abs/2609.27301v2}{arXiv:2609.27301v2} (2026).
+
+\bibitem{MiMo}
+Y. Miyaoka, S. Mori, A numerical criterion for uniruledness,
+\emph{Ann. of Math.} \textbf{124} (1986), 65--69.
+\href{https://doi.org/10.2307/1971387}{doi:10.2307/1971387}.
+
+\bibitem{Peterson}
+T. Peterson, The Hodge conjecture for Fermat varieties of degree 35,
+\href{https://doi.org/10.5281/zenodo.22945544}{Zenodo 22945544} (2026).
+Abstract consulted.
+
+\bibitem{Pullagurla}
+A. R. Pullagurla, Toric--Fermat transversality, Chow-motivic closure,
+and conditional Hodge, Tate and standard conjectures for smooth
+toric--Delsarte hypersurfaces,
+\href{https://doi.org/10.5281/zenodo.24885483}{Zenodo 24885483} (2026).
+Abstract consulted.
+
+\bibitem{PV}
+M. Pastrana and R. Villaflor, Hodge cycles of Klein hypersurfaces,
+\href{https://arxiv.org/abs/2611.29763v2}{arXiv:2611.29763v2} (2026).
+
+\bibitem{Shioda}
+T. Shioda, The Hodge conjecture for Fermat varieties,
+\emph{Math. Ann.} \textbf{245} (1979), 175--184.
+\href{https://doi.org/10.1007/BF01428804}{doi:10.1007/BF01428804}.
+
+\bibitem{SK}
+T. Shioda, T. Katsura, On Fermat varieties,
+\emph{T\^ohoku Math. J.} \textbf{31} (1979), 97--115.
+\href{https://doi.org/10.2748/tmj/1178229881}{doi:10.2748/tmj/1178229881}.
+
+\bibitem{Saller}
+K. Saller, Least lengths of Aoki's exceptional Hodge classes on Fermat
+varieties, and degrees with four prime factors,
+\href{https://doi.org/10.5281/zenodo.23571028}{Zenodo 23571028} (2026).
+Abstract and \href{https://github.com/sallerk/HC-fermat-parity}{repository
+documentation} consulted. The DataCite record also lists Claude (Anthropic).
+
+\bibitem{Ellison}
+K. R. Ellison, The exceptional Hodge class of degree 51 under lifting: length lower bounds at infinitely many levels,
+\href{https://doi.org/10.5281/zenodo.24515592}{Zenodo 24515592} (2026).
+Abstract consulted.
+
+\bibitem{Sonny}
+Sonny, Certified unrestricted-integer length lower bounds within
+linear-plus-standard relations for Fermat sixfold Hodge characters
+\(\xi_{44},\xi_{51},\xi_{52},\xi_{68}\),
+\href{https://doi.org/10.5281/zenodo.24663692}{Zenodo 24663692} (2026).
+Abstract consulted.
+
+\bibitem{SonnyD}
+Sonny, Exact unimodular reductions, parametric obstructions, Delsarte
+domination, and abelian CM degeneracy for the Hodge conjecture on
+Fermat and related varieties,
+\href{https://doi.org/10.5281/zenodo.24633820}{Zenodo 24633820} (2026).
+Abstract consulted.
+
+\bibitem{CMpre}
+OpenAI, The rational Hodge conjecture for CM abelian varieties,
+preprint, 6 October 2026.
+\href{https://doi.org/10.83295/cp55-5mkb}{doi:10.83295/cp55-5mkb}.
+
+\bibitem{VHS}
+P. van Hoften and J. Sempliner, The Hodge conjecture for CM abelian
+varieties, \href{https://hexagonmath.org/2610.00259v2}{hexagon:2610.00259v2} (2026).
+
+\bibitem{Milne}
+J. S. Milne, On the Hodge, Tate, and standard conjectures for abelian
+varieties, \href{https://hexagonmath.org/2611.00244v3}{hexagon:2611.00244v3} (2026).
+
+\end{thebibliography}
+\vfill
+\noindent\textit{Disclosure.} This draft, its proof attempts and its
+verification scripts were generated with OpenAI Codex. It has not
+undergone independent peer review. No human authorship, attribution of
+priority, journal acceptance or prize claim is asserted.
+\end{document}

@@ -1,0 +1,17 @@
+ q    N    |w|   rank    indices     signed rectangle counts
+12   12     4      3     2 -> 1      (1,)
+15   15     4      3     2 -> 1      (1, 1)
+20   20     4      5     2 -> 1      (1, 1)
+21   21     4      4     2 -> 1      (1, 1, 1)
+28   28     4      7     2 -> 1      (1, 1, 1)
+33   66     4      6     2 -> 1      (1, 1, 1, -1, -1)
+35   35    18      5     2 -> 1      (5, 1, 3, 1, 3, 3)
+39   78     4      7     2 -> 1      (1, -1, 1, 1, -1, -1)
+44   44    18     11     2 -> 1      (1, 3, 5, 1, 1)
+51   51    18      9     2 -> 1      (1, 3, 1, 1, 1, 5, 1, 1)
+52   52    18     13     2 -> 1      (7, 1, 1, 1, 1, 1)
+55  110     6      7     2 -> 1      (1, 1, 1, 1, 1, -1, -1, -1, -1, -1)
+57   57    18     10     2 -> 1      (3, 1, 1, 1, 1, 1, 1, 3, 1)
+68   68    18     17     2 -> 1      (1, 3, 1, 1, 1, 1, 3, 1)
+PASS: 14 levels, 12 incidence tables, all integer indices and the conic check.
+This checks the finite data only. The geometric and uniform arguments are on paper.
