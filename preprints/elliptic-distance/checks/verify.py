@@ -4,6 +4,7 @@ Pass --lean /path/to/lean to include the Lean file. No network access,
 compiler downloads or package installation are performed by this script.
 """
 import argparse
+import difflib
 import os
 from hashlib import sha256
 from pathlib import Path
@@ -63,9 +64,20 @@ if __name__=='__main__':
     opts=parser.parse_args()
     manifest()
     sys.stdout.flush()
+    reports=[]
     for prog in PROGRAMS:
-        subprocess.run([sys.executable,'-B',str(ROOT/'checks'/(prog+'.py'))],
-                       cwd=ROOT,check=True)
+        result=subprocess.check_output([sys.executable,'-B',str(ROOT/'checks'/(prog+'.py'))],
+                                       cwd=ROOT, text=True)
+        reports.append(result)
+        print(result,end='',flush=True)
+    expected=(ROOT/'checks'/'expected.txt').read_text(encoding='utf-8')
+    actual=''.join(reports)
+    if expected!=actual:
+        sys.stderr.writelines(difflib.unified_diff(
+            expected.splitlines(keepends=True),actual.splitlines(keepends=True),
+            fromfile='expected.txt',tofile='current output'))
+        raise SystemExit('Test output differs from the reference. Check the Python version and results.')
+    print('The six Python reports match the reference output.')
     if opts.lean:
         compiler(opts.lean)
     else:

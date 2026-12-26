@@ -6,7 +6,7 @@ Distinct selectors decoded up to 22 slots: 82499
 Ordered local models: 384. Interpolations: 1344
 Balanced subblocks checked: 260736
 Six slots: 1200 comparisons of both Smith lists, 275 positive lower-product indices
-Boundary checks: 20 six-slot examples and one eight-slot example passed.
+Boundary checks: 20 family examples, one order regression and one octet passed.
 Six-slot table: 24 identities, 112 labelled cases by symmetry.
 Full polynomial determinants: 300
 Octet tables and 20 full comparisons at depths 0 to 9: passed.
