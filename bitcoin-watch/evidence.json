@@ -290,11 +290,11 @@
   },
   "market": {
     "day": "2026-12-26",
-    "asOf": "2026-12-25T00:00:00Z",
-    "note": "北京时间12月26日复核最近完整的12月24日UTC市场日：CoinGecko（明确采用UTC日期）综合收盘49,202美元，较前一日47,005美元上涨约4.67%。Yahoo Finance BTC-USD 日表为49,187.50美元；Investing.com 的 Kraken BTC/USD 日表为49,171.90美元，后二者日切口径未独立核实。参考：https://finance.yahoo.com/quote/BTC-USD/history/ 及 https://www.investing.com/crypto/bitcoin/btc-usd-historical-data?cid=49799 。12月25日UTC日线尚未结束，不采用其浮动数据作为结算。未核实交易所原始逐笔成交、盘口深度或特定链上交易；价格回升不能作为密码学安全证据。",
-    "source": "https://www.coingecko.com/en/coins/bitcoin/historical_data/",
-    "sourceTitle": "CoinGecko · 12月24日UTC BTC历史综合收盘价",
-    "ifSpend": "若老币移动，核对主链交易确认、后续输出与实际入账场所；若主张出售，还需相应场所同时间段成交证据。不同日线价格不能代替实际成交价。",
-    "ifRed": "若技术风险转红，分别验证交易的链上有效性、场所入账与提款状态及实际可执行深度；综合日结价或价格反弹不能证明签名机制仍安全。"
+    "asOf": "2026-12-26T00:00:00Z",
+    "note": "北京时间12月26日补入本日首个新完整UTC市场日（12月25日）：CoinGecko明确按UTC计日，BTC综合收盘49,861美元，前一日49,202美元，约涨1.34%。ChartExchange UTC综合收盘49,873.28美元、前一日49,181.35美元，约涨1.41%，两口径相差12.28美元（约0.025%）；参考 https://chartexchange.com/symbol/crypto-btcusd/historical 。综合指数来源可能重叠，并非独立逐笔成交验证。Investing.com Bitfinex日表列49,924美元（https://www.investing.com/crypto/bitcoin/btc-usd-historical-data），其日切时区未独立核实，不作同口径结算。12月26日UTC日线仍未结束；未核实交易所原始逐笔成交、盘口或特定链上交易，价格上涨不是密码学安全证据。",
+    "source": "https://www.coingecko.com/en/coins/bitcoin/historical_data",
+    "sourceTitle": "CoinGecko · 12月25日UTC BTC历史综合收盘价",
+    "ifSpend": "若观察到老币移动，先核实交易ID、主链确认状态、后续输出和入账场所；若声称已经出售，需核实相应场所的成交记录与时间，而不是仅凭综合收盘价。",
+    "ifRed": "若技术风险转红，分别复核链上交易有效性、各场所入账和提款状态、对应时间的可执行报价与深度；UTC综合收盘的上涨不能证明签名机制仍安全。"
   }
 }
