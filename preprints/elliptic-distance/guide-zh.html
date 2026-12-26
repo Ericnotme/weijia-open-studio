@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一棵树，两种商群 · 霍奇研究手记 XI</title>
+<style>
+*{box-sizing:border-box}body{--ink:#123448;--muted:#435f6b;--green:#006650;--bg:#f5f4ee;--blue:#194f8a;--gold:#9c430d;--hair:#c6d1cb;margin:0;color:var(--ink);background:var(--bg);font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif}main,header,footer{max-width:1110px;margin:auto;padding:0 28px}header{padding-top:28px;padding-bottom:26px}header>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px;align-items:baseline;border-bottom:1px solid var(--hair);padding:0 0 13px}.brand{font:700 13px/1.5 ui-monospace,monospace;letter-spacing:1px;color:var(--green)}h1,h2,h3{line-height:1.35;margin:0 0 .55em}h1{font:700 clamp(33px,5vw,57px)/1.2 "Songti SC","STSong",serif;margin:28px 0 14px;letter-spacing:1px}h2{font-size:24px}h3{font-size:17px}p{margin:.5em 0 .95em}a{color:var(--green);text-underline-offset:4px}small,.muted,figcaption,.lead{color:var(--muted)}small,figcaption,.small{font-size:14px}.lead{max-width:54em;font-size:17px;margin:0}nav{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin-top:18px;font-size:15px}section{margin-bottom:25px;border-top:2px solid var(--ink);padding-top:16px;scroll-margin:12px}.eyebrow{font-weight:700;color:var(--green);font-size:12px;letter-spacing:1.8px;margin-bottom:8px}button,select,input{font:inherit;color:var(--ink)}button,select,input[type=number],input[type=text]{border:1px solid #a7bbb6;background:white;border-radius:7px;min-height:42px;padding:5px 10px}button{cursor:pointer;font-weight:600;font-size:14px}button:hover,button[aria-pressed=true]{background:var(--green);color:white}input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #dd9224;outline-offset:3px}input[type=range]{height:26px;min-width:0;width:100%;margin:0;accent-color:var(--green)}.bar{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.panel{background:#fffefa;border:1px solid var(--hair);border-radius:14px;padding:20px;min-width:0}.duo{display:grid;grid-template-columns:minmax(0,1.43fr) minmax(0,1fr);gap:16px;align-items:stretch}.params{display:flex;gap:18px;flex-wrap:wrap}.params label{display:flex;align-items:center;gap:8px}.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 16px}.controls label{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 5px;font-size:14px}.controls b{text-align:right;color:var(--green);font-variant-numeric:tabular-nums}.controls input{grid-column:1/-1}.controls label:nth-child(n+7){border-top:1px solid var(--hair);padding-top:8px}figure{margin:8px 0 20px}svg{display:block;width:100%;height:auto;overflow:visible}svg text{text-anchor:middle;font:bold 17px system-ui,sans-serif}svg .mark{fill:white}svg .edgevalue{fill:#122f40;font-size:16px;paint-order:stroke;stroke:#fffefa;stroke-width:7px;stroke-linejoin:round}.t{color:var(--gold)}.f{color:var(--blue)}.explain{font-size:15px}.card{background:#e3f2ed;border-radius:10px;padding:15px 17px;margin:0 0 10px}.other{background:#e9eff6}.card strong{display:block;font:700 clamp(23px,3vw,32px)/1.3 Georgia,serif;color:var(--green);margin:6px 0;overflow-wrap:anywhere}.other strong{color:var(--blue)}.numbers{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.notice{color:#82380a;background:#fff0d7;padding:10px 14px;border-radius:10px;margin:12px 0}.muted,.small{font-size:14px}details{margin:12px 0}summary{cursor:pointer;font-weight:600;color:var(--green)}table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.45}td,th{padding:7px 5px;border-bottom:1px solid var(--hair);text-align:left}td:last-child,th:last-child{text-align:right}td:first-child{font-variant-numeric:tabular-nums}.math{font:18px/1.7 Georgia,"Times New Roman",serif;overflow-wrap:anywhere}.note{padding:8px 0 8px 16px;border-left:3px solid var(--gold)}.parameters{display:flex;flex-wrap:wrap;gap:16px;align-items:end;margin-bottom:14px}.parameters input{width:10em;max-width:100%}.parameters label{display:flex;flex-direction:column;font-size:14px}.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}.kpis div{background:#edf2ed;padding:12px;border-radius:10px;font-size:14px}.kpis b{display:block;color:var(--green);font:700 25px/1.6 Georgia,serif;overflow-wrap:anywhere}.large{font-family:ui-monospace,monospace;font-size:14px;line-height:1.6;overflow-wrap:anywhere;word-break:break-all}.degree td:last-child{word-break:break-all;width:65%;font-family:ui-monospace,monospace}.degree td{text-align:left;vertical-align:top}.end{display:grid;grid-template-columns:1fr 1fr;gap:22px}.end>*{min-width:0}footer{font-size:14px;padding-top:10px;padding-bottom:44px}sup{line-height:0}[hidden]{display:none!important}
+@media(max-width:800px){main,header,footer{padding-left:16px;padding-right:16px}.duo,.end{grid-template-columns:1fr}.panel{padding:15px}nav{gap:12px}.kpis{gap:7px}.kpis div{padding:9px}.kpis b{font-size:20px}h2{font-size:22px}.lead{font-size:16px}.controls{gap:10px}}
+@media(max-width:420px){.params{gap:8px}.params label{font-size:14px}.panel{padding:12px}.kpis{grid-template-columns:1fr 1fr}.kpis div:last-child{grid-column:1/-1}.controls label{font-size:13px}h1{letter-spacing:0}.bar{gap:7px}button{padding:4px 8px}svg text{font-size:21px}svg .edgevalue{font-size:21px}td,th{padding:7px 3px}}
+@media print{body{background:white}.bar,nav,.controls{display:none}.duo{grid-template-columns:1fr 1fr}.panel{break-inside:avoid}a{color:inherit}}
+</style></head>
+<body><header><div><span class="brand">WEIJIA OPEN STUDIO　/　XI</span><small>2026.12.26 · AI 生成研究预印本 · 未同行评审</small></div>
+<h1>一棵树，两种商群</h1>
+<p class="lead">在六条相互同源、没有复乘的复椭圆曲线上，哪些整系数霍奇类可以用较低余维的类相乘得到？固定一个素数后，把六个因子标在树上，本文提出了两套只依赖于边长的计算公式。</p>
+<nav><a href="#tree">六个因子的公式</a><a href="#family">指定任意阶数</a><a href="#limits">证明到了哪里</a><a href="https://github.com/Ericnotme/weijia-open-studio/tree/main/preprints/elliptic-distance">GitHub 预印本 ↗</a></nav>
+</header><main>
+<section id="tree"><div class="eyebrow">01　/　定理 12、13</div><h2>允许哪些乘积，会改变结果</h2>
+<p>这里关注六个因子各贡献一次一阶上同调的部分，它的整格秩是 5。第一种算法允许用除子类和任意余维二的整系数霍奇类。第二种算法只允许用三个除子类。两种算法都把相应乘积的整数和取为零，再看还剩下什么。</p>
+<div class="bar" aria-label="示例"><button data-case="failure">距离公式失效的例子</button><button data-case="star">六条独立射线</button><button data-case="two">素数 2 的例子</button><button data-case="zero">六个标记重合</button></div>
+<div class="duo"><div class="panel">
+<div class="params"><label>树形<select id="shape"><option value="P">路径型</option><option value="S">星型</option></select></label><label>素数 p<select id="prime"><option>2</option><option selected>3</option><option>5</option><option>7</option><option>11</option></select></label></div>
+<figure><svg id="diagram" viewBox="0 0 502 242" role="img" aria-label="六个标记的树，图中数字表示边长"></svg>
+<figcaption><b class="t">棕色</b>标出一个周长最大的三点组 T，<b class="f">蓝色</b>标出另三点。图按拓扑关系排列，数字才是实际长度。虚线长度为零，两端在树上重合。</figcaption></figure>
+<div class="controls" id="controls"></div>
+<div id="degreeWarning" role="status" class="notice" hidden></div>
+</div><div class="panel" aria-live="polite">
+<div class="card">允许所有低余维乘积 <small>H / Π</small><strong id="group"></strong><div id="explain1" class="small numbers"></div></div>
+<div class="card other">只用除子乘积 <small>H / D</small><strong id="smith"></strong><div id="explain2" class="small numbers"></div></div>
+<p class="explain" id="legend"></p>
+<h3>第一种算法怎么得到这个数</h3><p class="explain" id="steps"></p>
+<details><summary>展开 15 种均衡分法</summary><table><thead><tr><th>分块 · 数字为标号</th><th>g 的和</th></tr></thead><tbody id="sums"></tbody></table></details>
+<details><summary>查阅公式记号</summary><p class="small">W(U) 是 U 内两两距离之和。对 2q 个标记组成的块 L，M(L) 是把 L 分为 q−1 和 q+1 两组后，两组 W 之和的最大值。g(L) 等于 M(L) 减去 L 内棕色组和蓝色组各自的 W。均衡块有同样多的棕色与蓝色标记。余下公式见论文第 7、8 节。</p></details>
+</div></div>
+<p class="note small">默认例子将正文第 7.1 节中的标记 5、3、4 依次改标为 3、4、5，以便画出两种固定树形。此时不加排序条件套用距离公式会得到 0，六因子公式给出指数 1。这里的商群只衡量用较低余维类生成的困难，非零商群同样可以有代数子簇作为生成元。</p>
+</section>
+<section id="family"><div class="eyebrow">02　/　定理 1 与第 10 节</div>
+<h2>指定余维和商群的阶</h2>
+<p>给定两个整数 m、N，取同一条无复乘椭圆曲线 E 的 m−1 个副本，再加上 m+1 条从 E 出发的循环商曲线。论文给出的候选证明说明，按下列次数构造时，余维 m 的整个不可分解商群恰好是 N 阶循环群。一个明确写出的阿贝尔子簇就能生成它。</p>
+<div class="panel">
+<div class="parameters"><label>余维 m<select id="m"></select></label><label>阶数 N<input id="n" inputmode="numeric" type="text" value="2" maxlength="10"></label><button data-eg="5,2">十个因子</button><button data-eg="3,12">复合数 12</button><button data-eg="8,30">十六个因子</button></div>
+<div id="invalid" class="notice" role="status" hidden>请输入 2 至 1,000,000 之间的整数 N。计算器限制显示范围，论文公式没有此上限。</div>
+<div id="results" aria-live="polite">
+<div class="kpis"><div>曲线个数<b id="size"></b></div><div>多重线性部分的秩<b id="rank"></b></div><div>整个商群<b id="cyclic"></b></div></div>
+<div class="end"><div><h3>每个素数贡献什么</h3><p id="factor" class="numbers"></p><p class="small">在素数 p 处，前 m−1 个标记位于根上。其余 m+1 个标记所张成的子树与根的距离，正好等于 p 在 N 的分解中出现的次数。各素数对应的循环群合起来得到 N 阶循环群。</p></div>
+<div><h3>给出子簇的映射</h3><div class="math">Q = N<sup>m</sup> m!，　Q<sub>i</sub> = Q (m!)<sup>2i</sup></div>
+<p class="small">第 i 个外部因子的斜率 tᵢ = iN。取 Δ 为全部斜率之差 tⱼ − tᵢ（i &lt; j）的乘积。按正文公式（12）构造映射 Φ，从 E 的 m 次幂到像的次数为 Q<sup>m−1</sup> Δ。</p></div></div>
+<details><summary>展开全部同源次数及 Δ、deg Φ 的精确整数</summary><table class="degree"><thead><tr><th>i</th><th>斜率</th><th>次数 Qᵢ</th></tr></thead><tbody id="degrees"></tbody></table><p>Δ</p><div id="delta" class="large"></div><p>deg Φ</p><div id="phi" class="large"></div></details>
+</div>
+</div>
+<p class="small">另一个版本把所有同源次数都改为 Q。第 11 节的结论较弱，只保证一个 N 阶循环直和因子，同时适用于整系数霍奇类与代数循环类的像。上面的计算器展示的是定理 1 的分级次数构造。</p>
+</section>
+<section id="limits"><div class="eyebrow">03　/　核查边界</div><h2>这项计算解决了哪一部分</h2>
+<div class="end"><div><h3>相关工作</h3><p>椭圆曲线乘积上的有理霍奇猜想早已成立。<a href="https://github.com/tavisrudd/elliptic-integral-hodge/tree/d0f03d65586e65c07f0572a86d873f6ed57561ff">Tavis Rudd 的预印本</a>已经给出余维至多四的整系数代数性结果，以及任意大素数幂阶的例子。本稿研究更细的商群计算，参考了该文的分块证明和 <a href="https://rstation.ai/r/hodge_conjecture/posts/117">whitelok 的六因子基构造</a>。</p></div>
+<div><h3>仍需复核</h3><p>六因子公式适用于任意标记树。更高余维的一般公式另有排序条件。第 8 节记录了直接外推失败的八因子样例。全部检查只能验证其中的有限计算和部分算术不等式。一般霍奇猜想、任意椭圆曲线乘积上的整系数代数性以及稿件的新颖性均未在此确认。</p></div></div>
+</section>
+</main>
+<footer>研究稿由 OpenAI Codex 生成，Weijia Open Studio 公开供复核。无署名人类作者。页面可离线计算，不上传数据。<br><a href="https://www.claymath.org/millennium-problems/">克雷数学研究所问题清单 ↗</a></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), I=[0,1,2,3,4,5], sum=a=>a.reduce((x,y)=>x+y,0);
+function choose(A,k){if(!k)return [[]];if(A.length<k)return [];const [x,...xs]=A;return [...choose(xs,k-1).map(B=>[x,...B]),...choose(xs,k)]}
+const pairs=choose(I,2),tri=choose(I,3);
+const minus=(A,B)=>A.filter(x=>!B.includes(x)),common=(A,B)=>A.filter(x=>B.includes(x));
+const minOf=(A,f)=>Math.min(...A.map(f)),maxOf=(A,f)=>Math.max(...A.map(f));
+const cuts={P:[[0,1],[0,1,2],[4,5]],S:[[0,1],[2,3],[4,5]]};
+function six(type,E){
+ const L=E.slice(0,6),C=cuts[type],h=type==='P'?E[7]:0, u=(x,y)=>sum(C.map((z,i)=>z.length===2&&z.includes(x)&&z.includes(y)?E[6+i]:0));
+ const H=z=>z.every(i=>i<3)||z.every(i=>i>=3)?h:0;
+ const rho=(x,y)=>L[x]+L[y]+sum(C.map((z,i)=>z.includes(x)!==z.includes(y)?E[6+i]:0));
+ const W=S=>sum(choose(S,2).map(([i,j])=>rho(i,j))),M=S=>maxOf(choose(S,S.length/2-1),A=>W(A)+W(minus(S,A)));
+ const w=maxOf(tri,W),T=tri.find(A=>W(A)===w),F=minus(I,T);
+ const g=U=>M(U)-W(common(U,T))-W(common(U,F));
+ const rows=[];
+ for(const b of F){
+  const ys=F.filter(z=>z!==b);
+  for(let [c,d] of [ys,[...ys].reverse()]){
+    const blocks=[[T[0],b],[T[1],c],[T[2],d]];
+    rows.push([blocks,sum(blocks.map(g))]);
+  }
+ }
+ for(const i of T)for(const j of F){
+   const blocks=[[i,j],minus(I,[i,j])];rows.push([blocks,sum(blocks.map(g))]);
+ }
+ const a=g(I),b=minOf(rows,r=>r[1]),e=(b-a)/2;
+ const D=[0,0,Math.min(...L),minOf(pairs,([x,y])=>L[x]+L[y]+u(x,y)),
+ Math.min(minOf(tri,A=>sum(A.map(i=>L[i]))+sum(choose(A,2).map(([x,y])=>u(x,y)))+H(A)),
+ minOf(pairs,([x,y])=>2*L[x]+2*L[y]+3*u(x,y)+H([x,y]))),
+ (5*sum(L)+6*sum(pairs.map(([x,y])=>u(x,y)))+7*h-w-M(I))/2];
+ const smith=D.slice(1).map((x,i)=>x-D[i]);
+ return {T,F,rows,a,b,e,w,D,smith};
+}
+const examples={failure:['P',3,[2,2,2,0,1,1,0,1,1]],star:['S',5,[1,2,3,4,5,6,0,0,0]],
+two:['P',2,[2,2,2,0,1,1,1,1,1]],zero:['S',2,Array(9).fill(0)]};
+const geometry={
+ P:{nodes:[[32,48],[32,194],[195,28],[307,214],[470,48],[470,194],[100,121],[195,121],[307,121],[402,121]],
+      edges:[[0,6],[1,6],[2,7],[3,8],[4,9],[5,9],[6,7],[7,8],[8,9]]},
+ S:{nodes:[[32,48],[32,194],[214,24],[415,24],[214,218],[415,218],[109,121],[315,67],[315,175],[227,121]],
+      edges:[[0,6],[1,6],[2,7],[3,7],[4,8],[5,8],[6,9],[7,9],[8,9]]}};
+function maxDegree(shape,E){
+ let parent=Array.from({length:10},(_,i)=>i);
+ function root(i){return parent[i]===i?i:root(parent[i])}
+ const edges=geometry[shape].edges,d=parent.map(()=>0);
+ edges.forEach(([i,j],k)=>{if(!E[k])parent[root(i)]=root(j)});
+ edges.forEach(([i,j],k)=>{if(E[k]){d[root(i)]++;d[root(j)]++}});
+ return Math.max(...d);
+}
+function draw(s,E,T){
+ let {nodes,edges}=geometry[s],svg='';
+ for(const [k,[a,b]] of edges.entries()){
+  const [x,y]=nodes[a],[w,h]=nodes[b],col=E[k]?'#809891':'#b7c3be';
+  svg+='<line stroke="'+col+'" stroke-width="2.8" x1="'+x+'" y1="'+y+'" x2="'+w+'" y2="'+h+'" '+(E[k]?'':'stroke-dasharray="5 5"')+'/>';
+  svg+='<text class="edgevalue" x="'+((x+w)/2+((x===w)?17:0))+'" y="'+((y+h)/2+6)+'">'+E[k]+'</text>';
+ }
+ nodes.forEach(([x,y],i)=>{
+  const co=i>=6?'#395a57':T.includes(i)?'#9c430d':'#194f8a';
+  svg+='<circle fill="'+co+'" cx="'+x+'" cy="'+y+'" r="'+(i<6?18:5)+'"/>';
+  if(i<6)svg+='<text class="mark" x="'+x+'" y="'+(y+6)+'">'+i+'</text>';
+ });
+ $('diagram').innerHTML=svg;
+ $('diagram').setAttribute('aria-label','标记 0 至 5 的末端边长依次为 '+E.slice(0,6).join('、')+'。三条内部边长依次为 '+E.slice(6).join('、')+'。三点组 T 为 '+T.join('、'));
+}
+
+const put=(id,t)=>{$(id).textContent=t};
+for(let i=0;i<9;i++){
+ const label=document.createElement('label');
+ label.innerHTML='<span id="label'+i+'"></span><b id="val'+i+'"></b><input aria-labelledby="label'+i+'" type="range" min="0" max="9" step="1" id="edge'+i+'">';
+ $('controls').append(label);
+}
+const vals=()=>Array.from({length:9},(_,i)=>Number($('edge'+i).value));
+function update(){
+ const s=$('shape').value,p=Number($('prime').value),E=vals();
+ for(let i=0;i<9;i++){
+  put('label'+i,i<6?'末端 '+i:'内边 '+cuts[s][i-6].join(''));
+  put('val'+i,E[i]);
+ }
+ document.querySelectorAll('button[data-case]').forEach(btn=>{
+  const a=examples[btn.dataset.case];btn.setAttribute('aria-pressed',String(a[0]===s&&a[1]===p&&E.join()===a[2].join()));
+ });
+ const d=maxDegree(s,E),ok=d<=p+1,info=six(s,E);
+ $('degreeWarning').hidden=ok;
+ if(!ok)put('degreeWarning','合并零长度边后，有一处需要 '+d+' 个方向。素数 '+p+' 只允许 '+(p+1)+' 个方向。当前仅演示形式计算，可调大 p 或加长内部边。');
+ const {e,T,F,rows,a,b,w,D,smith}=info;
+ draw(s,E,T);
+ put('group',e?'ℤ/'+(BigInt(p)**BigInt(e))+'ℤ':'0');
+ put('explain1',(ok?'':'仅形式计算 · ')+'指数 e = '+e+'，群的阶是 '+p+' 的 '+e+' 次方。');
+ put('smith','('+smith.join(', ')+')');
+ put('explain2','初等因子的指数从小到大排列。总阶为 '+p+' 的 '+D[5]+' 次方。');
+ const nz=smith.filter(x=>x>0);
+ put('legend',nz.length?'指数 0 对应平凡群。只用除子时有 '+nz.length+' 个非平凡循环因子，其中最大一个的阶是 '+(BigInt(p)**BigInt(nz[nz.length-1]))+'。':'两个商群都为零，在这个素数处除子乘积已能生成整格。');
+ put('steps','T = {'+T.join(', ')+'} 的周长为 '+w+'，其余标记为 {'+F.join(', ')+'}。整块的 g 值为 '+a+'，拆分后的最小总和为 '+b+'。所以 e = ('+b+' − '+a+') / 2 = '+e+'。');
+ $('sums').innerHTML=rows.map(([B,v])=>'<tr><td>'+B.map(z=>z.join('')).join(' / ')+'</td><td>'+(v===b?'<b class="t">'+v+'</b>':v)+'</td></tr>').join('');
+}
+function setCase(k){
+ const [s,p,E]=examples[k];$('shape').value=s;$('prime').value=p;
+ E.forEach((x,i)=>{$('edge'+i).value=x});update();
+}
+$('controls').addEventListener('input',update);
+['shape','prime'].forEach(id=>$(id).addEventListener('change',update));
+document.querySelectorAll('[data-case]').forEach(btn=>btn.addEventListener('click',()=>setCase(btn.dataset.case)));
+function factorial(x){let a=1n;for(let j=1n;j<=BigInt(x);j++)a*=j;return a}
+function family(m,N){
+ const M=BigInt(m),f=factorial(m),Q=N**M*f,rank=factorial(2*m)/f/f/(M+1n);
+ let delta=1n,rows=[];
+ for(let i=0;i<=m;i++){
+  const j=BigInt(i);
+  delta*=factorial(i)*N**j;
+  rows.push([i,N*j,Q*f**(2n*j)]);
+ }
+ return {Q,rank,delta,deg:Q**(M-1n)*delta,rows};
+}
+function showFamily(){
+ const m=Number($('m').value),v=$('n').value.trim();
+ const ok=/^[1-9][0-9]{0,6}$/.test(v)&&Number(v)>=2&&Number(v)<=1000000;
+ $('invalid').hidden=ok;$('results').hidden=!ok;$('n').setAttribute('aria-invalid',String(!ok));if(!ok)return;
+ const n=BigInt(v),{rank,deg,delta,rows}=family(m,n);
+ put('size',2*m);put('rank',rank);put('cyclic','ℤ/'+n+'ℤ');
+ let x=Number(v),facts=[];
+ for(let d=2;d<=x;d++){
+  if(d*d>x)d=x;let e=0;while(x%d===0){x/=d;e++}if(e)facts.push([d,e]);
+ }
+ put('factor',facts.map(([p,a])=>'p = '+p+' 时，距离为 '+a+'，贡献 '+(p**a)+' 阶循环群。').join(''));
+ $('degrees').innerHTML=rows.map(r=>'<tr>'+r.map(z=>'<td>'+z+'</td>').join('')+'</tr>').join('');
+ put('delta',delta);put('phi',deg);
+}
+for(let i=2;i<=12;i++)$('m').add(new Option(i,i));
+$('m').value='5';$('m').addEventListener('change',showFamily);$('n').addEventListener('input',showFamily);
+document.querySelectorAll('[data-eg]').forEach(btn=>btn.addEventListener('click',()=>{
+ const [m,n]=btn.dataset.eg.split(',');$('m').value=m;$('n').value=n;showFamily()
+}));
+setCase('failure');showFamily();
+</script></body></html>

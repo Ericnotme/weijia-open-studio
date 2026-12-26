@@ -1,0 +1,67 @@
+% Shared visual style for the companion notes. Standard LaTeX packages only.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=17pt,headsep=12pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,xcolor}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{142F42}
+\definecolor{accent}{HTML}{116256}
+\definecolor{aside}{HTML}{425866}
+\definecolor{hair}{HTML}{B3C8C4}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+pdfauthor={},pdfsubject={AI-generated mathematical research draft for review}}
+\setlength{\parskip}{4.2pt plus 0.5pt minus 0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\linespread{1.09}
+\raggedbottom
+\widowpenalty=8000 \clubpenalty=8000
+\makeatletter
+\def\ps@notes{\def\@oddhead{\vbox{\hbox to \textwidth{\footnotesize\color{aside}\textsc{Weijia Open Studio}\hfil\textsc{\RunningTitle}}\vskip5pt\color{hair}\hrule height.45pt}}
+\def\@oddfoot{\hbox to \textwidth{\footnotesize\color{aside}Research preprint \quad$\cdot$\quad \Issue\hfil \thepage}}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\renewcommand\section{\@startsection{section}{1}{0pt}{-12pt plus -2pt minus -2pt}{6pt}{\normalfont\Large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-8pt plus -2pt minus -1pt}{3pt}{\normalfont\large\bfseries\color{ink}}}
+\makeatother
+\pagestyle{notes}
+\newcommand{\Issue}{v1.0 \quad$\cdot$\quad 26 December 2026}
+\newcommand{\Front}[2]{{\color{accent}\small\textsc{#1}}\par\vspace{5pt}
+{\color{ink}\fontsize{20.74pt}{24pt}\selectfont\bfseries #2\par}
+\vspace{6pt}{\normalsize Weijia Open Studio\quad{\color{aside}$\cdot$\quad AI-generated research draft}}\par
+\vspace{2pt}{\small\color{aside}For scrutiny. No independent peer review or general solution is claimed.}\par
+\vspace{6pt}{\color{hair}\hrule}\vspace{6pt}}
+\newcommand{\Lead}[1]{{\bfseries\color{accent}#1.}\enspace}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv\,:#1}}
+\newcommand{\rst}[1]{\href{https://rstation.ai/problems/hodge_conjecture/papers/#1}{rStation Hodge \##1}}
+\newtheoremstyle{notes}{6pt}{5pt}{\itshape}{}{\color{accent}\bfseries}{.}{.5em}{}
+\theoremstyle{notes}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\LL}{\mathbb L}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\TT}{\mathfrak t}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\OO}{\mathrm O}
+\newcommand{\NS}{\mathrm{NS}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\End}{\mathrm{End}}
+\newcommand{\Hdg}{\mathrm{Hdg}}
+\newcommand{\rk}{\mathrm{rk}}
+\newcommand{\Pic}{\mathrm{Pic}}
+\newcommand{\kthree}{\mathrm{K3}}
+\newcommand{\Kn}{\mathrm{K3}^{[n]}}
+\newcommand{\HC}{\mathrm{HC}}
+\newcommand{\IHC}{\mathrm{IHC}}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\bs}{\boldsymbol}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}

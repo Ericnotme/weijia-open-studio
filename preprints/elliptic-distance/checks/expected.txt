@@ -1,0 +1,15 @@
+4 slots: 500 full Smith checks, 256 positive distances
+6 slots: 300 full Smith checks, 144 positive distances
+8 slots: 100 full Smith checks, 41 positive distances
+10 slots: 6 full Smith checks, 1 positive distances
+Distinct selectors decoded up to 22 slots: 82499
+Ordered local models: 384. Interpolations: 1344
+Balanced subblocks checked: 260736
+Six slots: 1200 comparisons of both Smith lists, 275 positive lower-product indices
+Boundary checks: 20 six-slot examples and one eight-slot example passed.
+Six-slot table: 24 identities, 112 labelled cases by symmetry.
+Full polynomial determinants: 300
+Octet tables and 20 full comparisons at depths 0 to 9: passed.
+Image degrees: 192 through dimension 13
+Individual maximal minors: 93124 local image comparisons: 152
+Affine determinant identities: 240 with nonzero slope: 237
