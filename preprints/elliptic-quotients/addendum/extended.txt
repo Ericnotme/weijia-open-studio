@@ -1,0 +1,18 @@
+Depths [133, 134, 65, 74, 82, 89, 268, 270, 271, 271, 270, 268]
+Truncated Smith slots 12 p 2 u 1 w (1, 1, 1) rows 28182 units 124 positive (1, 1, 1, 1, 1, 1, 1, 1)
+Depths [145, 146, 69, 80, 90, 99, 290, 293, 295, 295, 294, 292]
+Truncated Smith slots 12 p 2 u 1 w (3, 2, 1) rows 28182 units 124 positive (1, 1, 2, 2, 2, 3, 3, 3)
+Depths [138, 139, 66, 76, 85, 93, 278, 280, 283, 283, 282, 280]
+Truncated Smith slots 12 p 3 u 0 w (2, 2, 0) rows 28182 units 126 positive (2, 2, 2, 2, 2, 2)
+Depths [149, 150, 68, 79, 89, 98, 106, 301, 304, 304, 303, 301]
+Truncated Smith slots 12 p 2 u 0 w (0, 3, 1) rows 28182 units 128 positive (1, 3, 3, 3)
+Depths [164, 165, 72, 84, 95, 105, 114, 122, 329, 329, 328, 326]
+Truncated Smith slots 12 p 2 u 2 w (0, 0, 4) rows 28182 units 130 positive (2, 4)
+Depths [149, 150, 68, 79, 89, 98, 106, 301, 304, 304, 303, 301]
+Truncated Smith slots 12 p 3 u 0 w (0, 3, 1) rows 28182 units 128 positive (1, 3, 3, 3)
+Depths [133, 134, 65, 74, 82, 89, 268, 270, 271, 271, 270, 268]
+Independent Lie calculation [124, 132] (1, 1, 1, 1, 1, 1, 1, 1)
+Matching calculation, precision 10 p 2 slots 12 rows 28182 positive (1, 2, 3, 4, 5, 6, 7, 8)
+Matching calculation, precision 10 p 3 slots 12 rows 28182 positive (1, 2, 3, 4, 5, 6, 7, 8)
+Determinant bases, precision 1100 blocks 8190 joins 1879 max loss 968 p 2 slots 14 rows 306306 positive (1, 562, 695, 696, 698, 699, 830, 831, 832, 833, 834, 835, 967, 968, 969, 970)
+Determinant bases, precision 1100 blocks 8190 joins 1879 max loss 968 p 2 slots 14 rows 306306 positive (1, 563, 688, 688, 689, 690, 830, 831, 832, 833, 834, 835, 967, 968, 969, 970)

@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>同样是八个生成元，阶数能差多少？ · 霍奇研究手记 XII 增补</title>
+<style>
+:root{--ink:#143244;--soft:#405e6d;--line:#c9d7d4;--base:#f7f6ef;--card:#fffefa;--green:#006656;--wash:#e0efe8;--rust:#9c451d;--peach:#fae8d7;--mono:"SFMono-Regular",Consolas,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.72 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--base);color:var(--ink);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+header,main,footer{max-width:1120px;padding:0 30px;margin:auto}
+header{padding-top:22px}
+.top,.row,.presets,nav,.spread,.legend{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px}
+.top,.spread{justify-content:space-between}
+.top{padding-bottom:16px;border-bottom:1px solid var(--line)}
+small,.note,footer{color:var(--soft);font-size:14px}
+nav a,footer a{font-size:14px}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:4px}
+.label,.count{font:620 12px/1.6 var(--mono);color:var(--green);letter-spacing:.085em}
+h1,h2,h3,p{margin:0}
+h1{font:700 clamp(31px,4.5vw,52px)/1.35 "Songti SC",STSong,serif;margin:29px 0 13px;letter-spacing:.015em}
+h2{font-size:clamp(21px,3.1vw,28px);line-height:1.48;margin:5px 0 10px}
+h3{line-height:1.45;font-size:18px;margin-bottom:8px}
+p+p{margin-top:8px}
+.intro{max-width:900px;font-size:17px;line-height:1.85}
+section{margin-top:36px;border-top:1px solid var(--line);padding-top:28px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;margin-top:22px}
+button,input,select{color:var(--ink);font:inherit;padding:7px 13px;background:var(--card);border:1px solid #9fb4b1;border-radius:8px;min-height:44px;min-width:44px}
+button,select{cursor:pointer}
+input{width:110px;font:600 18px var(--mono)}
+button:hover,select:hover,button[aria-pressed=true]{background:var(--wash);color:var(--green);border-color:var(--green)}
+:focus-visible{outline:3px solid #a55526;outline-offset:3px}
+.presets{gap:8px}
+[hidden]{display:none!important}
+#problem{color:#8b2b17;font-weight:600;margin:10px 0 0}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:20px}
+.box{border:1px solid var(--line);padding:17px 20px;border-radius:10px;background:var(--card);min-width:0}
+.box.a{background:#f2f6f5}
+.box.b{background:#fcf5ef}
+.formula{font:600 clamp(20px,2vw,25px)/1.45 Georgia,"Times New Roman",serif}
+.chart{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;padding-top:14px;position:relative}
+.bar,.still{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;padding:8px 1px;min-height:169px;min-width:0}
+.bar{background:transparent;border-color:transparent;line-height:1.45}
+.bar[aria-pressed=true],.bar:hover{background:#fffdf9;border-color:var(--rust);color:var(--rust)}
+.bar i,.still i{display:block;min-width:10px;width:66%;max-width:31px;background:var(--rust);border-radius:4px 4px 0 0}
+.still i{background:var(--green)}
+.chart span{font:600 13px/1.2 var(--mono)}
+.bar span{color:var(--rust)}
+.still span{color:var(--green)}
+.box .key{font-size:14px;border-top:1px solid var(--line);padding-top:9px;color:var(--soft)}
+strong,b{font-weight:650}
+.result{margin:17px 0 0;border-radius:8px;background:#eef3f0;padding:17px 20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 28px}
+.large{font:600 clamp(23px,3vw,30px)/1.5 var(--mono);letter-spacing:-.04em;color:var(--green)}
+.math{font:500 19px/1.5 Georgia,"Times New Roman",serif}
+.muted{color:var(--soft)}
+.badge{font:600 14px/1.6 var(--mono);background:var(--wash);color:var(--green);padding:2px 7px;border-radius:5px}
+.details{padding-top:12px}
+details{margin-top:15px}
+summary{cursor:pointer;font-weight:600;color:var(--green);padding:7px 0}
+.value{font:500 15px/1.55 var(--mono);word-break:break-all;user-select:all}
+.split{display:grid;grid-template-columns:minmax(190px,29fr) minmax(0,71fr);gap:24px;margin-top:12px;align-items:center}
+#hist{display:flex;align-items:flex-end;min-height:171px;gap:6px;border-bottom:1px solid var(--line)}
+.cell{flex:1;text-align:center;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;font:600 13px/1.4 var(--mono)}
+.cell i{display:block;width:min(75%,38px);min-height:2px;background:var(--green);border-radius:3px 3px 0 0}
+.cell:first-child i{background:var(--rust)}
+.cell small{font-size:12px}
+input[type=range]{width:100%;padding:0;accent-color:var(--green);cursor:pointer}
+#numbers{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin:16px 0}
+#numbers span{text-align:center;font:600 17px/1.6 var(--mono);border-radius:6px;background:var(--wash);color:var(--green);padding:8px 0}
+#numbers .repeat{background:var(--peach);color:var(--rust)}
+#rho{font-family:var(--mono);letter-spacing:.02em}
+.gap{margin-top:16px}
+#result14{max-width:840px}
+.timeline{border-left:3px solid var(--line);padding-left:17px}
+.timeline p{margin:10px 0}
+sup{line-height:0}
+footer{margin:36px auto 20px;padding-bottom:25px}
+footer>div{border-top:1px solid var(--line);padding-top:18px}
+@media(max-width:780px){
+header,main,footer{padding-left:18px;padding-right:18px}
+.grid,.result,.split{grid-template-columns:minmax(0,1fr);gap:12px}
+.panel{padding:17px}
+.box{padding:15px 12px}
+.bar,.still{min-height:138px}
+.chart{padding-top:7px}
+#numbers{grid-template-columns:repeat(4,1fr)}
+.cell{font-size:12px}
+#hist{gap:4px}
+.intro{font-size:16px}
+}
+@media(max-width:420px){
+header,main,footer{padding-left:13px;padding-right:13px}
+h1{font-size:30px}
+.panel{padding:13px}
+.box{padding:13px 10px}
+.result{padding:13px}
+.presets{gap:5px}
+.presets button{padding:7px 9px}
+.chart{gap:2px}
+.cell{font-size:10px}
+#hist{gap:2px}
+#numbers{gap:5px}
+#numbers span{font-size:14px}
+}
+@media print{.presets,nav{display:none}body{background:white}.panel,.box{break-inside:avoid}.chart i,#hist i{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header>
+<div class="top"><span class="label">WEIJIA OPEN STUDIO &nbsp; / &nbsp; HODGE XII</span><nav>
+<a href="https://github.com/Ericnotme/weijia-open-studio/blob/main/preprints/elliptic-quotients/addendum/nested.pdf">增补稿 PDF</a>
+<a href="https://github.com/Ericnotme/weijia-open-studio/tree/main/preprints/elliptic-quotients/addendum">代码与数据</a>
+</nav></div>
+<h1>同样是八个生成元，阶数能差多少？</h1>
+<p class="intro">取十二条两两不同构、彼此同源的无复乘复椭圆曲线。看它们乘积上的余维 6 整霍奇类，把所有可由较低正余维的类相乘再相加得到的部分扣掉。增补稿给出了两种乘积，剩下的群都至少需要八个生成元，阶数却能相差很大。</p>
+</header>
+<main>
+<div class="panel" id="powers">
+<div class="spread">
+<label class="row" for="N"><strong>选一个整数 N</strong><input type="text" inputmode="numeric" id="N" value="2" maxlength="8" aria-describedby="hint"></label>
+<div class="presets" aria-label="整数预设"><button data-n="2">2</button><button data-n="3">3</button><button data-n="6">6</button><button data-n="12">12</button><button data-n="100">100</button></div>
+</div>
+<p class="note" id="hint">导读可输入 2 到 9999。取合数也可以。柱高表示 N 的指数，点选第二组中的柱子可查看计算。</p>
+<div id="problem" role="alert" hidden></div>
+<div id="answer">
+<div class="grid">
+<div class="box a"><div class="count">A &nbsp; / &nbsp; 定理 1</div><h3>阶数全都一样</h3>
+<div class="formula">(ℤ / <span id="na">2</span>ℤ)<sup>8</sup></div><div class="chart" id="flat" role="img" aria-label="八个指数全部为一"></div>
+<div class="key">群里共有 <b id="sizeA"></b> 个元素</div></div>
+<div class="box b"><div class="count">B &nbsp; / &nbsp; 定理 2</div><h3>阶数逐级增加</h3>
+<div class="formula" aria-label="从 N 到 N 的八次方">N, N<sup>2</sup>, …, N<sup>8</sup></div><div class="chart" id="rising" role="group" aria-label="选择指数"></div>
+<div class="key">群里共有 <b id="sizeB"></b> 个元素</div></div></div>
+<div class="result" aria-live="polite">
+<div><h3 id="which"></h3><div class="large" id="selected"></div><p id="explain"></p></div>
+<div><h3>这个指数从哪里来？</h3><p id="source"></p><p class="math" id="derivation"></p></div>
+</div>
+<details id="precision"><summary>查看精确的群大小与核验范围</summary>
+<div class="grid"><div><b>A · N 的 8 次方</b><div class="value" id="exactA"></div></div><div><b>B · N 的 36 次方</b><div class="value" id="exactB"></div></div></div>
+<p class="note gap" id="evidence"></p></details>
+</div></div>
+<section>
+<div class="label">01 &nbsp; / &nbsp; 维数与计数</div>
+<h2>再多两条曲线，生成元数量翻倍</h2>
+<p>把曲线数写成 2m，考察余维 m。对每个 m ≥ 4，论文构造的两类例子都恰好需要 2<sup>m−3</sup> 个生成元。第一类的阶数可以相同，第二类的阶数可以互不相同。这里的结论只适用于所构造的例子。没有断言所有乘积都有这个数量。</p>
+<div class="panel">
+<div class="split"><div>
+<label for="m"><b id="slots"></b></label>
+<input id="m" type="range" min="4" max="13" step="1" value="6">
+<div><span class="large" id="total"></span> 个生成元</div>
+<p id="more" class="note"></p></div>
+<div><div id="hist" aria-label="各组生成元的数量"></div><p id="sum" class="note gap"></p></div>
+</div>
+<details><summary>为什么从 1 开始相加？</summary><p>先取一个来自全体标签的行列式。令 k = m−3，第 i 组再从 k 个位置中选出 k−i 个，一共有 C(k,i) 种选法。橙色柱代表最前面的 1，绿色柱代表后面各组。根据二项式定理，加起来正好是 2<sup>k</sup>。在定理 2 的一般构造里，不同选法对应不同的阶数。连续指数 1 到 8 另有专门的十二因子构造。</p></details>
+</div></section>
+<section>
+<div class="label">02 &nbsp; / &nbsp; 一个失败样本</div>
+<h2>两条路径何时给出同一个阶数？</h2>
+<p>十四因子、素数 2 的两组实算都得到十六个非平凡循环因子。只改变后五个分叉高度的排列，就会有两个因子的指数相同。下方显示的是 2 的指数。</p>
+<div class="panel"><div class="spread"><div class="presets"><button id="earlier">原参数</button><button id="later">修正参数</button></div><strong id="many"></strong></div>
+<p class="note gap">各标签分叉高度　<span id="rho"></span></p>
+<div id="numbers"></div><p id="result14"></p>
+<p class="note gap">两组都检查了 8,190 个非空真偶数子集，对 306,306 个低阶乘积做矩阵消元。在 429 个主元中，413 个为单位，对应的循环因子都平凡。</p>
+</div></section>
+<section>
+<div class="label">03 &nbsp; / &nbsp; 从整数矩阵复核</div>
+<h2>每个生成元都有具体的代数子簇</h2>
+<div class="timeline">
+<p><b>原始数据</b>　<a href="https://github.com/Ericnotme/weijia-open-studio/blob/main/preprints/elliptic-quotients/addendum/cycles.json">cycles.json</a> 列出了三组周期格和二十个整数矩阵。每个矩阵都指定从六维阿贝尔簇到十二条曲线乘积的映射。取映射的像，就得到一个生成元。</p>
+<p><b>算术检验</b>　独立脚本 <a href="https://github.com/Ericnotme/weijia-open-studio/blob/main/preprints/elliptic-quotients/addendum/certificate.py">certificate.py</a> 只读取这份数据。对 N = 2，第一组逐层秩为 124、132，第三组从 124 开始每次增加一，直到 132。两组分别对应上方的 A 和 B。第二组数据是素数 2、3 同时出现的另一种乘积。</p>
+<p><b>证明范围</b>　页面依据增补稿中的公式计算。矩阵运算、Lean 算术引理和一般数学证明分开记录。这里研究的例子中，所有整霍奇类都能由代数循环给出。困难在于哪些类可以从低阶相乘得到。一般的<a href="https://www.claymath.org/millennium/hodge-conjecture/">霍奇猜想</a>仍然开放。</p>
+</div>
+</section>
+</main>
+<footer><div class="spread"><span>霍奇研究手记 XII 增补 · 2026 年 12 月 27 日</span><span>OpenAI Codex（GPT-6）生成的研究草稿，未经独立同行评审。</span></div></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const fmt=x=>x.toLocaleString('en-US');
+const iota=n=>Array.from({length:n},(_,j)=>j+1);
+const rho=[0,10,9,6,5,8,7,4,3,2,1], a=[0,92,101,116,129,338,341,345,345,344,342];
+const recipes=[[5,[2,3]],[5,[2,4]],[5,[3,4]],[6,[3]],[6,[4]],[6,[5]],[7,[]]];
+const proof=recipes.map(([j,P])=>{
+ const d=i=>Math.min(rho[i],rho[j]);
+ const tail=iota(10).filter(i=>i>j).reduce((w,i)=>w+d(i),0);
+ const early=P.reduce((w,i)=>w+d(i),0);
+ return {j,P,tail,early,e:340-a[j]+tail-early};
+});
+proof.push({j:0,e:7});
+proof.sort((l,r)=>l.e-r.e);
+let selected=8;
+function makeBars(){
+ for(const t of iota(8)){
+  const x=document.createElement('span');x.className='still';
+  x.innerHTML='<i style="height:14px"></i><span>1</span>';$('flat').append(x);
+  const z=document.createElement('button');
+  z.className='bar';z.type='button';z.dataset.e=t;z.setAttribute('aria-label','查看第 '+t+' 个因子的阶数');
+  z.innerHTML='<i style="height:'+14*t+'px"></i><span>'+t+'</span>';z.addEventListener('click',()=>{selected=t;refresh()});$('rising').append(z);
+ }
+}
+const short=(n,e)=>n.toString().length<=12?fmt(n):'N<sup>'+e+'</sup>（'+n.toString().length+' 位数）';
+function refresh(){
+ const raw=$('N').value.trim();
+ const valid=/^[1-9]\d{0,3}$/.test(raw)&&Number(raw)>1;
+ $('answer').hidden=!valid;$('problem').hidden=valid;
+ $('N').setAttribute('aria-invalid',String(!valid));
+ document.querySelectorAll('[data-n]').forEach(z=>z.setAttribute('aria-pressed',String(z.dataset.n===raw)));
+ if(!valid){$('problem').textContent='请输入 2 到 9999 之间的整数。';return}
+ const n=BigInt(raw),f=n**8n,g=n**36n,y=n**BigInt(selected);
+ $('na').textContent=raw;$('sizeA').innerHTML=short(f,8);$('sizeB').innerHTML=short(g,36);
+ $('exactA').textContent=f.toString();$('exactB').textContent=g.toString();
+ $('which').textContent='B 中第 '+selected+' 个因子的阶数';
+ $('selected').textContent=fmt(y);
+ $('explain').textContent='把这个生成元重复相加 '+fmt(y)+' 次，第一次在商群中得到零。A 中每一个生成元只要相加 '+fmt(n)+' 次。';
+ document.querySelectorAll('[data-e]').forEach(z=>z.setAttribute('aria-pressed',String(Number(z.dataset.e)===selected)));
+ const t=proof[selected-1];
+ $('source').textContent=t.j?'选取普通标签 j = '+t.j+' 和子集 P = '+(t.P.length?'{'+t.P.join(', ')+'}':'∅')+'。用 340 减去这个标签的深度，加上它与后续标签的共用长度之和，再减去与 P 中标签的共用长度之和。':'这个生成元来自全体标签的行列式。用特殊标签 α 的深度减去它与 β 的共用长度。';
+ $('derivation').textContent=t.j?'340 − '+a[t.j]+' + '+t.tail+' − '+t.early+' = '+t.e:'173 − 166 = 7';
+ $('evidence').textContent=(raw==='2'?'这两组都有明确的整数矩阵和逐层秩检验。':'这里按论文中的一般构造推算。')+' 增补稿的第 9 节列出 B 的基础长度。对 N 的每个素因子 p，把长度乘上 p 在 N 中的指数，再通过中国剩余定理合并。页面不在浏览器中执行完整矩阵消元。';
+}
+function counts(m){
+ const k=m-3,x=[1];
+ for(let i=1;i<=k;i++)x.push(x[i-1]*(k+1-i)/i);
+ return x;
+}
+function dimension(){
+ const m=Number($('m').value),list=counts(m),max=Math.max(...list);
+ $('slots').textContent=2*m+' 条曲线 · 余维 '+m;
+ $('total').textContent=fmt(list.reduce((a,b)=>a+b,0));
+ $('hist').innerHTML=list.map((v,i)=>'<div class="cell">'+v+'<i style="height:'+Math.max(2,118*v/max)+'px"></i><small>'+(i||'全')+'</small></div>').join('');
+ $('sum').textContent=list.join(' + ')+' = '+(2**(m-3));
+ $('more').textContent=m===6?'十二因子有两套实算样本，点选上方柱子看阶数。':m===7?'十四因子的两个参数样本见下方。':'此处展示一般计数公式。';
+}
+function comparison(old){
+ const positions=old?[1,2,3,4,5,7,8,6,9,10,11,12]:[1,2,3,4,5,7,8,9,10,11,12,6];
+ $('earlier').setAttribute('aria-pressed',String(old));$('later').setAttribute('aria-pressed',String(!old));
+ $('rho').textContent=positions.join(' · ');
+ const list=values14(positions),n=new Set(list).size;
+ $('numbers').innerHTML=list.map(e=>'<span class="'+(list.filter(x=>x===e).length>1?'repeat':'')+'">'+e+'</span>').join('');
+ $('many').textContent=n+' 种不同的阶数';
+ $('result14').textContent=old?'标签 8 与 6、7 的共用长度都是 6。选 {6} 和选 {7} 得到相同指数 688，十六个因子只有十五种阶数。':'标签 8 与 6、7 的共用长度分别为 7、8。两个选择分别给出指数 696 和 695，十六个阶数全部不同。';
+}
+function values14(r){
+ const n=12,k=4,s=5;
+ const d=(i,j)=>Math.min(r[i-1],r[j-1]);
+ const H=Math.max(...iota(n).map(i=>iota(n).reduce((v,j)=>v+(i===j?0:d(i,j)),0)));
+ const vals=[1];
+ for(const i of iota(k)){
+  const j=i+s;
+  const base=(n+1-j)*(2*H+2)+iota(n-j).reduce((v,t)=>v+d(j,t+j),0);
+  for(let mask=0;mask<16;mask++){
+   const P=iota(k).filter(t=>mask&(1<<(t-1)));
+   if(P.length===k-i)vals.push(base-P.reduce((v,t)=>v+d(j,t+i),0));
+  }
+ }
+ return vals.sort((a,b)=>a-b);
+}
+document.querySelectorAll('[data-n]').forEach(z=>z.addEventListener('click',()=>{$('N').value=z.dataset.n;refresh()}));
+$('N').addEventListener('input',refresh);$('m').addEventListener('input',dimension);
+$('earlier').addEventListener('click',()=>comparison(true));$('later').addEventListener('click',()=>comparison(false));
+makeBars();refresh();dimension();comparison(true);
+</script>
+</body></html>
