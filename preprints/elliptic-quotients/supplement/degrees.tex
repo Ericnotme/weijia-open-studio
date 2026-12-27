@@ -1,0 +1,254 @@
+\input{../papers/layout}
+\newcommand{\RunningTitle}{Note XII \enspace / \enspace Isogeny degrees}
+\hypersetup{pdftitle={Equal multisets of isogeny degrees and different integral Hodge ring generators}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Ind}{\mathcal I}
+\newcommand{\cn}[1]{\Z/#1\Z}
+\newcommand{\vp}{v_p}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\NoXII}{\href{https://github.com/Ericnotme/weijia-open-studio/blob/1fa05f3206f50b20ef8fb40645e064ac5a6c968d/preprints/elliptic-quotients/papers/quotients.pdf}{Note XII}}
+\newcommand{\pP}{\mathrm P}
+\newcommand{\qQ}{\mathrm Q}
+\newcommand{\One}{\mathbf 1}
+\begin{document}
+\Front{Hodge classes \quad / \quad Supplement to Note XII}{\raggedright Equal multisets of isogeny degrees and different integral Hodge ring generators}
+
+\Lead{Abstract}
+For two products of eight elliptic curves, one can match the 28 least isogeny degrees between factors and still change the integral ring of Hodge classes. In codimension four the quotient by all lower products can be zero on one side and cyclic of any prescribed order on the other. More generally one can keep a common cyclic summand and vary a second one. Two binary trees suffice at every prime, including 2.
+
+\section{What the multiset forgets}
+Fix a complex elliptic curve \(E\) without complex multiplication. Write \(\delta(F,G)\) for the least degree of an isogeny between two curves isogenous to \(E\). For \(X=\prod_{i=0}^7 E_i\) write \(n_i=\delta(E,E_i)\) and set
+\[
+ \HH^j(X)=H^{2j}(X,\Z)\cap H^{j,j}(X),\qquad
+ \Ind^4(X)=\HH^4(X)\Big/\sum_{j=1}^3\HH^j(X)\HH^{4-j}(X).
+\]
+Here and below \(\cn1=0\). The labels are digits, so \(03\) denotes the set \(\{0,3\}\).
+
+\begin{theorem}\label{th:result}
+For positive integers \(A,B,C\) with \(\gcd(B,C)=1\) there are two such products \(X,X'\), each of eight pairwise nonisomorphic curves isogenous to \(E\), with the following properties.
+\begin{enumerate}
+\item The eight \(n_i\) agree label by label. The two products have the same multiset of ordered pairs
+\[
+         \big\{\!\big\{ \big(n_i n_j,\ \delta(E_i,E_j)\big)
+                        \ \big|\ 0\le i<j\le7\big\}\!\big\}.
+\]
+\item The groups are
+\[
+        \Ind^4(X)\simeq \cn A\oplus\cn B,\qquad
+        \Ind^4(X')\simeq \cn A\oplus\cn C.
+\]
+Each displayed nontrivial summand has a generator given by a single abelian fourfold. All integral Hodge classes on both products are integral combinations of classes of abelian subvarieties.
+\end{enumerate}
+\end{theorem}
+
+Taking \(A=C=1\) gives the example in the abstract. With \(A=B=N\ge2,\ C=1\) the minimum number of generators changes from two to one. For \(A=2,\ B=4,\ C=9\) the two groups are \(\cn2\oplus\cn4\) and \(\cn{18}\).
+
+The construction changes which pairs carry the degrees. It leaves open the problem about elementary divisors on a \emph{fixed marked tree} in \cite{Rudd}. For perspective on distance multisets see \cite{AO}. The algebraicity assertion here is in a known range \cite{Rudd}. The point is the comparison of the two integral quotients.
+\clearpage
+
+\section{A common permutation at all primes}
+Work first at one prime \(p\), writing \(R=\Zp\), \(K=\Qp\). Take integers \(a,b\ge0\), \(L>\max(a,b)\). Set
+\[
+ R_i^0=(7,8,10,11,19,20,19,20)_i,\qquad
+       r_i=L R_i^0+a-b\,\One_{i\ge4}.
+\]
+Use \(R^2\) at the root and \(L_i=R(1,t_i)+R(0,p^{r_i})\) at the marks. Each row specifies one tree, with two groups of four labels. Read the pairs in the indicated order.
+\[
+\begin{array}{c|cc}
+ &\text{centre }0&\text{centre }1\\ \hline
+ \pP &(03,\ 67)&(14,\ 25)\\
+ \qQ &(12,\ 67)&(05,\ 34)
+\end{array}
+\]
+For \((ij,kl)\) at centre \(u\) use
+\[
+ (t_i,t_j,t_k,t_l)=(u,\ u+p^{7L},\ u+p^L,\ u+p^L+p^{sL}),\qquad
+ s=\begin{cases}4&kl=67,\\7&\text{otherwise.}\end{cases}
+\]
+Write \(h_{ij}=\vp(t_i-t_j)/L\). It is 0 across the two groups of four, 1 between the pairs within a group, and 7 within each pair except \(67\), where it is 4. The common path length is exactly \(Lh_{ij}\) since this is at most both depths, even if \(a=0\).
+
+\subsection{Degrees}
+The positive distance \(r_i+r_j-2Lh_{ij}\) between marks will give
+\begin{equation}\label{eq:dist}
+                  \vp(\delta(E_i,E_j))=r_i+r_j-2Lh_{ij}.
+\end{equation}
+Realize the lattices at finitely many primes by congruences in \(H^1(E,\Z)\), using the whole lattice elsewhere. The dual overlattices of \(H_1(E,\Z)\) give quotient curves with these pullback lattices. The rational homomorphisms between any two curves are scalars in the common plane, since \(\End(E)\otimes\Q=\Q\). A scalar induces a homomorphism precisely when it maps the target cohomology lattice into the source lattice. This follows by duality on the analytic tori.
+
+Locally, if the two relative elementary exponents are \(e\le f\), the least index after scalar multiplication into the source has valuation \(f-e\). The scalar can have these minimizing valuations at all primes at once. The index is the degree. Here the exponents satisfy \(e+f=r_j-r_i\), \(e=\min(0,r_j-r_i,Lh_{ij}-r_i)=Lh_{ij}-r_i\), by the change of basis from \(L_j\) to \(L_i\). This proves \eqref{eq:dist} and gives \(\vp(n_i)=r_i\). See \cite{BGN} for background.
+
+
+\subsection{The matching}
+Define an involution \(\tau\) on the \emph{pairs} by the nine transpositions below. It fixes the ten remaining pairs.
+\[
+\begin{array}{ccccc}
+03\leftrightarrow12&04\leftrightarrow06&05\leftrightarrow14&
+07\leftrightarrow16&15\leftrightarrow17\\
+24\leftrightarrow26&25\leftrightarrow34&27\leftrightarrow36&
+35\leftrightarrow37&
+\end{array}
+\]
+For every pair \(S\) the sums of \(R_i^0\) and of \(\One_{i\ge4}\) on \(S\) and on \(\tau S\) coincide. Reading off the two groups of four gives \(h_S^{\pP}=h_{\tau S}^{\qQ}\) and \(h_S^{\qQ}=h_{\tau S}^{\pP}\). Thus the same \(\tau\) works in either direction at each prime. The labelled distances differ at \(03\). This permutation is not induced by one on labels, since \(03\) and \(04\) meet whereas \(12\) and \(06\) are disjoint.
+
+\clearpage
+\section{The local quotient}
+For a nonempty even set \(J\) let \(H(J)\) be the integral Hodge lattice in the multilinear K\"unneth component on \(J\), tensored with \(R\). Put \(I=01234567\). The reduction of \NoXII, \S2, gives
+\[
+ \Ind^4(X)\otimes R\simeq H(I)/\Pi,\qquad
+ \Pi=\sum_{\substack{\varnothing\ne J\subsetneq I\\ |J|\ \mathrm{even}}}
+                   H(J)H(I\setminus J).
+\] Indeed any component with a degree-two input splits off a point. On the component with all inputs of degree one each product must split the labels disjointly.
+
+The diagonal \(\mathrm{SL}_2\) calculation \cite{Imai,DP} identifies \(H(J)\) with the saturated lattice of invariant multilinear functionals on \(\prod_{i\in J}L_i\). In sizes \(2,4,6,8\) its ranks are \(1,2,5,14\), respectively. These are the Catalan numbers \(\binom{2l}l-\binom{2l}{l-1}\), obtained by subtracting the dimension of the weight-two space from that of weight zero. This uses the common rational plane for the non-CM isogeny class and the perfect integral pairing on first cohomology. All images below are computed in the free ambient tensor module.
+
+\begin{proposition}\label{prop:local}
+For the local data above the quotients \(H(I)/\Pi\) are
+\[
+            \pP:\ R/p^a R,\qquad
+            \qQ:\ R/p^a R\oplus R/p^b R .
+\]
+Primitive determinants represent generators, including a separate determinant for the second factor in \(\qQ\).
+\end{proposition}
+
+\subsection{Coefficients on a block}
+For \(|J|=2l\) and \(i\in J\) put
+\[
+ X_i=(1,t_i+p^{r_i}z_i)^{\rm t},\qquad
+ D_J=\det\big((1,t_i,\ldots,t_i^{l-1})^{\rm t}\otimes X_i\big)_{i\in J}.
+\]
+Use increasing column order. Let \(q_S\) read the coefficient at \(\prod_{i\in S}z_i\), and \(Z_J\) be \(D_J\) divided by the greatest common power of \(p\) in its coefficients. In particular a unit maximal minor on a list of invariant tensors of the correct rank proves that they are a basis of \(H(J)\).
+
+The only nonzero coefficients occur at \(|S|=l-1,l\). In either degree their valuations are
+\begin{equation}\label{eq:cost}
+ \vp(q_S(D_J))=L K_J(S)+a|S|-b w(S),\qquad
+ K_J(S)=\sum_{i\in S}R_i^0+h(S)+h(J\setminus S),
+\end{equation}
+where \(w(S)=|S\cap4567|\) and \(h(S)=\sum_{i<j\text{ in }S}h_{ij}\).
+Indeed, keep the \(l\) rows of powers \(1,t_i,\ldots,t_i^{l-1}\) and subtract them from the other rows where possible. Writing \(e_i=p^{r_i}z_i\), the latter rows become
+\[
+               e_i,\ e_i t_i,\ldots,e_i t_i^{l-2},
+               \quad t_i^l+e_it_i^{l-1}.
+\]
+Expansion gives the two Vandermondes on \(S\) and \(J\setminus S\) times \(\prod_{i\in S} e_i\), up to sign. This includes \(l=1\), with just the last row in the display.
+
+
+\clearpage
+\subsection{A finite calculation independent of the prime}\label{sec:table}
+In each block choose \(T(J)\) minimizing \(K_J\), breaking a tie by smaller size and then larger \(w\). It always has size \(l-1\). Here is the complete list of ties for the minimum of \(K_J\), with the actual valuation difference after scaling.
+\[
+\begin{array}{ccccc}
+ \text{tree}&J&T(J)&\text{other minimizer}&\text{gap}\\ \hline
+ \pP&03&\varnothing&0&a\\
+ \qQ&05&\varnothing&0&a\\
+ \qQ&124567&16&12&b
+\end{array}
+\]
+For all other alternatives \(S\ne T=T(J)\) one has
+\begin{equation}\label{eq:gap}
+                 K_J(S)-K_J(T)\ \ge\ 1+\max(0,w(S)-w(T)).
+\end{equation}
+By \eqref{eq:cost}, \(b<L\) and \(|S|\ge |T|\), this gives an actual gap of at least \(L\). Modulo \(p^L\) every \(Z_J\) is therefore a unit at \(T(J)\), with only the possible additional entry from its row of the tie table. At that entry the value is a unit times \(p^a\) or \(p^b\), including either exponent zero. For the full block, \(T(I)\) is \(012\) on \(\pP\) and \(013\) on \(\qQ\).
+
+\Lead{Example}
+For \(\qQ\) on \(J=124567\), the selected set \(16\) contributes \(8+19+1\) for its depths and internal overlap. Its complement \(2457\) contributes \(2\), from \(27\) and \(45\). For \(12\) the first contribution is \(8+10+7\), and \(4567\) contributes \(5\). Both base costs are \(30\). Only \(16\) receives a discount of \(b\).
+
+\Lead{How to reproduce the finite assertions}
+There are \(28,70,28,1\) blocks of the four sizes. The following loops specify the entire calculation. Per tree they use \(84+700+980+126=1{,}890\) entries. In the last two lines write \(T\) for the table already constructed on smaller blocks.
+\begin{quote}\small
+For \(l=1,2,3,4\) and each \(2l\)-subset \(J\) of \(I\), list its subsets of sizes \(l-1,l\). Compute \(K_J\) by \eqref{eq:cost}. Record all its minima and the chosen one. For each nonminimum subtract the right side of \eqref{eq:gap} from the cost difference and check nonnegativity.
+
+For \(l=3\), count the distinct \(T(F)\) for four-subsets \(F\subset J\). The count is always three. For \(l=4\), collect \(T(F)\cup T(I\setminus F)\) for each nonempty proper even \(F\), first in size four, then in size two. The sets obtained are given below.
+\end{quote}
+
+\subsection{Saturation on every proper block}
+Products of pairs provide a unit constant coefficient. A four-block \(Z_F\) supplies a unit linear coefficient and has no constant. On a six-block the three distinct linear coordinates just counted come from \(Z_F\) times its complementary pair. Each has only its stated linear entry modulo \(p\), since the four-block has no constant. Finally \(Z_J\) itself supplies a unit quadratic coordinate. There is a triangular unit minor even if the quadratic entry \(12\) ties with \(16\). The ranks \(1,2,5\) give bases in all three sizes by saturation.
+
+It follows that \(\Pi\) is the span of all products of \(Z\)'s over partitions with at least two even blocks. Conversely every such product is lower. In particular no index is lost through a failure to saturate a proper sublist.
+
+\clearpage
+\subsection{Reduction of all lower products}
+Write \(R_L=R/p^LR\) and \(\mathbf e_S\) for a coordinate vector. The possible unions of the chosen sets in the lower products are as follows. The empty set occurs in both trees.
+\[
+\begin{array}{c|c|l}
+ & \text{singletons}& \text{doubletons}\\ \hline
+ \pP &0,1,2,3,6&01,\ 02,\ 03,\ 06,\ 12,\ 13,\ 23\\
+ \qQ &0,1,2,3,6&01,\ 02,\ 03,\ 13,\ 16,\ 23
+\end{array}
+\]
+Call the corresponding sets of coordinates \(M_{\pP}, M_{\qQ}\), of sizes 13 and 12 including the empty set. The row for singletons is the union of the choices on all four-blocks. The doubletons in either row are already obtained from two complementary four-blocks. Using a six-block and a pair adds none. These facts follow from the same loops in \S\ref{sec:table}.
+
+All these coordinate axes occur separately modulo \(p^L\). For a singleton or the constant choose the remaining pairs avoiding \(03\) on \(\pP\) or \(05\) on \(\qQ\). For doubletons use the four-block splits. The only further terms come from the tie table.
+\begin{itemize}
+\item In a product with the exceptional pair and a four-block, the latter chooses \(1,2,6\) on \(\pP\) or \(1,2,3\) on \(\qQ\). Adjoining \(0\) stays in the indicated doubletons. With just pairs the extra singleton \(0\) is already present.
+\item With the exceptional pair and the complementary six-block the extra entry has valuation \(a\) at \(012\) or \(013\), respectively. On \(\qQ\) the split \(03\mid124567\) also gives valuation \(b\) at \(12\). None of these products has a second exceptional block.
+\end{itemize}
+Subtract the already available coordinates. Consequently the image of \(\Pi\) modulo \(p^L\) in the ambient tensor lattice is exactly
+\begin{equation}\label{eq:modules}
+\begin{aligned}
+ \pP&:\quad R_L^{M_{\pP}}\oplus p^a R_L\mathbf e_{012},\\
+ \qQ&:\quad R_L^{M_{\qQ}}\oplus p^a R_L\mathbf e_{013}
+                         \oplus p^b R_L\mathbf e_{12}.
+\end{aligned}
+\end{equation}
+In a rank-14 saturated submodule a Smith exponent \(e\) contributes a cyclic summand of length \((L-e)_+\) to the reduced image. There are already fourteen nonzero summands in each line, since \(a,b<L\). Uniqueness of elementary divisors therefore recovers all exponents. This proves the group calculation in Proposition~\ref{prop:local}.
+
+
+\section{Representatives and simultaneous realization}
+\subsection{The extra generator on tree Q}
+The coordinate at \(T(I)\) modulo \(p^a\) vanishes on \(\Pi\) by \eqref{eq:modules} and is a unit on \(Z_I\) when \(a>0\). On \(\qQ\) use also the coordinate at \(12\) modulo \(p^b\). The full \(Z_I\) has zero there by degree.
+
+Put \(U=Z_{03}Z_{124567}\) and \(V=Z_{0123}Z_{4567}\) on \(\qQ\). Both have a unit at \(16\). The only other entry of either product modulo \(p^L\) is the one of valuation \(b\) at \(12\) in \(U\). Thus
+\[
+             G=p^{-b}\left(U-\frac{q_{16}(U)}{q_{16}(V)}V\right)
+\]
+is integral with a unit at \(12\). Both products vanish exactly at \(013\). In \(U\) both inputs of \(03\) would have to be selected, and in \(V\) three inputs of a four-block. The two coordinate maps give an isomorphism by the orders already proved. This handles both zero exponents as well.
+
+To see directly that \(G\) is a single determinant up to a scalar, put \(z'_i=t_i-t_1\) and in an auxiliary space of dimension four use
+\[
+\begin{array}{cl}
+ 1 &(1,0,0,0)^{\rm t},\\
+ 2 &\mu(1,z'_2,0,0)^{\rm t}+\nu(1,0,z'_2,(z'_2)^2)^{\rm t},\\
+ i\in03 &(1,z'_i,0,0)^{\rm t},\\
+ i\in4567 &(1,0,z'_i,(z'_i)^2)^{\rm t}.
+\end{array}
+\]
+Tensor each column with \(X_i\) and take the determinant. The \(\mu\)-term is proportional to \(V\), by expanding on the first two auxiliary coordinates using columns \(0123\). The remaining columns give \(D_{4567}\) times \(\prod_{i\in4567}z'_i\). For the \(\nu\)-term expand on the first, third and fourth auxiliary coordinates using \(124567\), leaving \(D_{03}\) times \(z'_0z'_3\). Translation of the powers is triangular with diagonal one. Both multipliers are nonzero, so \(\mu,\nu\in K\) give any desired combination. This proves the last assertion of Proposition~\ref{prop:local}.
+
+\subsection{Global conclusion}
+For \(p\mid ABC\) use \(a=\vp(A)\), \(b=\vp(BC)\), \(L=1+\max(a,b)\). Use \(\qQ\) on \(X\) and \(\pP\) on \(X'\) when \(p\mid B\), and the reverse otherwise. Coprimality ensures the desired local groups. If \(ABC=1\) take a single auxiliary prime with \(a=b=0\). At all other primes take every lattice to be the root. These data give pairwise nonisomorphic curves in each product by \eqref{eq:dist}. The one involution \(\tau\) matches the degrees as integers, since it works at every prime.
+
+At a root-only prime the multilinear lattices are generated by pairings integrally and the quotient vanishes \cite{Liu}. At the prescribed primes all proper multilinear lattices have determinant bases. On eight labels the lower products and the determinants above span the lattice by the calculation of the quotient.
+
+We use the primitive normalization argument of \NoXII, \S2.2. It applies to arbitrary lattices. In particular a primitive determinant can be approximated, up to units, by the projected class of a single abelian subvariety, simultaneously at finitely many primes. The degree of an integer map onto its image is measured by \emph{all} maximal minors, while the tensor uses minors choosing one input per pair. The cited lemma \cite[\S2.2]{XII} supplies the rescaling that reconciles these minima. In the basis of a minimizing transversal write \(B\) for the unused columns. Its principal minors are integral. Put weight \(\vp(B_{ij})\) on the edge \(j\to i\), omitting zeros of \(B\). If the least cycle mean were negative, subtract it and use shortest path potentials to make all adjusted weights nonnegative. A shortest zero-weight cycle has no other zero-weight edge among its vertices. Its principal minor would have a unique term of negative minimal valuation, a contradiction. Hence the original weights admit integer potentials making them nonnegative. These rescale the pairs so that all columns become integral in the rescaled basis, giving the equality of minima. The cited proof also treats approximation by integer maps.
+
+Integral K\"unneth projection and localization now give the geometric spans. For the first summand prescribe \(Z_I\) at primes of \(A\), and for the second prescribe \(G\) at primes of its order. In each construction use a primitive lower product at the remaining prescribed primes, itself a determinant by direct sum. Approximation to precision \(p^L\), the coordinate tests and the Chinese remainder theorem give the required abelian fourfolds. This proves Theorem~\ref{th:result}.
+
+\clearpage
+\section{Checks and scope}
+\Lead{A mixed example}
+Take \(A=2,\ B=4,\ C=9\) in Theorem~\ref{th:result}. At 2 use \(a=1,\ b=2,\ L=3\) with \(\qQ\) on \(X\). At 3 use \(a=0,\ b=2,\ L=3\) with \(\pP\) on \(X\). Then \(03\) on \(X\) and \(12\) on \(X'\) both give
+\[
+      n_i n_j=2^{56}3^{54},\qquad \delta(E_i,E_j)=2^{50}3^{12}.
+\]
+The two different prime assignments in this example explain the need for one permutation working in both directions.
+
+\Lead{Reproduction}
+The file \texttt{degrees.py} evaluates the finite loops and enumerates all 378 proper partitions into even blocks per tree. The Lean file \texttt{Tables.lean} checks the involution, the block inequalities, their scaling and the required support sets by integer arithmetic. It uses \texttt{Init} and kernel reduction for the finite checks. The meanings of these sets for tensors and cycles require the arguments above.
+
+In the extended run of \texttt{audit.py}, saturation of rational matching tensors and a separate solution of the Lie equations give the same 60 lists at \(2,3,5,7,11\), using 280 products per list from complementary saturated bases. Direct determinant checks cover 90 generators, with all maximal minors tested in twelve balancing examples. The tests include \(a=0\), \(b=0\), \(a=b\), and both strict orderings. They provide finite comparisons and no independent assessment of the geometry.
+
+\Lead{Provenance}
+OpenAI Codex (GPT-6) generated this supplement and its checks from a research prompt. Weijia Open Studio distributes it for scrutiny. No human scholarly author, independent peer review, submission or priority is claimed. The rational Hodge conjecture for these products is known. The general Hodge conjecture remains outside the scope of this work.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\raggedright\setlength{\itemsep}{4pt}
+\bibitem{AO} M. Axenovich and L. \"Ozkahya, \emph{On homometric sets in graphs}, \arx{1203.1158}.
+\bibitem{BGN} A. J. Barrios, E. Gonz\'alez-Jim\'enez and I. Novak, \emph{Isogeny graphs of elliptic curves in characteristic zero}, \arx{2608.02494}.
+\bibitem{DP} C. De Concini and C. Procesi, \emph{A characteristic free approach to invariant theory}, Adv. Math. 21 (1976), 330--354. \href{https://doi.org/10.1016/S0001-8708(76)80003-5}{DOI 10.1016/S0001-8708(76)80003-5}.
+\bibitem{Imai} H. Imai, \emph{On the Hodge groups of some abelian varieties}, Kodai Math. Sem. Rep. 27 (1976), 367--372. \href{https://doi.org/10.2996/kmj/1138847263}{DOI 10.2996/kmj/1138847263}.
+\bibitem{Liu} Z. Liu, \emph{Integral Hodge lattices of powers of elliptic curves. Unimodular matching bases}, research draft, \href{https://zenodo.org/records/21778251}{Zenodo 21778251}.
+\bibitem{Rudd} T. Rudd, \emph{The integral Hodge conjecture in codimension at most four for products of elliptic curves}, preprint, December 2026. \href{https://github.com/tavisrudd/elliptic-integral-hodge/tree/d0f03d65586e65c07f0572a86d873f6ed57561ff}{Version consulted}. \href{https://doi.org/10.5281/zenodo.24770027}{Project DOI 10.5281/zenodo.24770027}.
+\bibitem{XII} Weijia Open Studio, \emph{Exponential growth of integral Hodge ring generators on products of elliptic curves}, \NoXII, AI-generated research draft, v1.0 (2026).
+\end{thebibliography}\endgroup
+\end{document}

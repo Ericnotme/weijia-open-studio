@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>28 个次数都相同，商群能不同吗？ · 霍奇研究手记 XII 补充稿</title>
+<style>
+:root{--ink:#112f43;--muted:#425f6d;--leaf:#006655;--tint:#e0f1ea;--paper:#f7f6f0;--white:#fffefa;--line:#c8d6d2;--warm:#a04210;--pale:#faebdc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.72 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+main,footer,header{width:min(1136px,100%);margin:auto;padding:0 30px}
+header{padding-top:24px}
+header>div,.between,nav,.row{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 15px}
+header>div,.between{justify-content:space-between}
+header>div{border-bottom:1px solid var(--line);padding-bottom:12px}
+.flag{font:650 12px/1.6 ui-monospace,Menlo,monospace;letter-spacing:1.1px;color:var(--leaf)}
+a{color:var(--leaf);text-underline-offset:4px}
+h1{font:700 clamp(32px,4.6vw,54px)/1.33 "Songti SC",STSong,serif;margin:24px 0 10px}
+h2{font-size:clamp(21px,2.9vw,27px);line-height:1.45;margin:0 0 10px}
+p{margin:6px 0 12px}
+.lead{max-width:53em;font-size:17px}
+nav,small,.small,footer,summary,figcaption{font-size:14px;color:var(--muted)}
+nav{margin:15px 0 24px}
+section{border-top:1px solid var(--line);padding:24px 0 26px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.inputs{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0}
+button,input,select{font:inherit;min-height:42px;border:1px solid #a0b4b0;background:var(--white);border-radius:7px;color:var(--ink);padding:5px 12px}
+button,select,summary{cursor:pointer}
+button:hover,select:hover{border-color:var(--leaf);background:var(--tint)}
+button[aria-pressed=true]{background:var(--leaf);color:white;border-color:var(--leaf)}
+:focus-visible{outline:3px solid #287fc2;outline-offset:3px}
+input{width:98px;margin-left:6px}
+select{max-width:100%;min-width:105px}
+figure,.card{margin:0;min-width:0;border:1px solid var(--line);background:var(--white);border-radius:12px;padding:16px 20px}
+.card strong{font:600 clamp(22px,3.5vw,34px)/1.55 Georgia,"Times New Roman",serif;color:var(--leaf)}
+.card p,figure p{margin:4px 0}
+.sm{font-size:14px}
+.pill{background:var(--pale);color:var(--warm);padding:4px 9px;border-radius:6px;font-size:14px}
+.value{color:var(--leaf);font-weight:650}
+.error{color:#96321e;background:#fff2ee;border:1px solid #d9ac97;border-radius:8px;padding:9px 14px}
+#facts{margin:15px 0 12px;line-height:2}
+#facts span{display:inline-block;margin-right:18px}
+.choice{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin:12px 0}
+#trees{scroll-margin-top:8px}
+svg{width:100%;height:auto;display:block;max-width:510px;margin:auto}
+svg text{font:500 15px Menlo,ui-monospace,monospace;fill:#4a6670}
+svg text.hit{font-weight:700;fill:var(--warm)}
+svg text.name{font-size:17px;font-weight:700}
+figcaption{border-top:1px solid var(--line);padding-top:10px}
+.formula{font:500 21px/1.7 Georgia,serif}
+sup{font-size:.74em;line-height:0}
+#matchlist{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:15px 0}
+#matchlist button{padding:5px;font:600 14px/1.4 Menlo,monospace;letter-spacing:.3px}
+#matchlist button.fixed:not([aria-pressed=true]){color:var(--muted);background:#edece6}
+details{margin:12px 0 0}
+summary{color:var(--leaf);font-weight:650;padding:4px 0}
+details p{font-size:15px}
+footer{border-top:1px solid var(--line);padding-top:16px;padding-bottom:30px}
+[hidden]{display:none!important}
+@media(max-width:820px){#matchlist{grid-template-columns:repeat(4,1fr)}.grid{gap:10px}figure,.card{padding:12px}}
+@media(max-width:710px){main,footer,header{padding-left:16px;padding-right:16px}.grid{grid-template-columns:1fr}.row{gap:7px}input{width:76px;margin-left:3px;padding:4px 6px}.inputs{gap:7px}.inputs label{font-size:15px}#matchlist{grid-template-columns:repeat(3,1fr)}.lead{font-size:16px}.choice button{padding:5px 10px}#presets button{font-size:14px}}
+@media(max-width:360px){input{width:64px}#matchlist button{font-size:13px}}
+@media print{section{break-inside:avoid}#presets,.inputs,nav{display:none}body{background:white}figure,.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+<div><span class="flag">WEIJIA OPEN STUDIO &nbsp; / &nbsp; HODGE XII · SUPPLEMENT</span><span class="small">2026 年 12 月 27 日</span></div>
+<h1>28 个次数都相同，商群能不同吗？</h1>
+<p class="lead">八条椭圆曲线可以配成 28 对。给每一对记下连接它们的最小同源次数，随后抹去两端的标签。下面两组曲线留下的数字完全一样，但它们的整霍奇环在余维四可以需要不同数量的新生成元。</p>
+<nav><a href="#trees">对照两棵树</a><a href="#pairs">核对 28 对</a><a href="#proof">为什么能算出商群</a><a href="https://github.com/Ericnotme/weijia-open-studio/blob/main/preprints/elliptic-quotients/supplement/degrees.pdf">英文补充稿 ↗</a></nav>
+</header>
+<main>
+<section>
+<h2>先选两组曲线</h2>
+<p>取一条没有复乘的复椭圆曲线 E。每组的八条曲线都与 E 同源，组内两两不同构。把余维四的整霍奇类除去所有较低正余维类的乘积，所得有限群记为 <i>I</i><sup>4</sup>。这里比较它的阶和最少生成元数。</p>
+<p class="small">A、B、C 指定循环群的阶。左边取 A 阶群与 B 阶群的直和，右边取 A 阶群与 C 阶群的直和。下方用不变因子表示商群，省去 1 阶因子。</p>
+<div class="row" id="presets">
+<button data-n="2,4,9">两个素数</button><button data-n="11,11,1">生成元数 2 与 1</button><button data-n="1,64,1">循环群与零群</button>
+</div>
+<div class="inputs">
+<label>A<input id="a" inputmode="numeric" maxlength="5" value="2"></label>
+<label>B<input id="b" inputmode="numeric" maxlength="5" value="4"></label>
+<label>C<input id="c" inputmode="numeric" maxlength="5" value="9"></label>
+<small>可输入 1 至 10000 的整数，B 与 C 互素。</small>
+</div>
+<div class="error" id="error" role="alert" hidden></div>
+<noscript>此页的交互演示需要本地 JavaScript。默认例子中，两边分别为 2 阶与 4 阶循环群的直和、18 阶循环群。</noscript>
+<div id="groups" class="grid" aria-live="polite"></div>
+</section>
+<div id="valid">
+<section id="trees">
+<div class="between"><h2>同一对数字，对应哪两条曲线？</h2><span class="pill" id="ok"></span></div>
+<p class="small">只看一个素数 p。路径标的是边长，图形不按比例。橙色路径的总长度就是最小同源次数中 p 的指数。若末端标为 0，标记落在分叉点上。</p>
+<div class="choice">
+<label>素数 p &nbsp;<select id="prime"></select></label>
+<label>左边的曲线对 &nbsp;<select id="pair"></select></label>
+<button id="next">下一对</button>
+</div>
+<div class="grid" id="views"></div>
+<p id="facts" aria-live="polite"></p>
+<p id="compare" class="small"></p>
+</section>
+<section id="pairs">
+<h2>逐对核对 28 个次数</h2>
+<p>例如 03 表示标签 0 和 3。每个按钮从左边一对指向右边一对，灰底表示原来的标签可以保留。点选后回到树图。所有素数使用同一张配对表，所以两边匹配到的是同一个整数。</p>
+<div id="matchlist"></div>
+<p id="overlapNote" class="small">03 和 04 共享标签 0，右边对应的 12 和 06 却没有共同标签。可见这张表不能由统一替换八个标签得到。它也不能当作对固定标记树问题的反例。</p>
+</section>
+<section id="proof">
+<h2>余维四还缺哪些生成元？</h2>
+<p>在八个因子各取一次一阶上同调的分量里，整霍奇格的秩是 14。计算低余维乘积的像时，树 P 先得到 13 个单位方向，树 Q 先得到 12 个。其余方向中出现的素数幂决定了商群。</p>
+<div class="grid" id="local"></div>
+<details open><summary>如何从边长读出次数</summary>
+<p>把曲线 E 选作根。到标签 i 的距离 r<sub>i</sub> 给出基准次数 n<sub>i</sub> 中 p 的指数。两条路径共用长为 d 的一段，就从两个深度之和中减去 2d。除了逐对的最小同源次数，两边连基准次数之积 n<sub>i</sub>n<sub>j</sub> 也一并匹配。</p></details>
+<details><summary>为什么比较所有低余维乘积</summary>
+<p>若某个因子贡献二阶上同调，可以单独提出点类。剩下的八个一阶输入必须分成互补的偶数子集。在每个真子集上先得到饱和整格，再取乘积。只计算除子类的乘积会遗漏一部分关系。</p>
+<p>补充稿在每棵树上检查 127 个非空偶数子集，共 1890 个候选系数。它先在模 p<sup>L</sup> 下找出全部 14 个非零循环分量，再由 Smith 标准形恢复准确指数。这里 L 大于待求的两个指数，所以零指数和正指数都可以识别。</p></details>
+<details><summary>这能说明什么</summary>
+<p>这说明抹去标签后会丢失决定整霍奇环的信息。该构造依照补充稿中的一族特定格点实例，页面按公式演示，并没有在线计算一般情形的 Smith 标准形。研究对象是椭圆曲线的乘积，一般霍奇猜想仍未解决。</p></details>
+</section>
+</div>
+</main>
+<footer>OpenAI Codex（GPT-6）生成的研究草稿与离线演示。未经过独立同行评审。<br>
+<a href="https://github.com/Ericnotme/weijia-open-studio/tree/main/preprints/elliptic-quotients/supplement">核查证明与脚本 ↗</a> · <a href="https://github.com/Ericnotme/weijia-open-studio/tree/main/preprints/elliptic-quotients">第十二篇正文 ↗</a></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), range=n=>Array.from({length:n},(_,i)=>i);
+const pairs=range(8).flatMap(i=>range(8).filter(j=>i<j).map(j=>String(i)+j));
+const twin=Object.fromEntries(pairs.map(s=>[s,s]));
+for(const [x,y] of '03:12 04:06 05:14 07:16 15:17 24:26 25:34 27:36 35:37'.split(' ').map(t=>t.split(':'))){
+  twin[x]=y;twin[y]=x;
+}
+const roots={P:['03','67','14','25'],Q:['12','67','05','34']};
+function gcd(a,b){while(b){[a,b]=[b,a%b]}return a}
+function factors(n){const out=[];for(let d=2;d*d<=n;d++){if(n%d===0)out.push(d);while(n%d===0)n/=d}if(n>1)out.push(n);return out}
+function val(n,p){let v=0;while(n%p===0){v++;n/=p}return v}
+function info(A,B,C){
+  const primes=[...new Set([A,B,C].flatMap(factors))].sort((a,b)=>a-b);
+  if(!primes.length)primes.push(2);
+  return primes.map(p=>{
+    const a=val(A,p),b=val(B,p)+val(C,p),L=1+Math.max(a,b);
+    const r=[7,8,10,11,19,20,19,20].map((d,i)=>d*L+a-(i>=4?b:0));
+    return {p,a,b,L,r,trees:B%p===0?['Q','P']:['P','Q']};
+  });
+}
+function distance(o,tree,s){
+  const [i,j]=[...s].map(Number),idx=k=>roots[tree].findIndex(x=>x.includes(k));
+  const a=idx(i),b=idx(j),h=a===b?(s==='67'?4:7):((a>>1)===(b>>1)?1:0);
+  return [o.r[i]+o.r[j],o.r[i]+o.r[j]-2*h*o.L,h*o.L];
+}
+function normal(A,B){
+  const g=gcd(A,B),ns=[g,A/g*B].filter(x=>x>1);
+  return {rank:ns.length,order:A*B,name:ns.map(x=>'ℤ/'+x+'ℤ').join(' ⊕ ')||'零群'};
+}
+function header(A,B,i){
+  const g=normal(A,B);
+  return '<div class="card"><div class="flag">'+(i?'右 · X′':'左 · X')+' &nbsp; / &nbsp; I⁴</div><strong>'+g.name+'</strong><p class="sm">群的阶 '+g.order+'　最少生成元 '+g.rank+' 个</p></div>';
+}
+function tree(o,i,pair){
+  const t=o.trees[i],arr=roots[t],selected=[...pair],dist=distance(o,t,pair);
+  const count=s=>selected.filter(v=>s.includes(v)).length;
+  let drawing='',dots='',words='';
+  function mark(x,y,hit=false){dots+='<circle cx="'+x+'" cy="'+y+'" r="3.4" fill="'+(hit?'#a04210':'#335971')+'"/>'}
+  function edge(x,y,X,Y,num,s){
+    const hit=count(s)===1, color=hit?'#a04210':'#a5b8bd';
+    drawing+='<path d="M'+x+' '+y+' V'+Y+' H'+X+'" fill="none" stroke="'+color+'" stroke-width="'+(hit?3.6:1.5)+'" stroke-linecap="round"/>';
+    words+='<text x="'+((x+X)/2)+'" y="'+(Y-5)+'" text-anchor="middle" class="'+(hit?'hit':'')+'">'+num+'</text>';
+    mark(X,Y,hit);
+  }
+  const y=k=>23+k*34;
+  mark(21,142,dist[2]===0);
+  for(let k=0;k<2;k++){
+    const sub=arr.slice(k*2,k*2+2),m=(y(k*4)+y(k*4+3))/2;
+    edge(21,142,111,m,o.L,sub.join(''));
+    for(let j=0;j<2;j++){
+      const u=sub[j],idx=k*4+j*2,q=(y(idx)+y(idx+1))/2,d=(u==='67'?4:7)*o.L;
+      edge(111,m,222,q,d-o.L,u);
+      for(let v=0;v<2;v++){
+        const n=u[v],Y=y(idx+v);
+        edge(222,q,348,Y,o.r[n]-d,n);
+        words+='<text x="361" y="'+(Y+5)+'" class="name '+(pair.includes(n)?'hit':'')+'">'+n+'</text>';
+      }
+    }
+  }
+  const title=(i?'右 · X′':'左 · X')+'　树 '+t+'　曲线对 '+pair;
+  return '<figure><div class="between"><b>'+title+'</b><span class="value">距离 '+dist[1]+'</span></div><svg role="img" aria-label="'+title+'，距离 '+dist[1]+'" viewBox="0 0 394 279">'+drawing+dots+words+'</svg><figcaption>深度之和 '+dist[0]+' − 2 × 共用长度 '+dist[2]+' = <b>'+dist[1]+'</b></figcaption></figure>';
+}
+function primePowers(rows,i,s,key){
+  return rows.map(o=>o.p+'<sup>'+distance(o,o.trees[i],s)[key]+'</sup>').join(' · ');
+}
+function localCard(o,i){
+  const q=o.trees[i]==='Q',mask=q?'013':'012',sup=q?[o.a,o.b]:[o.a];
+  const positive=sup.filter(n=>n>0).sort((a,b)=>a-b);
+  return '<div class="card"><b>'+(i?'右 · X′':'左 · X')+'　树 '+o.trees[i]+'　p = '+o.p+'</b><p>坐标 '+mask+' 对应指数 '+o.a+(q?'，坐标 12 对应指数 '+o.b:'')+'。</p><p class="small">保留正指数后，'+o.p+' 部分'+(positive.length?'有 '+positive.length+' 个循环因子，阶分别为 '+positive.map(n=>o.p+'<sup>'+n+'</sup>').join('、'):'为零群')+'。</p></div>';
+}
+let rows=[];
+function show(){
+  const o=rows[Number($('prime').value)],s=$('pair').value,u=twin[s];
+  $('views').innerHTML=tree(o,0,s)+tree(o,1,u);
+  $('facts').innerHTML='<span>两边的最小同源次数　<b class="value">'+primePowers(rows,0,s,1)+'</b></span><span>基准次数之积　<b>'+primePowers(rows,0,s,0)+'</b></span>';
+  $('compare').innerHTML=s===u?'这对曲线在两边保留了同一组标签。':'若右边也取 '+s+'，最小同源次数为 '+primePowers(rows,1,s,1)+'。把它换成 '+u+' 后，两边的次数相同。';
+  $('local').innerHTML=localCard(o,0)+localCard(o,1);
+  for(const el of $('matchlist').children)el.setAttribute('aria-pressed',String(el.dataset.pair===s));
+}
+function refresh(restore=false){
+  const ns=['a','b','c'].map(id=>$(id).value.trim()),[A,B,C]=ns.map(Number);
+  const error=!ns.every(x=>/^[1-9][0-9]{0,4}$/.test(x)&&Number(x)<=10000)?'请在三个框中填入 1 至 10000 的整数。':gcd(B,C)!==1?'B 与 C 有公因数 '+gcd(B,C)+'。请改成互素的两个数。':'';
+  $('error').textContent=error;$('error').hidden=!error;
+  $('valid').hidden=$('groups').hidden=Boolean(error);if(error)return;
+  rows=info(A,B,C);
+  const count=pairs.filter(s=>rows.every(o=>{
+    const d=distance(o,o.trees[0],s),e=distance(o,o.trees[1],twin[s]);
+    return d[0]===e[0]&&d[1]===e[1]&&d[1]>0&&twin[twin[s]]===s;
+  })).length;
+  $('ok').textContent=count+' / 28 对匹配';
+  $('groups').innerHTML=header(A,B,0)+header(A,C,1);
+  $('prime').replaceChildren(...rows.map((o,k)=>new Option(String(o.p),k)));
+  if(restore)$('pair').value='03';
+  for(const el of $('presets').children)el.setAttribute('aria-pressed',String(el.dataset.n===ns.join(',')));
+  show();
+}
+for(const s of pairs){
+  $('pair').add(new Option(s,s));
+  const b=document.createElement('button');b.textContent=s+' → '+twin[s];b.dataset.pair=s;
+  b.setAttribute('aria-label','左 '+s+' 对应右 '+twin[s]);
+  if(twin[s]===s)b.className='fixed';
+  b.onclick=()=>{$('pair').value=s;show();$('pair').focus({preventScroll:true});$('trees').scrollIntoView({block:'start'})};
+  $('matchlist').append(b);
+}
+for(const el of $('presets').children)el.onclick=()=>{['a','b','c'].forEach((id,i)=>$(id).value=el.dataset.n.split(',')[i]);refresh(true)};
+for(const id of ['a','b','c'])$(id).addEventListener('input',()=>refresh(false));
+for(const id of ['prime','pair'])$(id).addEventListener('change',show);
+$('next').onclick=()=>{$('pair').selectedIndex=($('pair').selectedIndex+1)%pairs.length;show()};
+refresh(true);
+</script>
+</body>
+</html>
