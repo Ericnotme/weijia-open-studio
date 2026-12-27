@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>十二条椭圆曲线，八个生成元 · 霍奇研究手记 XII</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f6f5ef;--white:#fffef9;--line:#cbd4d1;--ink:#112f43;--muted:#486171;--green:#036756;--jade:#dfefe8;--gold:#9c450e;--buff:#fbebda;--blue:#285f8b}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+header,main,footer{width:min(1160px,100%);margin:auto;padding:0 32px}
+header{padding-top:22px}
+nav,header>div,.between,.row{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px 22px}
+header>div,.between{justify-content:space-between}
+header>div{border-bottom:1px solid var(--line);padding-bottom:13px}
+.eyebrow{font:700 12px/1.6 ui-monospace,"SFMono-Regular",monospace;color:var(--green);letter-spacing:1.35px}
+header h1{font:700 clamp(32px,5.15vw,58px)/1.24 "Songti SC",STSong,serif;letter-spacing:1px;margin:26px 0 10px}
+h2,h3{line-height:1.4;margin:0 0 9px}
+h2{font-size:clamp(22px,3.1vw,30px)}
+h3{font-size:17px}
+p{margin:6px 0 14px}
+.lead{max-width:58em;font-size:17px}
+.small,small,figcaption,nav,footer,.tag{font-size:14px}
+.small,small,figcaption,.muted,footer{color:var(--muted)}
+a{color:var(--green);text-underline-offset:4px}
+nav{margin:16px 0 22px}
+section{border-top:1px solid var(--line);padding:23px 0 34px;scroll-margin-top:10px}
+.step{display:inline-block;margin-right:12px;font:500 19px/1.2 Georgia,serif;color:var(--green)}
+.grid{display:grid;gap:20px;grid-template-columns:minmax(300px,2fr) minmax(0,3fr);align-items:start}
+.panel{min-width:0;padding:21px;background:var(--white);border:1px solid var(--line);border-radius:12px}
+.input-grid,.nums,.equations{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.nums{grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:17px}
+.equations{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.nums strong{display:block;font:600 clamp(26px,3vw,38px)/1.2 Georgia,serif;color:var(--green)}
+.nums span{font-size:14px;color:var(--muted)}
+label{display:block;font-size:14px;font-weight:600;margin:2px 0 6px}
+button,input,select,textarea{font:inherit;color:var(--ink);background:white;border:1px solid #a4b7b4;border-radius:7px;padding:8px 10px;max-width:100%;min-width:0}
+input,select,textarea{display:block;font-size:16px;width:100%;line-height:1.55;margin:5px 0 10px}
+textarea{resize:vertical;min-height:70px}
+button{cursor:pointer;font-size:14px;line-height:1.55}
+button:hover,button.active{background:var(--green);color:white;border-color:var(--green)}
+button.main{background:var(--green);color:white;padding:9px 18px}
+button:disabled{opacity:.45;cursor:not-allowed}button.main:hover{background:#11483f}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #267dba;outline-offset:3px}
+input[type=range]{padding:0;accent-color:var(--green);cursor:pointer;height:30px}
+.pills{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}
+.pills button{border-radius:22px;padding:6px 12px}
+.math,.bigmath{font:18px/1.65 Georgia,"Times New Roman",serif}
+.bigmath{font-size:clamp(23px,2.5vw,31px);line-height:1.45;color:var(--ink);display:block;margin:4px 0 12px}
+.math sub,.math sup,.bigmath sub,.bigmath sup{font-size:.72em;line-height:0}
+.tag{display:inline-block;color:var(--green);background:var(--jade);border-radius:5px;padding:4px 9px}
+.bad,.note{color:var(--gold);padding:12px 15px;background:var(--buff);border-left:3px solid #b76324;border-radius:3px}
+[hidden]{display:none!important}
+table{width:100%;text-align:right;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid #d9dfdc}
+tr> :first-child{text-align:left}
+th{color:var(--muted);font-weight:500}
+td:last-child{font-weight:650;color:var(--green)}
+td small{display:block}
+caption{text-align:left;font-weight:600;font-size:15px;margin:8px 0}
+summary{cursor:pointer;color:var(--green);font-weight:600}
+details{margin-top:17px}
+details[open] summary{margin-bottom:10px}
+figure{margin:10px 0 0}
+.bars{display:flex;align-items:stretch;gap:5px;height:182px;border-bottom:1px solid var(--line);margin:16px 0 8px}
+.bars button{position:relative;padding:0;border-radius:3px 3px 0 0;flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;background:transparent;border:0;min-width:0}
+.bars button span{height:var(--height);width:100%;background:#a9cdc4;border-radius:3px 3px 0 0;display:block}
+.bars button b{font-size:14px;color:var(--muted);font-weight:500}
+.bars button.on span{background:var(--green)}
+.bars button.on b{font-weight:700;color:var(--green)}
+.bars button:hover span{background:var(--blue)}
+.axis{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
+.formula{background:#eef2ee;padding:12px 14px;border-radius:7px}
+#entries{margin-top:10px}
+#curve{color:var(--green)}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+footer{border-top:1px solid var(--line);padding-top:17px;padding-bottom:40px}
+@media(max-width:840px){.grid,.equations{grid-template-columns:1fr}.grid{gap:14px}.panel{padding:18px}header,main,footer{padding-left:20px;padding-right:20px}}
+@media(max-width:490px){header,main,footer{padding-left:14px;padding-right:14px}header h1{font-size:33px}header>div{gap:5px}.lead{font-size:16px}.panel{padding:13px}section{padding:20px 0 24px}.input-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1px 12px}input,select{margin:3px 0 8px}.row{gap:6px 12px}.nums span,th,td,.small{font-size:13px}.nums{gap:8px}.nums strong{font-size:26px}th,td{padding:6px 3px}.bars{gap:2px}.bars button b{font-size:12px}nav{gap:4px 14px}.eyebrow{font-size:11px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.pills,nav,button.main{display:none}.panel{break-inside:avoid}body{background:white}section{padding:12px 0}.bars button span{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header>
+<div><span class="eyebrow">WEIJIA OPEN STUDIO · HODGE XII</span><small>2026 年 12 月 27 日 · 研究预印本 v1.0</small></div>
+<h1>十二条椭圆曲线，<span style="display:inline-block">八个生成元</span></h1>
+<p class="lead">在一族椭圆曲线乘积上，每个整霍奇类都能用代数子簇的整系数组合表示。即使如此，到了较高的次数，还要补进多少个新元素才能生成整个环？第十二篇给出的例子中，这个数按指数增长。</p>
+<p class="small">AI 生成的研究稿，尚未经独立同行评议。这里研究特殊乘积上的整系数问题，未解决一般霍奇猜想。</p>
+<nav><a href="#local">计算初等因子</a><a href="#inverse">由指数反推深度</a><a href="#growth">改变浅层曲线数</a><a href="#proof">读证明</a><a href="https://github.com/Ericnotme/weijia-open-studio/blob/main/preprints/elliptic-quotients/papers/quotients.pdf">英文论文 ↗</a></nav>
+</header>
+<main>
+<noscript>互动计算需要在浏览器中启用 JavaScript。下方的证明导读和英文论文链接仍可使用。</noscript>
+<section id="local">
+<h2><span class="step">01</span>把低次乘积都扣掉，还剩什么？</h2>
+<p>在 <span class="math">2m</span> 条彼此同源、没有复乘的复椭圆曲线的乘积上，取余维 <span class="math">m</span> 的整霍奇类，模去所有较低正余维整霍奇类的乘积所生成的子群。这个有限商群的每个素数部分，都能分解为若干个循环群。下面只计算一个素数 <span class="math">p</span> 的部分。</p>
+<div class="pills" id="presets">
+<button data-case="eight">十二因子 · 八个等阶因子</button><button data-case="mixed">十二因子 · 两种阶</button><button data-case="correction">八因子 · 两处抵消</button><button data-case="edge">十因子 · 旧公式反例</button><button data-case="star">路径不重合</button></div>
+<div class="grid">
+<div class="panel">
+<h3>局部树的深度</h3>
+<p class="small">从同一个根出发，只有一对路径允许共享边。设这对路径长为 <i>x</i>、<i>y</i>，公共部分长为 <i>h</i>。其余路径长度填在下方，允许为零。程序会自动排序。</p>
+<div class="input-grid">
+<label>素数 p<select id="prime"></select></label>
+<label>深度 x<input id="x" inputmode="numeric" maxlength="5" value="3"></label>
+<label>深度 y<input id="y" inputmode="numeric" maxlength="5" value="3"></label>
+<label>共享 h<input id="h" inputmode="numeric" maxlength="5" value="2"></label>
+</div>
+<label>普通深度 a₁, …, aₙ<textarea id="depths" rows="2" spellcheck="false">2 2 2 2 4 4 4 4 4 4</textarea></label>
+<div class="small">填入 2 到 54 个非负整数，个数为偶数。每个深度最多 10,000。可用空格或逗号分隔。</div>
+<div id="edge" hidden><hr><label>最浅深度 z = <output id="zvalue">0</output><input type="range" min="0" max="2" step="1" value="0" id="z"></label>
+<p class="small">在反例中拖动滑块，观察旧式多算的阶数。</p></div>
+<hr><div class="row"><button id="reset">重置例子</button><small id="rays"></small></div>
+</div>
+<div class="panel" aria-live="polite">
+<p class="bad" id="error" hidden></p>
+<div id="answer">
+<div class="nums"><div><span>曲线数</span><strong id="count"></strong></div><div><span>最少生成元</span><strong id="rank"></strong></div><div><span>阶的 p 指数</span><strong id="length"></strong></div></div>
+<small>商群的 p 部分</small>
+<div class="bigmath" id="group"></div>
+<div id="evidence" class="tag"></div>
+<p class="small" id="list"></p>
+<div class="note" id="old" hidden></div>
+<table><caption>各项对生成元数的贡献</caption><thead><tr><th>来源</th><th>深度对</th><th>指数</th><th>重数</th><th>贡献</th></tr></thead><tbody id="entries"></tbody></table>
+<p class="small" id="rule"></p>
+</div>
+</div>
+</div>
+<details><summary>计算公式和适用条件</summary>
+<p>记 <span class="math">u = x − h</span>、<span class="math">v = y + h</span>，用 <span class="math">[w]₊ = max(w, 0)</span>，置 <span class="math">a₀ = 0</span>。一个指数 <span class="math">e</span>、重数 <span class="math">r</span> 表示有 <span class="math">r</span> 个阶为 <span class="math">p<sup>e</sup></span> 的循环群。指数为零的项省略。</p>
+<div class="formula math">e<sub>∗</sub> = min(a₁, x, u + [a<sub>m−2</sub> − y]₊)<br>
+e<sub>d</sub> = [min(a₁, a − u, x − a, b − y, v − b)]₊<br>
+a = a<sub>d+1</sub>, &nbsp; b = a<sub>d+m−1</sub>, &nbsp; 0 ≤ d &lt; m − 3</div>
+<p>主项出现一次。第 <span class="math">d</span> 个额外指数的重数是从 <span class="math">m − 3</span> 个元素中取 <span class="math">d + 1</span> 个的组合数。两条路径共用方向时，其他正深度路径都要独占根的一条方向。根只有 <span class="math">p + 1</span> 条方向。这里输入的数字描述一棵假设满足条件的树，计算器无法替你检验一组给定的实际曲线是否属于这一类。</p>
+</details>
+</section>
+
+<section id="inverse">
+<h2><span class="step">02</span>能先选指数，再造出相应的树吗？</h2>
+<p>固定 <span class="math">m ≥ 4</span> 和足够大的素数。主指数可自由指定。额外指数按 <span class="math">d</span> 的顺序排列时，必须先不降、再不升，允许平台和零。预印本的反向构造表明这些条件也足够。</p>
+<div class="grid">
+<div class="panel"><h3>反向构造</h3>
+<label>主指数<input id="top" value="2" maxlength="4" inputmode="numeric"></label>
+<label>额外指数，按 d 排列<input id="target" value="1 2 2" spellcheck="false"></label>
+<small>填 1 至 25 个额外指数，各指数在 0 至 1,000 之间。自动选取足够大的素数。</small>
+<div class="pills"><button data-inv="1 2 2">末端平台</button><button data-inv="0 1 3 2 0">两端为零</button><button data-inv="2 1 2">中间下凹</button></div>
+<button class="main" id="apply">把这棵树带入上方</button></div>
+<div class="panel" aria-live="polite"><p class="bad" id="invError" hidden></p><div id="construction">
+<h3 id="invHeading"></h3><p id="invNumbers" class="math"></p>
+<p class="small" id="invDepths"></p>
+<p class="tag" id="roundtrip"></p>
+<p id="invGroup" class="bigmath"></p>
+<p class="small">这里的顺序很重要。每个正整数阈值以上的项都必须连成一段。额外指数的重数由位置决定，不能把反向构造理解为可以任意指定所有初等因子。</p>
+</div></div></div>
+</section>
+<section id="growth">
+<h2><span class="step">03</span>小素数也能出现指数增长吗？</h2>
+<p>论文的第二个构造允许更多路径短暂重合。它适用于任意素数。取 <span class="math">2m − 2</span> 个普通因子，让前 <span class="math">s</span> 个较浅，余下的较深。下面显示这种构造的最少生成元数，完整初等因子仍可能随树形变化。</p>
+<div class="grid">
+<div class="panel">
+<label>余维 m<select id="codim"></select></label>
+<label>浅层因子数 s = <output id="cutValue"></output><input id="cut" type="range" min="0" max="10" value="4" step="1"></label>
+<button id="choosePeak">取 s = m − 2</button>
+<hr>
+<div class="nums"><div><span>曲线数</span><strong id="gCurves"></strong></div><div><span>当前所需</span><strong id="gRank"></strong></div><div><span>族内峰值</span><strong id="gMax"></strong></div></div>
+<p id="growthText"></p>
+<p class="small">例如取 <span class="math">N = 2</span>，在峰值处可满射到对应数量的二阶循环群的直和。由此不能推出每个生成元本身的阶都等于 2。</p>
+</div>
+<div class="panel">
+<h3>最少生成元数随 s 的变化</h3>
+<figure><div class="bars" id="bars" role="group" aria-label="点击一列选择浅层因子数"></div><div class="axis"><span>s = 0</span><span id="axis"></span></div>
+<figcaption>每一列是一种浅层因子数。点击柱形或拖动滑块切换。</figcaption></figure>
+<p class="small" id="cutSeries"></p>
+<p class="tag" id="cutTest"></p>
+</div></div>
+</section>
+<section id="proof">
+<h2><span class="step">04</span>怎样检查这份证明</h2>
+<div class="equations">
+<div><h3>先看第 7.5 节的反例</h3>
+<p>在八条曲线、素数 7 的算例里，单独检查一个坐标，会把低次乘积当成新元素。下列两个线性组合让误差恰好抵消。</p>
+<div class="formula math">q<sub>α,1,2</sub> + 49 q<sub>1,2</sub> &nbsp; mod 2401<br>q<sub>1,3</sub> + 8 q<sub>1,2</sub> &nbsp; mod 49</div>
+<p>其中 <i>q</i> 表示读取指定位置的系数。程序在全部 280 个低次基乘积上检查了这两个组合，直接算出的非零 Smith 指数为 2 和 4。</p>
+</div>
+<div><h3>再看两个方向怎样合起来</h3>
+<p>第 2 至 4 节构造局部基，说明其几何来源。第 5 和 6 节列出候选生成元，并给出各自阶的上界。第 7 节用系数检验给出下界，排除多余关系。第 8 节构造满足条件的乘积。</p>
+<p>有限计算的作用是寻找反例。Lean 文件检查整数推论和两种贪心扫描的数值递推。整篇几何论证仍需独立审查。</p>
+<p><a href="https://github.com/Ericnotme/weijia-open-studio/tree/main/preprints/elliptic-quotients/checks">复算脚本与输出 ↗</a>　<a href="https://github.com/Ericnotme/weijia-open-studio/blob/main/preprints/elliptic-quotients/REVIEW.md">审阅要点 ↗</a></p>
+</div></div>
+</section>
+</main>
+<footer><strong>Weijia Open Studio · Note XII</strong>　这份导读只在本地计算，不上传输入。英文稿、代码与出处见 <a href="https://github.com/Ericnotme/weijia-open-studio/tree/main/preprints/elliptic-quotients">GitHub 研究目录</a>。</footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const primes=[2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67];
+const presets={
+ eight:[11,2,3,3,[2,2,2,2,4,4,4,4,4,4]],
+ mixed:[11,6,7,8,[2,4,5,10,10,11,12,13,13,14]],
+ correction:[7,6,8,9,[4,12,12,13,14,15]],
+ edge:[11,7,8,9,[0,4,6,12,13,14,14,15]],
+ star:[7,0,3,5,[1,2,4,5,5,6]]
+};
+const make=(n,fn)=>Array.from({length:n},(_,i)=>fn(i));
+const put=(id,value)=>{$(id).textContent=String(value)};
+const show=(id,b)=>{$(id).hidden=!b};
+const opt=(node,s)=>node.add(new Option(s,s));
+primes.forEach(p=>opt($('prime'),p));
+for(let m=4;m<=12;m++)opt($('codim'),m);
+$('codim').value='6';
+function integer(s,n=10000){
+ s=String(s).trim();
+ if(!/^\d+$/.test(s)||Number(s)>n)throw Error('请输入 0 到 '+n+' 之间的整数。');
+ return Number(s);
+}
+function numbers(s,max=10000){
+ const a=s.trim().split(/[\s,，、]+/);
+ if(!s.trim()||a.length>54)throw Error('请检查输入数值的个数。');
+ return a.map(t=>integer(t,max));
+}
+function binom(n,j){
+ if(j<0||j>n)return 0;
+ let z=1;for(let i=1;i<=j;i++)z=z*(n-i+1)/i;
+ return z;
+}
+function local(p,h,x,y,input){
+ const a=input.slice().sort((l,r)=>l-r);
+ if(a.length<2||a.length>54||a.length%2)throw Error('普通深度应有 2 到 54 个，且个数为偶数。');
+ if(x>y)throw Error('请让 x ≤ y。');
+ if(h>x)throw Error('共享长度 h 不能超过较短路径的长度 x。');
+ const rays=a.filter(v=>v>0).length+(h?1:Number(x>0)+Number(y>0));
+ if(rays>p+1)throw Error('这棵树需要 '+rays+' 个初始方向，但素数 '+p+' 的根只有 '+(p+1)+' 个。可提高素数或减少正深度路径。');
+ const m=a.length/2+1,u=x-h,v=y+h,k=m-3;
+ const e=Math.min(a[0],x,u+Math.max(0,(m>2?a[m-3]:0)-y));
+ const rows=[{which:'主项',a:null,b:null,e,old:e,c:1}];
+ for(let d=0;d<k;d++){
+  const A=a[d], B=a[d+m-2];
+  const old=Math.max(0,Math.min(A-u,x-A,B-y,v-B));
+  rows.push({which:'d = '+d,a:A,b:B,e:Math.min(a[0],old),old,c:binom(k,d+1)});
+ }
+ const pairs=grouped(rows,'e'),before=grouped(rows,'old');
+ const D=pairs.reduce((t,[e,c])=>t+c,0),length=pairs.reduce((t,[e,c])=>t+e*c,0);
+ return {p,h,x,y,a,m,k,u,v,rows,pairs,before,D,length,rays};
+}
+function grouped(rows,key){
+ const buckets=new Map();
+ for(const r of rows)if(r[key])buckets.set(r[key],(buckets.get(r[key])||0)+r.c);
+ return [...buckets].sort((a,b)=>a[0]-b[0]);
+}
+function formatGroup(p,pairs){
+ if(!pairs.length)return '0';
+ return pairs.map(([e,c])=>{
+  const power=e===1?String(p):p+'<sup>'+e+'</sup>';
+  const t='ℤ/'+power+'ℤ';
+  return c===1?t:'('+t+')<sup>'+c+'</sup>';
+ }).join(' ⊕ ');
+}
+function list(pairs){
+ if(!pairs.length)return '空列';
+ if(pairs.reduce((s,[e,c])=>s+c,0)>22)return pairs.map(([e,c])=>e+'（'+c+' 次）').join('，');
+ return '（'+pairs.flatMap(([e,c])=>Array(c).fill(e)).join(', ')+'）';
+}
+function checkPreset(p,h,x,y,a){
+ const b=[p,h,x,y,a];
+ if(['eight','mixed','correction'].some(k=>String(presets[k])===String(b)))return true;
+ return a[0]<=2 && String([p,h,x,y,[0,...a.slice(1)]])===String(presets.edge);
+}
+function render(){
+ try{
+  const z=local(integer($('prime').value),integer($('h').value),integer($('x').value),integer($('y').value),numbers($('depths').value));
+  const {p,h,x,y,a,m,u,v,D,length,rows,pairs,before,rays}=z;
+  put('count',2*m);put('rank',D);put('length',length);
+  put('rays','初始方向占用 '+rays+' / '+(p+1));
+  $('group').innerHTML=formatGroup(p,pairs);
+  put('list','正指数'+list(pairs));
+  put('evidence',checkPreset(p,h,x,y,a)?'预印本附有直接矩阵复算':'按论文公式计算');
+  show('old',String(before)!==String(pairs));
+  put('old','旧式遗漏 a₁ 上界，会给出'+list(before)+'。修正后为'+list(pairs)+'。');
+  $('entries').innerHTML=rows.map(r=>'<tr><td>'+r.which+'</td><td>'+(r.a===null?'—':r.a+'，'+r.b)+'</td><td>'+r.e+'</td><td>'+r.c+'</td><td>'+(r.e?r.c:0)+'</td></tr>').join('');
+  put('rule','u = '+u+'，v = '+v+'。'+(h===0?'两条路径没有共享边，额外项全为零。':'额外项为正需要深度对中的第一个数落在 ('+u+', '+x+')，第二个数落在 ('+y+', '+v+')，且最浅深度大于零。'));
+  show('error',false);show('answer',true);
+ }catch(e){show('answer',false);show('error',true);put('error',e.message);put('rays','')}
+}
+
+
+function setData([p,h,x,y,a],name){
+ for(const [key,value] of Object.entries({prime:p,h,x,y,depths:a.join(' ')}))$(key).value=value;
+ show('edge',name==='edge');
+ if(name==='edge'){$('z').value=a[0];put('zvalue',a[0])}
+ document.querySelectorAll('[data-case]').forEach(bt=>{
+    bt.classList.toggle('active',bt.dataset.case===name);
+    bt.setAttribute('aria-pressed',String(bt.dataset.case===name));
+ });
+ render();
+}
+for(const bt of document.querySelectorAll('[data-case]'))bt.onclick=()=>setData(presets[bt.dataset.case],bt.dataset.case);
+$('reset').onclick=()=>setData(presets.eight,'eight');
+$('z').oninput=()=>{
+ const [p,h,x,y,a]=presets.edge;setData([p,h,x,y,[Number($('z').value),...a.slice(1)]],'edge');
+};
+for(const id of ['prime','h','x','y','depths'])$(id).oninput=()=>{
+ show('edge',false);
+ document.querySelectorAll('[data-case]').forEach(bt=>{bt.classList.remove('active');bt.setAttribute('aria-pressed','false')});
+ render();
+};
+function inverse(top,w){
+ if(!w.length||w.length>25)throw Error('请输入 1 至 25 个额外指数。');
+ const peak=w.indexOf(Math.max(...w));
+ if(w.some((q,i)=>i>0&&(i<=peak?q<w[i-1]:q>w[i-1])))throw Error('这列指数中间有低谷，无法按给出的顺序实现。按每个正整数画一条水平线，线上的点和更高的点必须连成一段。');
+ const M=Math.max(1,w[peak]),h=2*M,x=top+h,y=x+1;
+ const a=Array(w.length+1).fill(top+M).concat(w.map((v,i)=>y+(i<=peak?v:h-v)),Array(3).fill(y+h));
+ const p=primes.find(q=>q>=a.length);
+ const z=local(p,h,x,y,a);
+ if(String(z.rows.map(r=>r.e))!==String([top,...w]))throw Error('回代未通过。');
+ return z;
+}
+let constructed=null;
+function reflect(){
+ try{
+  const w=numbers($('target').value,1000),t=integer($('top').value,1000);
+  const z=inverse(t,w);
+  constructed=[z.p,z.h,z.x,z.y,z.a];
+  put('invHeading','一棵可用的树，共 '+2*z.m+' 条曲线');
+  put('invNumbers','p = '+z.p+'，h = '+z.h+'，x = '+z.x+'，y = '+z.y);
+  put('invDepths','普通深度　'+z.a.join(' · '));
+  put('roundtrip','公式回代一致　·　最少生成元 '+z.D+' 个');
+  $('invGroup').innerHTML=formatGroup(z.p,z.pairs);
+  show('invError',false);show('construction',true);$('apply').disabled=false;
+ }catch(e){
+  constructed=null;show('invError',true);put('invError',e.message);
+  show('construction',false);$('apply').disabled=true;
+ }
+}
+$('top').oninput=$('target').oninput=reflect;
+document.querySelectorAll('[data-inv]').forEach(b=>b.onclick=()=>{$('target').value=b.dataset.inv;reflect()});
+$('apply').onclick=()=>{if(constructed){setData(constructed,null);$('local').scrollIntoView()}};
+function cutRank(m,s){
+ let D=1;for(let d=0;d<m-3;d++)if(d<s&&s<d+m-1)D+=binom(m-3,d+1);
+ return D;
+}
+function growth(reset=false){
+ const m=Number($('codim').value),n=2*m-2;
+ $('cut').max=n;
+ if(reset)$('cut').value=m-2;
+ const s=Number($('cut').value),values=make(n+1,i=>cutRank(m,i));
+ const D=values[s],max=2**(m-3);
+ put('cutValue',s);put('axis','s = '+n);
+ put('gCurves',2*m);put('gRank',D);put('gMax',max);
+ put('growthText','在这 '+2*m+' 个因子中，普通因子有 '+s+' 个较浅、'+(n-s)+' 个较深。'+(D===max?'当前达到这族例子的峰值。':'把 s 调到 '+(m-2)+' 可达到峰值。'));
+ if($('bars').childElementCount!==n+1){
+   $('bars').replaceChildren();
+   values.forEach((q,i)=>{
+     const bt=document.createElement('button'),label='s = '+i+'，最少生成元 '+q+' 个';
+     bt.title=label;bt.setAttribute('aria-label',label);
+     bt.style.setProperty('--height',Math.max(2,82*q/max)+'%');
+     bt.innerHTML=(m<8?'<b>'+q+'</b>':'')+'<span></span>';
+     bt.onclick=()=>{$('cut').value=i;growth()};
+     $('bars').append(bt);
+   });
+ }
+ Array.from($('bars').children).forEach((bt,i)=>{bt.classList.toggle('on',i===s);bt.setAttribute('aria-pressed',String(i===s))});
+ put('cutSeries','从 s = 0 开始依次为 '+values.join(' · '));
+ put('cutTest',m===6?'素数 13 的 11 组矩阵秩均已复算':'按论文的切分公式计算');
+}
+$('codim').oninput=()=>growth(true);$('cut').oninput=()=>growth();
+$('choosePeak').onclick=()=>growth(true);
+setData(presets.eight,'eight');reflect();growth(true);
+</script>
+</body></html>

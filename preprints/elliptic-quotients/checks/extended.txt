@@ -1,0 +1,13 @@
+Additional m = 4 Smith lists 450
+Additional m = 5 Smith lists 32
+m = 6 s = 0 p = 13 a = 1 blocks 2046 products 28182 sufficient shift 1 rank mod p 131 codimension 1
+m = 6 s = 1 p = 13 a = 1 blocks 2046 products 28182 sufficient shift 1 rank mod p 128 codimension 4
+m = 6 s = 2 p = 13 a = 1 blocks 2046 products 28182 sufficient shift 51 rank mod p 125 codimension 7
+m = 6 s = 3 p = 13 a = 1 blocks 2046 products 28182 sufficient shift 75 rank mod p 124 codimension 8
+m = 6 s = 4 p = 13 a = 1 blocks 2046 products 28182 sufficient shift 75 rank mod p 124 codimension 8
+m = 6 s = 5 p = 13 a = 1 blocks 2046 products 28182 sufficient shift 75 rank mod p 127 codimension 5
+m = 6 s = 6 p = 13 a = 1 blocks 2046 products 28182 sufficient shift 75 rank mod p 130 codimension 2
+m = 6 s = 7 p = 13 a = 1 blocks 2046 products 28182 sufficient shift 52 rank mod p 131 codimension 1
+m = 6 s = 8 p = 13 a = 1 blocks 2046 products 28182 sufficient shift 8 rank mod p 131 codimension 1
+m = 6 s = 9 p = 13 a = 1 blocks 2046 products 28182 sufficient shift 8 rank mod p 131 codimension 1
+m = 6 s = 10 p = 13 a = 1 blocks 2046 products 28182 sufficient shift 8 rank mod p 131 codimension 1
