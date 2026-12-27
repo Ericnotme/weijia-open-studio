@@ -1,0 +1,68 @@
+Support and cut pairs 621766
+cut 0 [78, 495, 924, 495, 66, 1] 2059
+cut 1 [78, 495, 924, 621, 138, 4] 2260
+cut 2 [78, 495, 924, 677, 182, 7] 2363
+cut 3 [78, 495, 924, 663, 198, 8] 2366
+cut 4 [78, 495, 924, 609, 171, 8] 2285
+cut 5 [78, 495, 924, 550, 121, 5] 2173
+cut 6 [78, 495, 924, 510, 81, 2] 2090
+cut 7 [78, 495, 924, 495, 66, 1] 2059
+cut 8 [78, 495, 924, 495, 66, 1] 2059
+cut 9 [78, 495, 924, 495, 66, 1] 2059
+cut 10 [78, 495, 924, 495, 66, 1] 2059
+All two-cut gap identities through 60 factors
+240 factors, high and low differences 19927853166859757718256882225 399935287565899036102003143592053268233339238516984418183752137886630
+Two-codimension estimates passed for 30 through 120
+Original eight slots at 2, first ordinary depth 7361 positive (100, 7359)
+Varied eight slots at 2, positive (337, 24684) primary partial valuations [24681, 24681, 24684]
+Original fourteen slots at 2, secondary exponent 599 partial valuations [594, inf, inf, inf]
+p 2 s 2 m 2 supports 495 generators 495 sum 21045601 min 40326 max 46153
+p 2 s 2 m 3 supports 924 generators 924 sum 38638469 min 40326 max 46058
+p 2 s 2 m 4 supports 495 generators 677 sum 20632087 min 279 max 45964
+p 2 s 2 m 5 supports 66 generators 182 sum 2789202 min 279 max 42392
+p 2 s 2 m 6 supports 1 generators 7 sum 43700 min 327 max 41592
+p 3 s 3 m 2 supports 495 generators 495 sum 9747768 min 18876 max 21603
+p 3 s 3 m 3 supports 924 generators 924 sum 17956181 min 18876 max 21559
+p 3 s 3 m 4 supports 495 generators 663 sum 9591170 min 131 max 20590
+p 3 s 3 m 5 supports 66 generators 198 sum 1295056 min 131 max 19513
+p 3 s 3 m 6 supports 1 generators 8 sum 20577 min 131 max 19468
+Local supports 3962 matrix product rows 0
+Homogeneous 2380 unrestricted 2366
+All records match profiles.json
+Original examples 60 products 8476
+Varied slopes and restrictions 160 products 11936
+Matching tensors p 2 m 4 s 0 digits 612 blocks 126 products 280 positive (7530,)
+Matching tensors p 2 m 4 s 1 digits 612 blocks 126 products 280 positive (100, 7359)
+Matching tensors p 2 m 4 s 2 digits 612 blocks 126 products 280 positive (100, 7038)
+Matching tensors p 2 m 4 s 3 digits 612 blocks 126 products 280 positive (7038,)
+Matching tensors p 2 m 4 s 6 digits 612 blocks 126 products 280 positive (7038,)
+p 2 cut 4 products 28182 unit positions 124 residual rank 8 positive (279, 327, 327, 328, 374, 375, 377, 40326)
+p 2 cut 3 products 28182 unit positions 124 residual rank 8 positive (279, 327, 327, 328, 374, 375, 377, 41592)
+conditions 450912
+extra 16
+rows 56364
+supports 2
+p 2 cut 2 products 28182 unit positions 125 residual rank 7 positive (327, 327, 328, 374, 375, 377, 41592)
+p 3 cut 3 products 28182 unit positions 124 residual rank 8 positive (131, 152, 152, 152, 173, 174, 175, 19468)
+conditions 1893740
+extra 4573
+rows 752334
+supports 3962
+p 2 maps 2285 joins 304 single exchanges 103720 transversals covered 455408 lift exponent 92448
+p 3 maps 2288 joins 307 single exchanges 104568 transversals covered 472304 lift exponent 43273
+Simultaneous images 2302 different nonempty supports 2154
+Divisors 78 single higher classes 2274 mixed 14 total 2366
+exact cancellations 1536
+interpolation nodes 2116
+join numerators 312
+lists 464
+noncentral coefficients 716
+primary raw failures 157
+secondary raw failures 39
+splits 152736
+tested sums 317989
+third term needed 39
+Truncated and integer reductions agree on 1024 small matrices.
+Rejected an unbalanced map, an altered determinant valuation and a wrong order.
+p 2 cut 4 products 28182 unit positions 124 residual rank 8 positive (279, 327, 327, 328, 374, 375, 377, 40326)
+Eight increases failed divisibility and eight decreases left rank seven.

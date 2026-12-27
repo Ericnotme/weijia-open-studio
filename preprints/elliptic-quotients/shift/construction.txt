@@ -1,0 +1,20 @@
+p 2 m 2 local generators 495 joined 0
+p 2 m 3 local generators 924 joined 0
+p 2 m 4 local generators 677 joined 182
+p 2 m 5 local generators 182 joined 116
+p 2 m 6 local generators 7 joined 6
+p 3 m 2 local generators 495 joined 0
+p 3 m 3 local generators 924 joined 0
+p 3 m 4 local generators 663 joined 168
+p 3 m 5 local generators 198 joined 132
+p 3 m 6 local generators 8 joined 7
+p 2 inverse bound 46295 order bound 46153 other-side multiplier exponent 92448
+p 3 inverse bound 21670 order bound 21603 other-side multiplier exponent 43273
+Maps beyond divisors 2302 mixed pairs 14
+Map data reproduced.
+Expanded matrices checked at both primes 2302
+p 2 cut 2 products 306306 unit positions 418 residual rank 11 positive (530, 532, 533, 533, 534, 536, 599, 600, 600, 601, 78454)
+conditions 3369366
+extra 11
+rows 306306
+supports 1

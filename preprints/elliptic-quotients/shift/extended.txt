@@ -1,0 +1,53 @@
+Matching tensors p 2 m 6 s 4 digits 611 blocks 2046 products 28182 positive (279, 327, 327, 328, 374, 375, 377, 40326)
+p 2 s 2 m 2 supports 495 generators 495 sum 21045601 min 40326 max 46153
+p 2 s 2 m 3 supports 924 generators 924 sum 38638469 min 40326 max 46058
+p 2 s 2 m 4 supports 495 generators 677 sum 20632087 min 279 max 45964
+p 2 s 2 m 5 supports 66 generators 182 sum 2789202 min 279 max 42392
+p 2 s 2 m 6 supports 1 generators 7 sum 43700 min 327 max 41592
+p 3 s 3 m 2 supports 495 generators 495 sum 9747768 min 18876 max 21603
+p 3 s 3 m 3 supports 924 generators 924 sum 17956181 min 18876 max 21559
+p 3 s 3 m 4 supports 495 generators 663 sum 9591170 min 131 max 20590
+p 3 s 3 m 5 supports 66 generators 198 sum 1295056 min 131 max 19513
+p 3 s 3 m 6 supports 1 generators 8 sum 20577 min 131 max 19468
+Local supports 3962 matrix product rows 752334
+Homogeneous 2380 unrestricted 2366
+All records match profiles.json
+m 6 p 2 s 0 E 47 B 611 shift 40326 products 28182 positive (42347,)
+m 6 p 2 s 1 E 47 B 611 shift 40326 products 28182 positive (374, 375, 377, 41592)
+m 6 p 2 s 2 E 47 B 611 shift 40326 products 28182 positive (327, 327, 328, 374, 375, 377, 41592)
+m 6 p 2 s 3 E 47 B 611 shift 40326 products 28182 positive (279, 327, 327, 328, 374, 375, 377, 41592)
+m 6 p 2 s 4 E 47 B 611 shift 40326 products 28182 positive (279, 327, 327, 328, 374, 375, 377, 40326)
+m 6 p 2 s 5 E 47 B 611 shift 40326 products 28182 positive (279, 327, 327, 328, 40326)
+m 6 p 2 s 6 E 47 B 611 shift 40326 products 28182 positive (279, 40326)
+m 6 p 2 s 7 E 47 B 611 shift 40326 products 28182 positive (40326,)
+m 6 p 2 s 8 E 47 B 611 shift 40326 products 28182 positive (40326,)
+m 6 p 2 s 9 E 47 B 611 shift 40326 products 28182 positive (40326,)
+m 6 p 2 s 10 E 47 B 611 shift 40326 products 28182 positive (40326,)
+m 6 p 3 s 0 E 22 B 286 shift 18876 products 28182 positive (19821,)
+m 6 p 3 s 1 E 22 B 286 shift 18876 products 28182 positive (173, 174, 175, 19468)
+m 6 p 3 s 4 E 22 B 286 shift 18876 products 28182 positive (131, 152, 152, 152, 173, 174, 175, 18876)
+m 6 p 3 s 5 E 22 B 286 shift 18876 products 28182 positive (131, 152, 152, 152, 18876)
+m 6 p 5 s 0 E 10 B 130 shift 8580 products 28182 positive (9010,)
+m 6 p 5 s 1 E 10 B 130 shift 8580 products 28182 positive (79, 79, 79, 8849)
+m 6 p 5 s 4 E 10 B 130 shift 8580 products 28182 positive (59, 69, 69, 70, 79, 79, 79, 8580)
+m 6 p 5 s 5 E 10 B 130 shift 8580 products 28182 positive (59, 69, 69, 70, 8580)
+m 6 p 13 s 0 E 1 B 13 shift 858 products 28182 positive (901,)
+m 6 p 13 s 1 E 1 B 13 shift 858 products 28182 positive (8, 8, 8, 885)
+m 6 p 13 s 4 E 1 B 13 shift 858 products 28182 positive (6, 7, 7, 7, 8, 8, 8, 858)
+m 6 p 13 s 5 E 1 B 13 shift 858 products 28182 positive (6, 7, 7, 7, 858)
+Through 7 2 5
+Through 7 3 2
+Through 8 7 6
+Through 8 13 4
+exact cancellations 4569
+interpolation nodes 30
+join numerators 86
+lists 4
+noncentral coefficients 206
+primary raw failures 2
+secondary raw failures 3
+splits 40956
+tested sums 751915
+Exact integer Smith 3 2 0 (2466,)
+Exact integer Smith 4 2 1 (100, 7359)
+Exact integer Smith 4 2 2 (100, 7038)

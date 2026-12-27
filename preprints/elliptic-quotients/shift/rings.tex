@@ -1,0 +1,895 @@
+\input{../papers/layout}
+\newcommand{\RunningTitle}{Note XII \enspace / \enspace Generators and Smith factors}
+\hypersetup{pdftitle={Homogeneous generators and Smith factors of integral Hodge rings}}
+\newcommand{\HX}{\mathcal H}
+\newcommand{\IX}{\mathcal I}
+\newcommand{\vp}{\mathrm v_p}
+\newcommand{\R}{\Z_p}
+\newcommand{\Cl}{\mathrm{Cat}}
+\newcommand{\Sp}{\{\alpha,\beta\}}
+\newcommand{\OOO}{\mathcal O}
+\newcommand{\de}{\delta}
+\newcommand{\ct}{\operatorname{cont}}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\NoXI}{\href{https://github.com/Ericnotme/weijia-open-studio/blob/be729e35efc84af4292ac6c5f2740593de83fc0a/preprints/elliptic-distance/papers/generators.pdf}{Note XI}}
+\newcommand{\NoXII}{\href{https://github.com/Ericnotme/weijia-open-studio/blob/1fa05f3206f50b20ef8fb40645e064ac5a6c968d/preprints/elliptic-quotients/papers/quotients.pdf}{Note XII}}
+\newcommand{\Addendum}{\href{https://github.com/Ericnotme/weijia-open-studio/blob/ce9f15a4cd4473389a529f718f87f1d424afcdd6/preprints/elliptic-quotients/addendum/nested.pdf}{Addendum}}
+\linespread{1.17}
+\begin{document}
+\Front{Hodge classes \quad / \quad Appendix to Note XII}{\raggedright Homogeneous generators and Smith factors of integral Hodge rings}
+
+\Lead{Abstract}
+On one product of twelve mutually isogenous complex elliptic curves the integral Hodge ring needs \(2{,}366\) generators as a unital \(\Z\)-algebra. If every generator must be homogeneous, it needs \(2{,}380\). We specify the latter generators as individual abelian subvarieties. Exactly fourteen sums of pairs suffice to reach the former minimum, and every list of minimum length needs at least fourteen elements with components in two or more positive codimensions. We give an infinite family in which the difference grows at least exponentially in the number of factors. We also compute the full Smith lists in the construction of \NoXII, Section 8.4, for all cuts, primes and even subsets of the factors.
+
+\section{Two different minimum counts}
+For a smooth projective complex variety \(X\) with torsion-free cohomology put
+\[
+  \HX^m=H^{2m}(X,\Z)\cap H^{m,m}(X),\qquad
+  \HX=\bigoplus_{m\ge0}\HX^m,\qquad J=\bigoplus_{m>0}\HX^m .
+\]
+We consider connected \(X\), so \(\HX=\Z\oplus J\). Write \(G(X)\) for the least number of generators of this unital \(\Z\)-algebra and \(H(X)\) for the least number if each generator belongs to a single \(\HX^m\). We count elements. One element may have several nonzero homogeneous components in the definition of \(G\).
+
+\Lead{The example}
+For the product \(X\) specified in \S\ref{sec:example}, the dimensions of \((J/J^2)\otimes\F_p\) in positive codimensions are
+\[
+\begin{array}{c|rrrrrr|r}
+ p\ \backslash\ m &1&2&3&4&5&6&\text{sum}\\ \hline
+ 2 &78&495&924&677&182&7&2363\\
+ 3 &78&495&924&663&198&8&2366\\
+ \text{other primes}&78&0&0&0&0&0&78\\ \hline
+ \text{column maxima}&78&495&924&677&198&8&2380
+\end{array}
+\]
+All subsequent columns vanish. The largest row sum gives \(G\). Adding the column maxima gives \(H\). At 2 there are fourteen more generators to supply in codimension four than at 3. At 3 the last two columns together need seventeen more than at 2. Allowing different codimensions in one element saves fourteen generators.
+
+\clearpage
+\subsection{Statement for a family}
+Let \(M\ge 2\), \(N=2M\) and \(n=N-2\). Fix a nonempty finite set of primes \(P\). Choose \(0\le s_p\le n\) independently at the primes of \(P\). These numbers count ordinary marks of smaller depth in a local tree. Call \(s_p\) the cut at \(p\). For \(2\le m\le M\) set
+\begin{align}
+ D_m(a)&=1+\sum_{\substack{1\le i\le m-3\\ i\le a<i+m-2}}\binom{m-3}{i},\label{eq:D}\\
+ b_m(s)&=\binom{N}{2m}+\sum_{a=0}^{2m-2}
+                \binom{s}{a}\binom{n-s}{2m-2-a}\big(D_m(a)-1\big).
+                \label{eq:b}
+\end{align}
+Use zero for binomial coefficients outside the range, and \(b_1(s)=\binom{N+1}{2}\).
+
+\begin{theorem}\label{th:ring}
+In any fixed non-CM isogeny class of complex elliptic curves there are \(N\) pairwise nonisomorphic curves whose product \(X\) has
+\begin{equation}\label{eq:counts}
+      G(X)=\max_{p\in P}\ \sum_{m=1}^M b_m(s_p),\qquad
+      H(X)=\sum_{m=1}^M\ \max_{p\in P} b_m(s_p).
+\end{equation}
+A minimum homogeneous generating set can be chosen to consist of classes of individual abelian subvarieties. In every degree all integral Hodge classes are integral combinations of classes of abelian subvarieties.
+\end{theorem}
+
+\begin{theorem}\label{th:gap}
+For each integer \(z\ge30\), take \(N=8z\), \(P=\{2,3\}\) and the cuts \(z,7z-7\), respectively. The examples of Theorem~\ref{th:ring} satisfy
+\[
+                    H(X)-G(X)\ \ge\ 1+\binom{4z-3}{z+1}>3^{z+1}.
+\]
+As \(M\to\infty\), the largest values of \(G\) and \(H\) in the family of Theorem~\ref{th:ring} are both asymptotic to \((1+\sqrt 2)^{2M-2}/8\). A single prime with cut \(M-2\) already attains this asymptotic.
+\end{theorem}
+
+\Lead{What the Smith calculation adds}
+The two theorems about counts use the ranks modulo \(p\) of \NoXII~\cite{XII}. We prove them first. Starting in \S\ref{sec:local}, we compute the orders as well. Each local summand depends on labelled path lengths. We allow arbitrary ordinary directions with short overlaps. This gives a region of the problem about lower products in \cite{Rudd}. The fixed-tree question in full generality and the separate question about products of divisors remain outside this argument. The \Addendum~\cite{Add} used different trees to prescribe orders.
+
+\clearpage
+\section{Counting on one product}
+\subsection{The local choices}
+Fix a basis of \(H^1(E,\Z)\) for a non-CM elliptic curve \(E\). Use labels \(\alpha,\beta,1,\ldots,n\). Locally at \(p\in P\) take the sublattice at \(i\) with basis
+\[
+                         (1,t_i),\qquad (0,p^{r_i}).
+\]
+First put \(t_\alpha=t_\beta=0,\ t_i=i\) for ordinary labels. Use \(\vp(p)=1\). For any integer \(c\ge1\) set
+\begin{equation}\label{eq:constants}
+ \Omega=\sum_{\{i,j\}\ne\Sp}\vp(t_i-t_j),\quad
+ E_0=\Omega+c,\quad B=(2M+1)E_0,\quad L=(10M+6)B .
+\end{equation}
+The sum is over unordered pairs of distinct labels. Replace \(t_\beta\) by \(p^{4B}\). No length in this sum changes. With \(s=s_p\), take
+\begin{equation}\label{eq:original}
+ r_\alpha=L+4B,\quad r_\beta=L+6B,\qquad
+ r_i=L+iE_0+
+       \begin{cases}2B&i\le s,\\ 9B&i>s.\end{cases}
+\end{equation}
+At unlisted primes take the full lattice. These are the data of \cite[\S8.4]{XII} with the cut now free to vary across primes.
+
+For each label take the simultaneous integral sublattice. The dual overlattice in homology gives a quotient \(E_i\) of \(E\) with that pullback lattice. All its prescribed localizations follow by the Chinese remainder theorem. The marks are distinct locally at each \(p\in P\), since depths exceed common lengths. An isomorphism between two factors would identify their lattices up to a rational scalar, since \(\End(E)\otimes\Q=\Q\). Hence the curves are pairwise nonisomorphic.
+
+\subsection{The indecomposable group}
+Write
+\begin{equation}\label{eq:indecomp}
+ \IX^m=(J/J^2)^m=\HX^m\Big/\sum_{j=1}^{m-1}\HX^j\HX^{m-j}.
+\end{equation}
+For \(m\ge2\), this is a direct sum over \(2m\)-element subsets of the factors, called supports. In fact each K\"unneth component with a degree-two input splits off a point class. In the remaining components all positive inputs have degree one, so a product must split the support disjointly. The integral projections and the invariant lattice description are given in \cite[\S2]{XII}. Each summand is finite by rational generation by brackets. For \(m>M\) there is no support.
+
+\clearpage
+
+At \(p\in P\), a support containing \(\alpha,\beta\) and \(a\) of the \(s_p\) ordinary labels of smaller depth contributes \(D_m(a)\) to \(\dim_{\F_p}(\IX^m/p\IX^m)\) by \cite[\S8.5]{XII}. A support missing either special label contributes one. At other primes every support is generated by products of pair classes, by the integral matching basis on powers \cite{Liu,XII}. The local geometric span on each support at every prime is the entire corresponding Hodge lattice, by the same results. The equality holds over \(\Z\) by finite generation. Inserting point and degree-zero classes gives integral algebraicity in every degree by the projection argument of \cite[\S2.1]{XII}.
+
+Counting all supports once, then adding the extra dimensions on the supports containing the pair, gives \eqref{eq:b}. At \(m=1\) the \(N\) point divisors and one graph divisor per pair give an integral basis. Indeed the mixed summand for a pair is identified by the unimodular alternating pairing with the group of integral Hodge homomorphisms between the two first cohomology lattices. Such a homomorphism is induced by a homomorphism of the elliptic curves in the opposite direction, as one sees by dualizing to the period lattices. This group is free of rank one. The graph of a generator gives its mixed component up to sign by integration, and its other two components are point classes with integer coefficients. Pull all these divisors back to the whole product.
+
+\subsection{Lifting generators}
+\begin{proof}[Proof of the counts in Theorem~\ref{th:ring}]
+The least number of arbitrary ring generators equals the least number of additive generators of \(J/J^2\). For necessity subtract the constant terms and reduce modulo \(J^2\). Conversely suppose \(y_1,\ldots,y_d\in J\) generate that quotient additively. Modulo \(J^{a+1}\), the abelian group \(J^a\) is spanned by degree-\(a\) monomials in the \(y_i\). This follows by substituting the given linear combinations into each of the \(a\) factors. Iterate, using \(J^{N+1}=0\). For homogeneous elements the same proof works with a separate generating list for each \(\IX^m\).
+
+For a finite abelian group \(T\), its generator number is \(\max_p\dim_{\F_p}T/pT\), by primary decomposition and the Chinese remainder theorem. A free summand of rank \(f\) adds \(f\) to this number, as reduction at a maximizing prime and a basis of the free summand show. Apply this first to the direct sum and then to each codimension separately. This proves \eqref{eq:counts}.
+\end{proof}
+
+\clearpage
+\subsection{Different supports at different primes}
+\begin{proof}[Proof of the individual-cycle assertion of Theorem~\ref{th:ring}]
+The divisors were handled above. Fix \(2\le m\le M\). Write \(d=N-m\) and \(b=\max_p b_m(s_p)\). At each prime in \(P\) select \(b_m(s_p)\) classes of abelian \(d\)-folds giving a basis of \(\IX^m/p\IX^m\), using the geometric span. Pad to \(b\) by taking a product of the origins in \(m\) positions and all remaining factors. Its class vanishes in \(\IX^m\).
+
+In each of the \(b\) positions the choices can concern different supports. We show that one abelian \(d\)-fold suffices for the whole position. Keep fixed quotient maps \(\phi_i:E\to E_i\). Any abelian \(d\)-fold in the product is the image of a map \(E^d\to X\) given by an integer \(d\)-by-\(N\) matrix followed by the \(\phi_i\). Indeed some \(d\) coordinate projections restrict to an isogeny on the subvariety, by choosing independent differentials. Composing an isogeny in the reverse direction with maps from \(E\) gives a parametrization by \(E^d\). Its components are rational multiples of the \(\phi_i\) in the isogeny category. Clear the denominators by a common multiplication on the source.
+
+Fix one such matrix at each prime in \(P\). Write \(c_p\) for the least valuation of \emph{all} maximal minors of its pullback on first integral cohomology. The map has degree of valuation \(c_p\) onto its image. This follows from surjectivity of restriction on first cohomology to an abelian subvariety and the index of the residual isogeny, as in \cite[\S2.2]{XII}. The same minors give the pairings of the pushed-forward fundamental class with a basis of \(H^{2d}(X,\Z)\).
+
+Now lift each integer matrix entry simultaneously modulo \(p^{c_p+1}\). The pullback depends linearly on the entries, so all the minors agree to this precision. The resulting map still has full rank and the same degree valuations. After dividing by the degrees, the class of the reduced image agrees with the specified class modulo \(p\) up to a unit, in \emph{every} component at once. The integral Hodge lattice is saturated, so this holds also in \(\IX^m/p\IX^m\). At each prime the \(b\) resulting classes generate modulo \(p\). They therefore generate \(\IX^m\), proving the assertion.
+\end{proof}
+
+\Lead{Higher precision}
+The same proof works modulo \(p^a\) by lifting the entries modulo \(p^{c_p+a}\). If \(p^a\) kills the local quotient, this prescribes the actual image there up to a unit. In particular one can combine cyclic generators of distinct supports into an invariant-factor decomposition, provided the local generators already give cyclic direct summands. Section~\ref{sec:glue} uses a smaller sufficient precision obtained from a bound on an inverse matrix.
+
+\clearpage
+\subsection{A sharp bound for two primes}\label{sec:mixed}
+Call an element \emph{mixed} if at least two different positive-codimension components are nonzero. We ignore constant terms.
+
+\begin{corollary}\label{cor:mixed}
+Suppose \(P=\{p,q\}\) in Theorem~\ref{th:ring} and \(G\le d\le H\). Among generating lists of length \(d\) the minimum possible number of mixed elements is \(H-d\). It can be attained with every mixed element a sum of two individual subvariety classes in different codimensions and every other element an individual subvariety class.
+\end{corollary}
+\begin{proof}
+Write \(a_m=b_m(s_p)\) and \(c_m=b_m(s_q)\). Partition the positive codimensions up to \(M\) into
+\[
+      U=\{m:a_m\ge c_m\},\qquad V=\{m:a_m<c_m\}.
+\]
+Project the generating list first onto the sum of the \(U\)-components of \(J/J^2\) modulo \(p\), then onto the \(V\)-components modulo \(q\). At least \(\sum_U a_m\) elements have nonzero first projection, and at least \(\sum_V c_m\) have nonzero second projection. These two bounds add to \(H\). At least \(H-d\) elements occur in both sets and must be mixed.
+
+Use the preceding construction of \(H\) generators. In each codimension, align the two bases modulo their respective primes, padding the shorter list on the left. There are
+\[
+    \sum_m(a_m-c_m)_+=H-\sum_m c_m,\qquad
+    \sum_m(c_m-a_m)_+=H-\sum_m a_m
+\]
+positions with only the first, respectively only the second, projection present at the corresponding prime. Both counts are at least \(H-d\). Pair off \(H-d\) positions of each kind and replace the two classes of each pair by their sum. Their codimensions belong to \(U\) and \(V\), respectively. Modulo either prime, replacing these classes leaves the same span. The unpaired divisors still lift a basis in codimension one, and the higher quotients are finite with no other prime support. The lifting argument proves the claim.
+\end{proof}
+
+For the first table the lower bound at length \(2{,}366\) is already visible by taking codimension four alone at \(2\), and its complement at \(3\). Their dimensions are \(677\) and \(1{,}703\). In particular no single element with many components can replace all fourteen mixed elements.
+
+\clearpage
+\section{The two-prime example}\label{sec:example}
+Take \(M=6\) and use \eqref{eq:constants}--\eqref{eq:original} with \(c=1\) and
+\[
+ \begin{array}{c|r|rrrr|r}
+       p&s_p&\Omega&E_0&B&L&\vp(t_\beta)\\ \hline
+       2&2&46&47&611&40326&2444\\
+       3&3&21&22&286&18876&1144
+ \end{array}
+\]
+For explicit periods let \(\omega=\sqrt{-1}\sqrt[3]2\). The elliptic curve \(E=\C/(\Z+\Z\omega)\) has no complex multiplication since \(\omega\) is nonreal and its square is irrational. Put
+\[
+ d_i=2^{r_{2,i}}3^{r_{3,i}},\qquad
+ T_i\equiv t_{p,i}\pmod{p^{r_{p,i}}}\quad (p=2,3),\qquad
+ E_i=\C\Big/\Big(\Z+\Z\frac{\omega-T_i}{d_i}\Big).
+\]
+Here the first index in \(r_{p,i}\) and \(t_{p,i}\) indicates the prime. Writing \(1,\omega\) in the new basis gives the required pullback lattice. Any simultaneous integer lift \(T_i\) gives the same period lattice.
+
+\Lead{One column by hand}
+For \(m=4\) the extra term in \eqref{eq:D} is one just at \(a=1,2\). Thus
+\[
+ \begin{aligned}
+ b_4(2)&=495+2\binom85+\binom84=677,\\
+ b_4(3)&=495+3\binom75+3\binom74=663 .
+ \end{aligned}
+\]
+For \(m=5\) the corresponding extras at \(a=1,2,3,4\) are \(2,3,3,1\), with zero elsewhere. At \(m=6\) all twelve factors are required. This gives the first table of the paper. In particular, generating the top nonzero quotient alone does not determine the minimum for the ring.
+
+\Lead{Orders}
+The calculation below gives positive elementary valuations on the full support
+\[
+\begin{array}{c|l}
+ 2&327,327,328,374,375,377,41592\\
+ 3&131,152,152,152,173,174,175,19468 .
+\end{array}
+\]
+For the eight invariant factors of \(\IX^6\), insert a leading zero in the first row and read each column \((a,b)\) as the order \(2^a3^b\). The first and last orders are \(3^{131}\) and \(2^{41592}3^{19468}\). Data for all the other supports are in \texttt{profiles.json}.
+\clearpage
+
+\subsection{Specifying all the subvarieties}\label{sec:generators}
+Here are the conventions to reconstruct a generating set. They also specify the orders of individual images in the quotients \(\IX^m\). For this refinement we use Theorem~\ref{th:smith}, proved in Sections~\ref{sec:local}--\ref{sec:secondary}. The counts and Corollary~\ref{cor:mixed} are independent of the order calculation.
+
+\Lead{The 78 divisors}
+Use the twelve coordinate origins and the pullbacks of the 66 graphs, one for each \(i<j\) in the order \(\alpha,\beta,1,\ldots,10\). For the map \(E_i\to E_j\) take multiplication by
+\[
+            \frac{d_i}{\gcd(d_i,d_j,T_i-T_j)} .
+\]
+Indeed a homomorphism is a rational scalar since \(E\) has no complex multiplication. Its value at 1 must be an integer. For an integer \(a\), the two conditions on the other period are \(d_i\mid a d_j\) and \(d_i\mid a(T_j-T_i)\). The formula gives the positive generator.
+
+\Lead{The other \(2{,}302\) classes}
+For each \(m=2,\ldots,6\), use the positions in \texttt{generators.json}, numbered from one. At prime \(p\) each nonempty entry is a tuple
+\[
+                    (e,\ I,\ X,\ S,\ (w'_i)_{i\in I},\ \eta).
+\]
+Here \(I,X,S\) are bit masks in the original factor order, the bit of \(\alpha\) being the least significant. The entry specifies a determinant on support \(I\), of order \(p^e\) in the local quotient. Use the basic determinant for \(X=0\), or the joined determinant for the indicated ordinary block \(X\) with \(Y=I\setminus(X\cup\Sp)\) otherwise. These are the auxiliary columns of Section~\ref{sec:determinants}, using the \emph{local} \(t_{p,i}\). Multiply each column at \(i\) by \(p^{w'_i}\), in increasing slot order.
+
+Embed these columns in the first \(m\) positions of a source of dimension \(12-m\). Use distinct coordinate vectors in the remaining positions for the unused factors, in order. This gives a local matrix \(U_p\) with twelve columns. An empty entry specifies the first \(m\) origins and all other factors, using \(m\) zero columns followed by the identity matrix. This pads the list without contributing in \(\IX^m\).
+\clearpage
+
+\subsection{Checking the local degrees}
+Use the local first-cohomology bases \((1,t_i),(0,p^{r_i})\) on \(I\). They differ from the simultaneous period bases by invertible local changes. Temporarily omit all powers \(p^{w'_i}\) and replace \(p^{r_i}\) by 1 in the second basis vector. The two columns per label in the pullback on first cohomology now have the form
+\[
+                    u_i\otimes(1,t_i),\quad u_i\otimes(0,1),
+\]
+where \(u_i\) is the auxiliary column. Choose the second for \(i\in S\), the first otherwise. Call the resulting square matrix \(A\), and write \(B'\) for the unused columns in the same order. The recorded \(\eta\) is \(\vp(\det A)\).
+
+Restore the omitted powers by multiplying chosen and unused columns respectively by \(p^{a'_i}\) and \(p^{b'_i}\), where
+\[
+ a'_i=w'_i+\mathbf1_{i\in S}r_i,\qquad
+ b'_i=w'_i+\mathbf1_{i\notin S}r_i .
+\]
+The program \texttt{images.py} evaluates the determinant and its cofactors by Laplace expansion. At every entry it checks
+\begin{equation}\label{eq:integral}
+  \vp\big((\operatorname{adj}(A)B')_{ij}\big)-\eta+b'_j-a'_i\ge0 .
+\end{equation}
+Consequently the chosen columns after scaling span all the columns over \(\Z_p\). Their determinant attains the minimum valuation among all maximal minors by Cramer's rule. Since one column per label is used, the multilinear component of the reduced image is the primitive determinant up to a unit, by integration. The unused factors outside \(I\) simply multiply the active image by the whole remaining product.
+
+Thus the image gives the specified generator on one support. Its components with a point input disappear in \(\IX^m\), and no other support of size \(2m\) occurs. The exponents \(w'_i\) can be found by shortest paths as in \cite[\S2.2]{XII}. Checking \eqref{eq:integral} needs only the supplied integers. As a further test, the edges \(j\to i\) with equality form an acyclic graph in every instance. No nonempty simultaneous change of the chosen labels can then have unit determinant ratio, since each term of the corresponding principal minor uses a cycle.
+\clearpage
+
+\subsection{A single integer matrix for each position}\label{sec:glue}
+Let \(D_p\) bound the denominators of the inverse of the selected pullback matrix, in the sense that \(p^{D_p}\) clears them. By the adjugate formula we may take the largest of all \(r_i\) and all \(\eta+\max_{i\in I}a'_i\). The first bound handles the unused factors and padding. Put \(F_p=\max e\) over all nonempty entries. The data give
+\[
+ \begin{array}{c|rrr|rr}
+ p&D_p&F_p&D_p+F_p&\text{basic}&\text{joined}\\\hline
+  2&46295&46153&92448&1981&304\\
+  3&21670&21603&43273&1981&307
+ \end{array}
+\]
+In each position take the image of \(E^{12-m}\) under the matrix
+\begin{equation}\label{eq:globalU}
+                        U=3^{43273}U_2+2^{92448}U_3
+\end{equation}
+followed by the twelve quotient maps.
+
+In fact at \(p\) this differs from a unit multiple of \(U_p\) by a multiple of \(p^{D_p+F_p}\). On the full pullback in degree one, multiply on the left by the inverse of the chosen local basis. All entries are now integral and the error is divisible by \(p^{F_p}\). The chosen minor remains a unit in these coordinates. Undoing this common change of basis shows that, after division by the degrees, the two classes agree up to a unit modulo \(p^{F_p}\) in every component. By Theorem~\ref{th:smith} this precision kills the finite local quotient.
+
+Within each codimension the local lists are sorted by exponent, padding on the left. Thus the resulting classes give a direct sum decomposition of \(\IX^m\) in invariant-factor order. For instance position 46 of codimension two uses supports \(\{\alpha,1,2,9\}\) and \(\{\alpha,1,2,10\}\) at 2 and 3. The order in the quotient is \(2^{41592}3^{19468}\). In \(2{,}154\) positions the two supports are nonempty and different.
+
+\Lead{The shorter list}
+Add the first fourteen classes of codimension four to the first fourteen of codimension five, position by position, replacing each pair by one element. The orders within each pair are powers of 2 and of 3 respectively. Their sum generates both summands in \(J/J^2\) by coprimality. This gives the required \(78+2{,}274+14=2{,}366\) generators.
+\clearpage
+\section{Growth and the cost of homogeneity}\label{sec:growth}
+
+\subsection{An exponential difference}
+\begin{proof}[Proof of the first assertion of Theorem~\ref{th:gap}]
+Take \(M=4z\), \(n=8z-2\), \(b=7z-7\). If \(d_m=b_m(z)-b_m(b)\), the difference of the two counts in \eqref{eq:counts} is
+\begin{equation}\label{eq:diff}
+ H-G=\min\bigg(\sum_m (d_m)_+,\ \sum_m(-d_m)_+\bigg).
+\end{equation}
+Indeed the two sums measure by how much the sum of the column maxima exceeds each row sum. We exhibit just one large term of each sign.
+
+At \(m=M\) there is one support. Put \(K=4z-3\), so \(b=2K-1-z\). At cut \(z\) the extra indices \(i\) range from \(1\) to \(z\). At cut \(b\) they run from \(K-1-z\) to \(K\). Binomial symmetry gives
+\begin{equation}\label{eq:high}
+                         -d_M=1+\binom{4z-3}{z+1}.
+\end{equation}
+
+For the other sign take
+\[
+                    m=z+5,\qquad k=m-3=z+2,\qquad q=2m-2=2z+8.
+\]
+For counting, choose disjoint ordinary sets of sizes \(z,b\), leaving five other labels. This is permissible since each count depends only on the size of its own set. A \(q\)-subset meeting the first set in \(a\) labels and the five others in \(c\) meets the second set in \(q-a-c\ge k+1\). The difference of its two contributions is
+\begin{equation}\label{eq:low}
+ D_m(a)-D_m(q-a-c)
+           =\sum_{i=1}^a\binom ki-\sum_{i=0}^{a+c-4}\binom ki .
+\end{equation}
+In fact \(a\le k-2\) and reflecting the high indices by \(i\mapsto k-i\) gives the second sum. Negative upper limits give empty sums. For \(c\le3\) this difference is nonnegative. For \(c=0,\ a\ge1\) it is at least \(\binom ka\). For \(c=4,5\) it equals \(-1,-1-\binom k{a+1}\), respectively.
+
+Write
+\[
+ W(a,c)=\binom za\binom b{q-a-c},\qquad
+ P_0=\sum_{a=1}^z W(a,0)\binom ka .
+\]
+The multiplicity in \eqref{eq:low} is \(\binom5c W(a,c)\). The positive contributions sum to at least \(P_0\).
+\clearpage
+The magnitude of the negative contributions is at most
+\begin{equation}\label{eq:neg}
+        6\sum_{a=0}^z W(a,4)+\sum_{a=0}^z W(a,5)\binom k{a+1}.
+\end{equation}
+Here \(b-q+1\ge2q\) since \(z\ge30\). Lowering the bottom argument of \(\binom b j\) from \(j\le q\) to \(j-1\) therefore costs at least a factor two. In particular
+\[
+    W(a,4)\le W(a,0)/16,\qquad W(0,4)\le W(1,0)/(8z).
+\]
+For \(2a\le z\) we use
+\[
+    W(a,5)\le \frac{1}{16}\frac{a+1}{z-a}W(a+1,0)
+              \le W(a+1,0)/8 .
+\]
+For \(2a>z\) we have \(\binom k{a+1}\le\binom ka\) and \(W(a,5)\le W(a,0)/32\). Thus \eqref{eq:neg} is at most
+\[
+       \left(6\left(\frac1{16}+\frac1{8z}\right)+\frac18+\frac1{32}\right)P_0
+                      <\frac23 P_0 .
+\]
+It follows by keeping just \(a=1\) in \(P_0\) that
+\[
+ d_{z+5}>\frac{P_0}{3}\ \ge\
+     \frac{z(z+2)}3\binom{7z-7}{2z+7}
+             > 1+\binom{4z-3}{z+1}.
+\]
+For the last inequality increase the top argument from \(4z-3\) to \(7z-7\), then the bottom argument from \(z+1\) to \(2z+7\le (7z-7)/2\). Equations \eqref{eq:diff} and \eqref{eq:high} prove the bound. Finally \(\binom{4z-3}{z+1}\ge ((4z-3)/(z+1))^{z+1}\ge3^{z+1}\) by comparing factors.
+\end{proof}
+
+\Lead{How to interpret the bound}
+By Corollary~\ref{cor:mixed}, even the number of mixed elements required in any generating list of length \(G\) grows at least exponentially on these examples. The two large differences come from different codimensions. There is no need to know which prime has the larger sum over all codimensions. The estimate is absolute. It makes no assertion that \(H/G\) stays away from one.
+\clearpage
+
+\subsection{The leading asymptotic}
+\begin{proof}[Proof of the remaining assertion of Theorem~\ref{th:gap}]
+The free part and the initial terms \(\binom{N}{2m}\) in \eqref{eq:b} together contribute \(O(N^2+2^N)\). For a support containing the pair with \(l=2m-2\ge6\) ordinary labels, the extra contribution is bounded by
+\[
+                        2^{m-3}=\frac{(\sqrt 2)^l}{4}.
+\]
+This bound holds simultaneously at all cuts. Thus the total extras for \(H\), even with the best choice of a prime separately in every codimension, are bounded by
+\begin{equation}\label{eq:even}
+ \frac14\sum_{l\ {\rm even}}\binom nl(\sqrt 2)^l
+       =\frac18\big((1+\sqrt2)^n+(1-\sqrt2)^n\big).
+\end{equation}
+
+For a lower bound use just one prime, \(s=M-2\), so \(G=H\). Select each ordinary label independently with probability \(\theta=\sqrt2/(1+\sqrt2)\). Let \(R_0\) count the selected labels and \(A_0\) the selected shallow labels, those in \([s]=\{1,\ldots,s\}\). Given this selection take \(I_0\) with binomial law of parameters \(K_0=\max(0,\lfloor R_0/2\rfloor-2)\) and \(1/2\). Put
+\[
+             \mathcal B=\{1\le I_0\le A_0\le I_0+K_0\}.
+\]
+Every specified subset of size \(l\) has probability \((\sqrt2)^l/(1+\sqrt2)^n\). For even \(l\ge6\), the number of extras is exactly \(2^{K_0}\) times the conditional probability of \(\mathcal B\), by \eqref{eq:D}. Thus their total equals
+\[
+        \frac{(1+\sqrt2)^n}{4}
+                \Pr(R_0\text{ even},\ R_0\ge6,\ \mathcal B).
+\]
+Now \(R_0/n\) and \(A_0/n\) tend in probability to \(\theta\) and \(\theta/2\) by the binomial variance. Also \((I_0-K_0/2)/n\) tends to zero since its second moment is at most \(1/(4n)\). Hence \(I_0/n\) and \((I_0+K_0)/n\) tend to \(\theta/4\) and \(3\theta/4\). The inequalities in \(\mathcal B\) hold with probability tending to one. Finally \(\Pr(R_0\text{ even})=(1+(1-2\theta)^n)/2\) tends to \(1/2\). This proves the matching lower bound for \eqref{eq:even}.
+\end{proof}
+
+\Lead{Dependence on the local argument}
+So far we have used only the number of surviving classes on each support. The remainder of the paper distinguishes their orders. This part can be checked independently of the estimates in this section.
+\clearpage
+
+\section{The local Smith formula}\label{sec:local}
+\subsection{Data on a single support}
+Work over \(R=\Z_p\), with \(2m\) labels \(I\), \(m\ge2\). These may be any \(2m\) factors of the preceding construction. In a fixed rational plane let the marked lattices be
+\[
+       R(1,t_i)+R(0,p^{r_i}),\qquad
+       t_i\in R \text{ distinct},\quad d_{ij}=\vp(t_i-t_j).
+\]
+Let \(H_R(U)\) on an even set \(U\) denote the rational \(\mathrm{SL}_2\)-invariant multilinear functionals integral on the indicated lattices. Put
+\[
+   \Pi=\sum_{\substack{\varnothing\ne U\subsetneq I\\ |U|\ {\rm even}}}
+              H_R(U) H_R(I\setminus U),\qquad Q=H_R(I)/\Pi .
+\]
+By \cite[\S2]{XII}, \(Q\) is the local summand of \(\IX^m\) on this support. Use integers \(E_0\ge1,\ B\ge (2m+1)E_0,\ L\ge(10m+6)B\). We treat two cases.
+
+\Lead{No distinguished pair}
+Use increasing depths \(r_1,\ldots,r_{2m}\) between \(L+2B\) and \(L+10B\). Require gaps of at least \(E_0\), with \(\Omega=\sum_{i<j}d_{ij}<E_0\).
+
+\Lead{With the distinguished pair}
+Use the labels \(\alpha,\beta\) and \(\OOO=[2m-2]\), renumbering the ordinary labels in increasing depth order. Write
+\[
+\begin{gathered}
+ t_\alpha=0,\quad t_\beta=t,\quad h=\vp(t)=4B,\qquad
+ x=r_\alpha=L+4B,\quad y=r_\beta=L+6B,\\
+ u=x-h=L,\qquad v=y+h=L+10B.
+\end{gathered}
+\]
+Write \(w_i=d_{\alpha i}\) on the ordinary labels. Require
+\[
+  \Omega=\sum_{\{i,j\}\subset\OOO}d_{ij}+2\sum_{i\in\OOO}w_i<E_0 .
+\]
+In particular \(d_{\beta i}=w_i\). With \(0\le s\le 2m-2\) take
+\begin{equation}\label{eq:gap}
+ a_i=r_i=L+g_i+
+     \begin{cases}2B&i\le s,\\9B&i>s,\end{cases}
+ \quad E_0\le g_i\le B-3E_0,\quad g_{i+1}-g_i\ge E_0 .
+\end{equation}
+Call ordinary labels at most \(s\) shallow, and the others deep. These hypotheses permit many ordinary paths to share edges. They pass to every even subset of size at least four, retaining \(L,B,E_0\) and using the first case if a special label is missing.
+\clearpage
+
+\subsection{The exponents}
+In the unpaired case put \(T=\{m,\ldots,2m\}\) and
+\begin{equation}\label{eq:plain}
+             e_* =r_1-\max_{\substack{b,q\in T\\ b\ne q}}
+                               (d_{1b}+d_{1q}-d_{bq}) .
+\end{equation}
+In the paired case put \(r=m-2,\ k=m-3,\ A=[r],\ D=\OOO\setminus A\). Define
+\begin{equation}\label{eq:primary}
+ e_*=
+ \begin{cases}
+ u &s\ge r,\\
+ a_1-w_1-\max_{q\in D}(d_{1q}-w_q) &0<s<r,\\
+ \displaystyle u+a_r-y+\sum_{\ell<r}(d_{r\ell}-w_\ell)
+       +\sum_{\ell>r}(w_\ell-d_{r\ell})
+       -\max_{q\in D}(w_q-d_{rq}) &s=0<r .
+ \end{cases}
+\end{equation}
+Use ordinary labels in sums indexed by inequalities. For each choice
+\begin{equation}\label{eq:index}
+   1\le i\le k,\quad j=i+r,\quad i\le s<j,\qquad
+   P\subseteq\{i+1,\ldots,j-1\},\quad |P|=k-i
+\end{equation}
+put
+\begin{equation}\label{eq:e}
+ e(i,P)=v-a_j-w_j+
+             \sum_{\ell>j}(d_{j\ell}-w_\ell)
+              +\sum_{\ell\in P}(w_\ell-d_{j\ell}).
+\end{equation}
+The letter \(P\) here denotes a set of ordinary labels only.
+
+\begin{theorem}\label{th:smith}
+For the data of \S\ref{sec:local}, the elementary divisors relative to \(\Pi\) give
+\[
+   Q\simeq R/p^{e_*}R\ \oplus\
+               \bigoplus_{i,P} R/p^{e(i,P)}R ,
+\]
+where the sum runs over \eqref{eq:index} in the paired case and is empty in the unpaired case. We have \(e_*\ge L\) and \(0<e(i,P)<B\). Each summand admits a primitive determinant generator. For the construction of \S2 the formula gives all the local summands of \eqref{eq:indecomp} for \(m\ge2\).
+\end{theorem}
+
+Indeed the corrections to the depth differences in \eqref{eq:primary}--\eqref{eq:e} have magnitude at most \(\Omega\), by taking an attaining index in each maximum. The analogous bound holds in \eqref{eq:plain}. Thus the displayed bounds on the exponents follow immediately. In the paired case \(e_*<L+4B\).
+
+Equation \eqref{eq:plain} is the spaced-depth case of the distance formula of \NoXI~\cite{XI}. We include a proof to explain the two correction terms in the middle case of \eqref{eq:primary}. For the rooted trees here, the formulas before sorting are piecewise linear in the marked lengths. All the \(d_{ij}\) are common initial lengths. In particular no residue of a unit part of a difference occurs.
+\clearpage
+
+\section{Determinants and their leading coordinates}\label{sec:determinants}
+For every label substitute \(X_i=(1,t_i+p^{r_i}z_i)^{\rm t}\). Let \(q_S\) extract the coefficient of \(\prod_{i\in S}z_i\). Within a block call \(S\) red and its complement blue. Use the notation
+\[
+ \rho(S)=\sum_{i\in S}r_i,\qquad \de(S)=\sum_{\{i,j\}\subset S} d_{ij},
+ \qquad W(S)=\sum_{i\in S}w_i\quad(S\subseteq \OOO\text{ for }W).
+\]
+For \(U\) of size \(2l>0\) the basic determinant and its normalization are
+\[
+ D_U=\det\big((1,t_i,\ldots,t_i^{l-1})^{\rm t}\otimes X_i\big)_{i\in U},
+ \qquad c_U=\min_S\vp(q_S(D_U)),\qquad Z_U=p^{-c_U}D_U.
+\]
+Choose an order of the columns on each list. The only degrees are \(l-1,l\). In both,
+\begin{equation}\label{eq:cost}
+       \vp(q_S(D_U))= \rho(S)+\de(S)+\de(U\setminus S).
+\end{equation}
+Indeed subtract the rows of powers from the shifted second-coordinate rows. In the expansion along the latter rows the two minors are the two same-colour Vandermondes, with the red depth factors. In increasing column order the sign, up to a common factor, is \((-1)^{|S|+\sum_{i\in S}\operatorname{pos}(i)}\) with positions starting at zero. See \cite[\S3.1]{XII}.
+
+\Lead{The basic minima}
+Without the pair in a block take its first \(l-1\) labels in increasing depth order, inserting a lone special label between the shallow and deep ones. With the pair together in a block larger than two take \(\alpha\) and the first \(l-2\) ordinary labels. For the literal pair take the empty set. These choices uniquely minimize \eqref{eq:cost}. In fact in minimum degree we may first ignore the lengths counted in \(\Omega\). With the pair together a lone red \(\beta\) is dominated by a lone red \(\alpha\). For the remaining choices the effective depths are \(u,v\) with constant \(h\). Thus all preferred depths are separated from the others by at least \(E_0\). Restoring the other incidences costs at most \(\Omega<E_0\). Higher degree costs more by the common shift, as made precise below.
+
+In particular for any nonempty even ordinary \(U\), with \(U^+=U\cup\Sp\),
+\begin{equation}\label{eq:both}
+               c_{U^+}=x+c_U+W(U).
+\end{equation}
+Each ordinary label has the same colour as precisely one of the two specials at the minimum.
+\clearpage
+
+\subsection{A determinant involving two ordinary blocks}
+Write \(T_U\) for the first \(l-1\) labels of an ordinary block \(U\) of size \(2l\). Use disjoint nonempty even ordinary blocks \(X,Y\) of sizes \(2f,2g\), respectively. Suppose \(X\setminus T_X\) contains a shallow label and \(T_Y\) contains a deep label. Put \(j_0=\max T_Y\) and \(b_U=\prod_{i\in U}t_i\). Append \(\alpha,\beta\) in this order when writing \(U^+\). Use
+\begin{equation}\label{eq:F}
+ F_{X,Y}=\frac{b_YD_{X^+}D_Y-b_XD_XD_{Y^+}}{t},\qquad
+ G_{X,Y}=p^{-\ct(F_{X,Y})}F_{X,Y},
+\end{equation}
+where \(\ct\) takes the least coefficient valuation. This is the joined determinant of \cite[\S3.2]{XII}. For \(e_d(a)=(1,a,\ldots,a^{d-1})^{\rm t}\), the auxiliary columns in its tensor determinant are
+\[
+\begin{array}{ll}
+ (1,0,0)&\text{at }\alpha,\\
+ (0,e_f(t),-e_g(t))&\text{at }\beta,\\
+ (1,t_i e_f(t_i),0)&i\in X,\\
+ (1,0,t_i e_g(t_i))&i\in Y .
+\end{array}
+\]
+Expanding \(t\) times the auxiliary column at \(\beta\) as a difference gives \eqref{eq:F} up to a common sign. In particular the determinant uses integral auxiliary columns.
+
+\Lead{The unique unit}
+The minimum degree is \(f+g-1\). The preferred set is
+\begin{equation}\label{eq:lead}
+                 \Sp\cup T_X\cup(T_Y\setminus\{j_0\}).
+\end{equation}
+For the comparison subtract \(L\) from each depth and ignore the lengths in \(\Omega\) at first. Relative to the sum of the adjusted ordinary depths on \(T_X,T_Y\), using both special labels as reds costs \(10B-(a_{j_0}-L)\le B-E_0\) in the second product. The factor of \(t\) from the two red special labels cancels the denominator. The first product with both red would instead remove a shallow label, if possible. With neither red we must add an ordinary label costing at least \(2B+E_0\). With one red the integral determinant gives a lower bound \(4B\) above the ordinary sum, since each ordinary side needs at least its usual red count by \eqref{eq:F}.
+
+The preferred term occurs in the second product only. Its extra incidences cost at most \(\Omega\), including the factors of \(b_X\) since \(X\) carries no specials there. Other choices within this product cost at least \(E_0\) more before these corrections by the depth gaps. This proves uniqueness in minimum degree.
+\clearpage
+
+\subsection{Larger degrees and the basis}
+Consider a disjoint product of normalized basic and joined blocks, of minimum degree \(d\). In each basic block on \(2l\) labels this degree is \(l-1\), and in each join it is \(l-2\). For \(b\ge1\) a coefficient of degree \(d+b\) has valuation at least
+\begin{equation}\label{eq:shift}
+                         bL-10Bd-4B-\Omega .
+\end{equation}
+Indeed, before normalization, the shift contributes \(L\) per red label, with all other contributions nonnegative by integrality. At the preferred sets, removing the shift leaves at most \(10B\) per red, at most \(4B\) from the special pair, and at most \(\Omega\) for all other incidences. This proves the inequality and justifies using the stated minimum degrees and normalizations. Each normalized block reduces to one nonzero coefficient modulo \(p\).
+
+\Lead{The combinatorial input}
+We recall exactly which basis count we use from \cite[\S\S4--5, 8.5]{XII}. The leading sets in basic blocks are the first \(l-1\) labels in the two orders above. In a block with both specials the order is \(\alpha\), then the ordinary labels, then \(\beta\). For a block without both, the ordinary order is interrupted between shallow and deep by any lone special. The extra allowed sets are \eqref{eq:lead}. Disjoint unions of these sets give \(\Cl_l=\binom{2l}l/(l+1)\) distinct sets on any \(2l\) labels.
+
+The count can be transferred from one instance of \cite[\S8.4]{XII} with the same numbers of shallow and deep labels, since only their order and the indicated cut enter. In detail, give them auxiliary prices increasing in \((2,3)\) and \((9,10)\), respectively. Use \(4,6\) for separated specials and \(0,10\) when together. Besides the basic rules, the count of \cite[\S4]{XII} uses two changes to \(T_X\cup T_Y\).
+
+If the least blue is shallow and the greatest red is shallow or absent, the change adds that blue, keeping the specials blue. Name its block \(X\). Give \(X\) the first blue of \(Y\) and \(\alpha\), and give the remainder of \(Y\) the label \(\beta\). These two basic blocks realize the change. If the greatest red is deep, the change removes it and makes both specials red. When all blues are deep, replace that red in its block by \(\beta\), adding the removed label and \(\alpha\) to the other block. Otherwise a shallow blue and the deep red must be in different blocks, giving precisely \eqref{eq:lead}. See also \cite[\S5.1]{Add}. For lists without the pair the starting plane-tree count suffices.
+
+Choose one product for each distinct set. The reductions give a unit minor. The rational dimension is \(\Cl_l\) by the diagonal \(\mathrm{SL}_2\) action and the weight count \cite{Imai,DP,XII}. Thus these products form a basis of the integral invariant lattice. The same holds on every even subset. Each product is a determinant by direct sum, so geometric realization also follows by \cite[\S2.2]{XII}.
+\clearpage
+
+\subsection{Which generators to keep}
+A basis element with two or more blocks vanishes in \(Q\). Keep the full basic \(Z_I\). For \eqref{eq:index} keep also \(G_{X,Y}\) with
+\begin{equation}\label{eq:canonical}
+ \begin{split}
+ Y&=P\cup\{j,\ldots,2m-2\},\qquad X=\OOO\setminus Y,\\
+ S&=[i-1]\cup P,\qquad
+             \text{preferred set}=\Sp\cup S .
+ \end{split}
+\end{equation}
+Here \(f=i,\ g=k-i+2\). These give every required preferred set of a full join. Indeed in any full join let \(i\) be the first missing ordinary label of \(T_X\cup T_Y\), a set of size \(k\). Let \(j_0\) be its last label. Then \(i\le s<j_0\). All \(k-i+1\) reds after \(i\) lie in the other block from \(i\). That block must have at least \(k-i+3\) blues after \(j_0\), giving \(j_0\le i+r\). Deleting \(j_0\) leaves exactly a set as in \eqref{eq:canonical}. We choose the indicated representative whenever selecting a basis product for this set. This does not require equality of normalized tensors having the same reduction.
+
+\Lead{What must be checked}
+We will show that \(p^{e_*}Z_I\) and \(p^{e(i,P)}G_{X,Y}\) lie in \(\Pi\). In the other direction we construct linear forms with these respective moduli. They have a unit on their own generator modulo \(p\), vanish on the others modulo \(p\), and vanish on \(\Pi\) to the full specified precision.
+
+Each form has a principal coordinate at its preferred set. The other coefficients are all divisible by \(p\). For the basic form they occur only in degree \(m-2\), with valuation at least \(L\). For the joined forms all coordinates have degree \(m-2\). By \eqref{eq:shift}, any lower product of minimum degree \(d\le m-3\) contributes zero to the forms modulo the desired powers. In fact the degree \(m-1\) valuation exceeds \(L+11B\), and the degree \(m-2\) valuation exceeds \(11B\). The basis on proper subsets therefore reduces the lower-bound checks to products of exactly two basic blocks.
+
+The forms give a surjection from \(Q\) onto the group in Theorem~\ref{th:smith}, by reduction modulo \(p\) and Nakayama's lemma. The order bounds give a reverse surjection via the chosen generators. Equality of finite lengths proves the theorem once these checks are made.
+\clearpage
+
+\section{The order of the full basic block}\label{sec:basic}
+\subsection{A common interpolation argument}
+Replace the slope at label \(i\) in the \emph{auxiliary} column of \(D_I\) by a variable, keeping \(X_i\) fixed. Evaluate the degree at most \(m-1\) polynomial at the original \(t_i\) by interpolation at the slopes indexed by \(m\) other labels \(C\). At node \(l\in C\) the duplicate auxiliary column gives, up to sign,
+\[
+           [X_i,X_l]\ D_{I\setminus\{i,l\}}
+                      \prod_{a\notin\{i,l\}}(t_a-t_l).
+\]
+Use the polynomial basis \(1,(z-t_l),z(z-t_l),\ldots\) to see this identity. The bracket has content \(d_{il}\). Including the Lagrange multiplier, the valuation multiplying the product of the primitive blocks is
+\begin{align}
+ E_l&=c_{I\setminus\{i,l\}}+\sum_{a\ne l}d_{la}
+                      +\sum_{a\in C\setminus\{l\}}(d_{ia}-d_{la})\notag\\
+    &=c_{I\setminus\{i,l\}}+\sum_{a\in C} d_{ia}
+                       +\sum_{a\notin C\cup\{i\}}d_{la}.\label{eq:interp}
+\end{align}
+It suffices that \(E_l\ge c_I-e_*\) for every node.
+
+First consider \eqref{eq:plain} or the middle case \(0<s<r\) of \eqref{eq:primary}. Let \(S_0\) be the red set of \(Z_I\), \(T=I\setminus S_0\). In the paired case \(S_0=\{\alpha\}\cup A\) and \(T=\{\beta\}\cup D\). In both cases take \(i=1\). Put
+\[
+     U=S_0\setminus\{1\},\qquad C=U\cup\{b,q\}.
+\]
+In the unpaired case take \(b,q\) attaining \eqref{eq:plain}. In the paired case use \(b=\beta\) and \(q\in D\) maximizing \(d_{1q}-w_q\).
+
+At \(l=b,q\) the residual preferred set is \(U\). In the paired case with \(\beta\) removed, this uses \(s<r\) so that the lone \(\alpha\) remains red. At both nodes
+\[
+ c_{I\setminus\{1,l\}}+\sum_{a\in T\setminus\{b,q\}}d_{la}
+                 =\rho(U)+\de(U)+\de(T)-d_{bq}.
+\]
+Thus \(c_I-E_l=r_1-d_{1b}-d_{1q}+d_{bq}=e_*\).
+\clearpage
+
+At \(l\in U\) the residual red depths sum to at least \(\rho(U)+E_0\). Without the pair a later blue must replace \(l\). With the pair an ordinary red is replaced by the next ordinary blue, or \(\alpha\) is replaced by \(\beta\). Since \(\de(U)+\de(T)\le\Omega\), these nodes have \(E_l\) larger than at \(b,q\).
+
+\subsection{Interpolating at the special label}
+In the remaining cases take \(i=\alpha\). We have
+\[
+             c_I=x+W(\OOO)+c_{\OOO},\qquad
+             c_{\OOO}=\rho(A)+\de(A)+\de(D).
+\]
+At node \(\beta\), formula \eqref{eq:interp} gives \(E_\beta=h+W(\OOO)+c_{\OOO}=c_I-u\).
+
+\Lead{At least \(r\) shallow labels}
+Use \(C=\{\beta\}\cup[r+1]\). At an ordinary node \(l\), if the residual \(\beta\) is blue, the residual reds are \(R_l=[r+1]\setminus\{l\}\). Restoring \(l\) as blue gives
+\[
+        E_l=h+W(\OOO)+\rho(R_l)+\de(R_l)+\de(\OOO\setminus R_l)
+              \ge E_\beta .
+\]
+In fact the new blue incidences are exactly the last sum of \eqref{eq:interp}. If the residual \(\beta\) is red, we have \(s=r,\ l\le r\). The residual red depths sum to \(\rho(A)+y-a_l\), with \(y-a_l>\Omega\). The common term \(\sum_{a\in C} d_{\alpha a}\) includes \(h\), and the remaining incidences in \(E_\beta\) cost at most \(\Omega\). Hence \(E_l\ge E_\beta\).
+
+\Lead{No shallow labels, \(r>0\)}
+Choose \(q\in D\) maximizing \(w_q-d_{rq}\) and take \(C=\{\beta\}\cup A\cup\{q\}\). Put \(A'=A\setminus\{r\}\). At \(l=r,q\) the residual reds are \(\{\beta\}\cup A'\), and
+\[
+ c_{I\setminus\{\alpha,l\}}+\sum_{a\in D\setminus\{q\}}d_{la}
+ = y+\rho(A')+W(A')+\de(A')+\de(D)+
+                         \sum_{a\in D\setminus\{q\}}d_{ra}.
+\]
+The edge sums on the right total at most \(\Omega\). At an earlier ordinary node, red depth \(a_r\) replaces \(a_l\), costing at least \(E_0\) extra. Thus \(E_l\ge E_r=E_q\) at every ordinary node. Substitution gives \(c_I-E_r=e_*\) in the last line of \eqref{eq:primary}. This proves all upper bounds for \(Z_I\).
+\clearpage
+
+\subsection{Lower bounds without a distinguished pair}
+When bounding a normalized coefficient from below we may exhibit a cheaper colouring of the same block. The saving is a lower bound for its valuation by \eqref{eq:cost}. In a product of two basic blocks at degree \(m-1\), one block has one red more than its minimum-degree red count. We call it the extra block. At degree \(m-2\) both counts must be minimal.
+
+In the unpaired case use \(b,q\) from the interpolation and the map
+\begin{equation}\label{eq:nopair}
+             q_{S_0}+\frac{p^{r_1}}{t_b-t_1}\,q_{S_0\setminus\{1\}}
+                                     \pmod{p^{e_*}} .
+\end{equation}
+The multiplier has valuation \(r_1-d_{1b}\ge L\). We explain why this form works without assuming the \(t_i\) distinct modulo \(p\).
+
+If the extra block for \(S_0\) has a red \(j>1\), delete that red. The saving is at least \(r_j\) less the sum of the edges from \(j\) to the blues there. These edges are disjoint from \(\{b,q\}\) as a set of edges. Since \(r_j-r_1\ge E_0>\Omega\), the valuation exceeds \(r_1+d_{bq}\ge e_*\).
+
+For the second term, suppose the block containing blue \(1\) has some red \(j\). Exchange them. The saving is at least
+\[
+ r_j-r_1-\sum_{l\ {\rm other\ red}}d_{1l}
+                   -\sum_{l\ {\rm other\ blue}} d_{jl},
+\]
+where the sums use this block only. None of these edges is \(\{b,q\}\). Adding the multiplier valuation gives at least \(e_*\), again by the gap.
+
+Both remaining possibilities require a two-label block \(1,l\) with \(l\in T\). The other block has the same assignment for the two terms in \eqref{eq:nopair}. On the pair the combined numerator is
+\[
+        -p^{r_1}+\frac{p^{r_1}}{t_b-t_1}(t_l-t_1)
+                      =p^{r_1}\frac{t_l-t_b}{t_b-t_1}.
+\]
+It vanishes for \(l=b\). Otherwise division by the bracket content gives valuation \(r_1-d_{1l}-d_{1b}+d_{bl}\ge e_*\). This proves \eqref{eq:plain}.
+\clearpage
+
+\subsection{Lower bounds with the pair}
+The main coordinate is \(q_{\{\alpha\}\cup A}\), abbreviated \(q_{\alpha A}\). If \(s\ge r\) use that coordinate modulo \(p^u\). In the extra block, deleting an ordinary red saves at least its depth minus \(\Omega\), hence more than \(u\). Deleting a lone special red saves at least \(x-\Omega\) when separated. In the exceptional literal pair it saves \(x-h=u\). This proves the bound in the first line of \eqref{eq:primary}.
+
+When \(s<r\), start with the combination
+\begin{equation}\label{eq:correct}
+                 Q_0=q_{\alpha A}+\frac{p^x}{t}q_A .
+\end{equation}
+This vanishes on products containing the literal pair, by its polynomial \(t-p^xz_\alpha+p^yz_\beta\) before normalization. We shall sometimes need a third term.
+
+\Lead{No shallow labels}
+Use \(Q_0\) modulo \(p^{e_*}\). For \(q_{\alpha A}\), deletion of an ordinary red in the extra block saves at least \(L+9B+E_0-\Omega\). With no ordinary red there, deleting \(\alpha\) in a nonliteral pair saves at least \(x-\Omega\). This suffices since \(e_*\le L+4B-3E_0+\Omega\).
+
+For \(q_A\) both specials are blue. If they are together in a block larger than two, replace an ordinary red by \(\alpha\). The saving is at least \(a_1-u-\Omega\), in addition to the multiplier valuation \(u\). If they are separated, replace ordinary red \(r\) by the special label of its block. With \(\alpha\) there, the saving is at least \(a_r-x-\Omega\), which suffices since \(y-x=2B\). With \(\beta\) there and the other block larger than two, also replace an ordinary red in the other block by \(\alpha\). This again suffices.
+
+It remains to take the pair \(\alpha,q\), both blue, with \(q\in D\). The pair has a unit normalized coefficient on its empty red set. In the remaining block the minimum is at \(\{\beta\}\cup(A\setminus\{r\})\). Subtracting its cost from that of \(A\), then adding \(u\), gives
+\[
+      u+a_r-y+\sum_{\ell<r}(d_{r\ell}-w_\ell)+
+                               \sum_{\ell\in D\setminus\{q\}}(w_\ell-d_{r\ell}).
+\]
+The minimum over \(q\) is the last line of \eqref{eq:primary}. This proves the bound.
+\clearpage
+
+\Lead{Both shallow and deep labels in \(A\)}
+Suppose \(0<s<r\). Use
+\begin{equation}\label{eq:three}
+                    Q_0-\frac{p^{a_1}}{t_1}q_{\alpha,A\setminus\{1\}}
+                                      \pmod{p^{e_*}}.
+\end{equation}
+The added coefficient has valuation \(a_1-w_1>L\). Choose \(q\in D\) as in the upper bound. We have
+\[
+             e_*=a_1-w_1-d_{1q}+w_q
+                           \le a_1-w_1+w_q<L+3B.
+\]
+We check the separate terms whenever the depth gaps suffice, keeping the remaining cases together.
+
+\emph{First term.} In the extra block, delete an ordinary red \(j>1\) if there is one. The lost lengths from \(j\) to the blues do not include the edge \(\{\beta,q\}\) of length \(w_q\). The valuation is therefore at least \(a_j-(\Omega-w_q)>e_*\). Whenever the extra block contains \(\alpha\) but not \(\beta\), deleting its red \(\alpha\) saves at least \(x-\Omega\), regardless of the location of \(1\).
+
+\emph{Second term.} With separated specials, replace the deep red \(r\) by the special label of its block. This gives at least \(u+a_r-y-\Omega>L+3B\) including the multiplier. With the pair together and a red \(j>1\) in that block, replace \(j\) by \(\alpha\). The gain before the small incidences is \(a_j-u\), since the blue-blue edge of length \(h\) disappears. The only small edges that can change are incident to \(j\) or \(\alpha\), excluding \(\{\beta,q\}\). Thus after adding \(u\) the valuation is again at least \(a_j-(\Omega-w_q)>e_*\).
+
+\emph{Third term.} Label 1 is blue. If its block has an ordinary red \(j\), exchange them. Only edges incident to \(j\) or \(1\) can change. This saves at least \(a_j-a_1-(\Omega-w_q)\). Adding \(a_1-w_1\) proves the bound. If \(\alpha\) is red there without \(\beta\), exchange it with \(1\) to get a bound at least \(x-w_1-\Omega>e_*\) including the multiplier.
+
+The literal pair of specials contributes zero by \eqref{eq:correct} and the degree of the added term. In the remaining cases the extra block in the first test has no red other than \(1\), or it has \(\alpha,1\) with \(\beta\) blue. In the second test a nonliteral block with both specials has only \(1\) red. In the third test the block with \(1\) has no red or just a red \(\alpha\) with \(\beta\) blue. These give exactly the following two block sizes.
+\clearpage
+
+\emph{A pair \(1,l\).} Here \(l\in D\) or \(l=\beta\). The term \(q_A\) cannot contribute, by degree. The first and third terms give the pair numerator
+\[
+               -p^{a_1}-\frac{p^{a_1}}{t_1}(t_l-t_1)
+                                  =-p^{a_1}\frac{t_l}{t_1}.
+\]
+The other block has identical assignment in both terms. For \(l\in D\) the resulting valuation is at least \(a_1-w_1+w_l-d_{1l}\ge e_*\). For \(l=\beta\) the corresponding bound is \(a_1+h-2w_1\).
+
+\emph{A block \(\alpha,\beta,1,l\).} Here \(l\in D\). In this column order the first two terms of \eqref{eq:three} give in the block, before normalization and up to a common sign,
+\[
+    p^{x+a_1}\big(t_1(t_l-t)-t_l(t_l-t)\big).
+\]
+The third term adds
+\[
+             \frac{p^{x+a_1}}{t_1}(t_1-t)(t_l-t)(t_l-t_1).
+\]
+Thus the sum has an extra factor \(t/t_1\) relative to the first two combined. Subtracting the content \(x+w_1+w_l+d_{1l}\) gives precisely \(a_1+h-2w_1\), more than sufficient. This completes the proof for the full basic block.
+
+\Lead{A case requiring the third term of this test}
+Take \(m=4,\ p=2,\ s=1\), with ordinary slopes
+\[
+                        1,2,8,16,24,32 .
+\]
+Use \(E_0=\Omega+1=57,\ B=513,\ L=23598,\ g_i=iE_0\) and \(t=2^{4B}\). Then \(a_1=24681\) and \(e_*=24684\). On the normalized product corresponding to the pair \(1,3\) and its complement, the first two terms together have valuation \(24681\). The third raises it to \(24684\). In this example the blue labels with larger indices are all close to the special direction. Their contribution can increase the order above the smallest ordinary depth.
+\clearpage
+
+\section{The secondary orders}\label{sec:secondary}
+\subsection{The two products giving the upper bound}
+Take \eqref{eq:index} and \eqref{eq:canonical}. In the numerator of \eqref{eq:F} both products, including the scalar \(b_Y\) or \(b_X\), have content
+\[
+                   C=c_X+c_Y+x+W(\OOO)
+\]
+by \eqref{eq:both}. At the preferred set only the second contributes. Its \(X\) assignment is preferred. In \(Y^+\) start from the preferred reds \(\{\alpha,j\}\cup P\), then replace \(j\) by \(\beta\). The depth increases by \(y-a_j\) and the special edge contributes \(h\). The change at the other edges is
+\[
+       -w_j+\sum_{\ell>j}(d_{j\ell}-w_\ell)
+                    +\sum_{\ell\in P}(w_\ell-d_{j\ell}).
+\]
+Thus the numerator has content \(C+e(i,P)\), proving
+\[
+                              p^{e(i,P)}G_{X,Y}\in\Pi .
+\]
+
+\subsection{A form with a unit principal coefficient}
+Write \(S=[i-1]\cup P\), \(U=S\cup\{i\}\), \(W=[j-1]\) in this subsection. For ordinary \(T\) put
+\[
+ \Delta(T)=\prod_{\substack{a<b\\a,b\in T}}(t_b-t_a),\qquad
+ F_T(z)=\prod_{\ell\in T}(z-t_\ell),\qquad
+ \sigma(T)=\sum_{\ell\in T}\ell .
+\]
+Use the following sum divided by the coefficient of its term at \(l=i\):
+\begin{equation}\label{eq:wedge}
+ \sum_{l\in U}(-1)^{\operatorname{pos}_U(l)+\sigma(S_l)}
+ F_{[i-1]}(t_l)\,
+    \frac{p^{\rho(S)-\rho(S_l)}}{\Delta([j]\setminus S_l)}
+ q_{\alpha\beta S_l},\qquad S_l=U\setminus\{l\}.
+\end{equation}
+Positions start at zero. This is the removal form of \cite[\S7.2]{XII} with its coefficient at \(S\) now normalized to one. The distinction matters since some denominators may fail to be units. Terms with \(l<i\) vanish. The multiplier valuation at \(l\in P\) after normalization is
+\begin{equation}\label{eq:mu}
+ \mu_l=a_l-a_i+
+   \sum_{a<i}(d_{la}-d_{ia})+
+   \sum_{a\in [j]\setminus U}(d_{ia}-d_{la}).
+\end{equation}
+The two index sets are disjoint. Thus \(\mu_l\ge E_0-\Omega>0\), proving integrality. If \(l\) is deep then \(\mu_l>B\).
+\clearpage
+
+\subsection{Terms with an available blue label}
+Evaluate the normalized form on two basic blocks. If the specials are separated, then both are red at each coordinate used. The missing label \(l\) is blue. When it is shallow, exchange it with the red special in its block. This saves at least \(x-a_l-\Omega>B\). A deep \(l\) has already paid more than \(B\) in \eqref{eq:mu}.
+
+Now take \(Z_{X'}Z_{(Y')^+}\), with \(X',Y'\) ordinary, \(|Y'|=2g'\). The literal pair contributes nothing. A nonzero term requires \(g'\ge2\) and exactly \(z=g'-2\) ordinary reds \(R'\) in \(Y'\). Choose a blue \(b\in Y'\cap[j]\) when possible, preferring one strictly below \(j\). Write \(Z'\) for the other blues of \(Y'\). Switching \(\beta\) to blue and \(b\) to red saves
+\begin{equation}\label{eq:saving}
+       v-a_b-w_b+\sum_{q\in Z'}(d_{bq}-w_q)
+                       +\sum_{q\in R'}(w_q-d_{bq}).
+\end{equation}
+
+\Lead{If \(b<j\)}
+Subtract \eqref{eq:e} from \eqref{eq:saving}. We gain \(a_j-a_b\ge E_0\). Each ordinary edge occurs at most once except possibly \(\{b,j\}\). Its coefficient is nonnegative, since \(j\) is never red and \(b<j\). Each \(w_q\) has coefficient of absolute value at most two. The total possible loss is at most \(\Omega\). Thus the desired bound holds term by term.
+
+\Lead{If \(b=j\)}
+We have \(Z'\subseteq\{j+1,\ldots,2m-2\}\). Counting blues gives \(g'+1\le 2m-2-j\), so \(|R'|\le k-i\) and \(|X'|\ge2i\). In the principal term the missing \(i\) belongs to \(X'\). If no red of \(X'\) exceeds \(i\), its at least \(i-1\) reds must be exactly \([i-1]\). Equality in the counts forces \(Y'=Y\). The saving is exactly \eqref{eq:e}.
+
+Otherwise exchange such a later red with \(i\) inside \(X'\). The extra gain before incident lengths is at least \(E_0\). Possible losses use only edges internal to \(X'\), disjoint from those at \(j\) in the difference of \eqref{eq:saving} and \eqref{eq:e}. This bounds the combined loss by \(\Omega\) again.
+
+For a correction term add \eqref{eq:mu} instead. The only shared edges are \(\{i,j\},\{l,j\}\). The contribution \(+d_{ij}\) covers a possible \(-d_{ij}\). The term \(-d_{lj}\) cancels \(+d_{lj}\), since \(l\in P\) is absent from \(R'\). The loss is again at most \(\Omega\), covered by \(a_l-a_i\).
+\clearpage
+
+\subsection{Exact cancellation when no such blue exists}
+If \(|Y'\cap[j]|>z\), the previous argument handles all terms. With fewer than \(z\) labels there can be no term since every ordinary red lies in \(W=[j-1]\). The same holds when \(|Y'\cap[j]|=z\) but \(j\in Y'\). It remains to treat
+\[
+        C_0=Y'\cap[j]\subset W,\qquad |C_0|=z .
+\]
+The \(Y'\) assignment is then fixed, with precisely \(C_0\) red. Put \(E'=X'\setminus[j]\). We have
+\[
+             |X'|=2(k-z),\qquad |E'|=k-i-1-z.
+\]
+
+Here one must take the sum before estimating the valuation. We recall the cancellation of \cite[\S7.3]{XII} over \(\Q_p\) to make clear why its use survives the nonunit denominators. On the ordered vector space with basis \(\mathbf e_l\) for \(l\in W\), let \(w\) have exterior coordinates indexed by \((k-1)\)-subsets \(T\subset W\),
+\[
+ w_T=(-1)^{\sigma(T)}
+   \frac{p^{\rho(S)-\rho(T)}}{\Delta([j]\setminus T)}
+     q_{\alpha\beta T}\big(Z_{X'} Z_{(Y')^+}\big).
+\]
+Then \(w\) is proportional to
+\begin{equation}\label{eq:span}
+ \mathbf e_{C_0}\wedge
+         \bigwedge_{d=0}^{k-z-2}
+                       (t_l^d/F_{E'}(t_l))_{l\in W},
+\end{equation}
+where \(\mathbf e_{C_0}\) is the increasing exterior product. In fact the nonzero terms require \(T=C_0\sqcup R_0\). The \(X'\) reds give \(\Delta(R_0)\). The blue Vandermonde on \(X'\) contributes \(\Delta([j]\setminus T)\), the constant \(\Delta(E')\) and all differences from \([j]\setminus T\) to \(E'\). After cancellation the variable part of the latter product is proportional to \(\prod_{l\in R_0}F_{E'}(t_l)^{-1}\). The powers of \(p\) from depths are constant after multiplication. For \(l\in R_0\), its position within \(X'\) differs from its ordinary position by the number of elements of \(C_0\) preceding it. The sign in \(w_T\) thus gives precisely the shuffle sign, up to an overall sign. Expanding the Vandermonde minors proves \eqref{eq:span}.
+
+The polynomial \(F_{[i-1]}F_{E'}\) has degree \(k-z-2\). Hence the vector \((F_{[i-1]}(t_l))_{l\in W}\) lies in the span of the displayed columns. Wedging it with \(w\) gives zero. At \(U\) this is exactly \eqref{eq:wedge} before scalar normalization. This proves the remaining lower bound and completes Theorem~\ref{th:smith}.
+\clearpage
+
+\section{Tests that separate the formulas}
+\subsection{Single coefficients and repeated orders}
+\Lead{A secondary coordinate requiring cancellation}
+Take \(M=m=7,\ p=2,\ s=2,\ c=1\) in \eqref{eq:constants}--\eqref{eq:original}. Write \(q'_{abc}=q_{\alpha\beta\{a,b,c\}}\). With \(i=1,\ j=6,\ P=\{2,3,5\}\) the predicted exponent is 599. Formula \eqref{eq:wedge}, normalized, is
+\[
+ q'_{235}+\tfrac{15}{8}\,2^{67}q'_{135}
+              +5\cdot 2^{7169}q'_{125}-15\cdot 2^{7303}q'_{123}.
+\]
+Set \(Y'=\{3,5,7,8,9,10,11,12\}\), \(X'=\OOO\setminus Y'\). On \(Z_{X'}Z_{(Y')^+}\) the raw \(q'_{235}\) has valuation 594. The first two terms together vanish exactly. The other two give zero separately. In particular the raw test does not descend modulo \(2^{599}\). This is an example of the cancellation just proved.
+
+\Lead{The smallest depth}
+In the original family with \(M=m=4,\ p=2,\ s=1,\ c=1\), the common shift is \(7038\). The first ordinary depth is \(7361\). The common path of labels 1 and 5 has length two. Equation \eqref{eq:primary} gives \(7359\) and \eqref{eq:e} gives \(100\). The direct calculation from integral matching tensors finds twelve units and these two positive exponents. Together with the example after \eqref{eq:three}, this tests both signs of the difference \(e_*-a_1\).
+
+\Lead{All cuts on twelve factors}
+For \(p=2,\ M=m=6,\ c=1\) the full lists of positive exponents are
+\[
+\begin{array}{c|r|l}
+ s&e_*&\text{other exponents in increasing order}\\\hline
+ 0&42347&\text{none}\\
+ 1&41592&374,375,377\\
+ 2&41592&327,327,328,374,375,377\\
+ 3&41592&279,327,327,328,374,375,377\\
+ 4&40326&279,327,327,328,374,375,377\\
+ 5&40326&279,327,327,328\\
+ 6&40326&279\\
+ 7,8,9,10&40326&\text{none}
+\end{array}
+\]
+At \(s=3,4\) the counts and all secondary orders coincide. The cardinalities of the groups differ by a factor \(2^{1266}\).
+\clearpage
+
+\subsection{Checking a large exponent by dividing one column}
+We describe how the test in \texttt{matrices.py} avoids \(40{,}326\) successive divisions for the fifth row of the table. It does not insert a proposed order in the Smith reduction.
+
+\Lead{Integral bases}
+Build products and primitive determinants on each even subset. The program checks that every tensor used has just one unit coefficient modulo \(p\) and that the distinct positions reach the Catalan count. Choose one tensor at each such position. On the full list, projection onto those positions is an integral isomorphism. In these coordinates take the matrix \(U\) of all lower products on complementary subsets, one row for each pair of basis vectors. It has \(d=\Cl_m\) columns. In particular the column for the preferred coefficient of \(Z_I\) is included.
+
+\Lead{Selecting the divisible column}
+In that column all entries are divisible by \(p^L\). If the product uses two basic blocks, delete a red in the extra block. An ordinary red costs at least \(L+2B-\Omega\) and a lone special costs at least \(x-\Omega\), except in the literal pair where it costs at least \(L\). With more blocks or a join, the valuation is greater than \(L+11B\) by \eqref{eq:shift}. Denote by \(U'\) the result of dividing just that column by \(p^L\).
+
+Fix a precision \(P_1<L\). Suppose the reductions of \(U,U'\) modulo \(p^{P_1}\) exhibit \(d-1,d\) pivots respectively, with lists of valuations \(A_0,A_1\). All recorded pivots have valuation strictly below \(P_1\). Every full minor of \(U\) is \(p^L\) times the corresponding minor of \(U'\). Hence the missing valuation is
+\begin{equation}\label{eq:compress}
+                      L+\sum_{b\in A_1}b-\sum_{a\in A_0}a .
+\end{equation}
+This uses sums of valuations. It does not assume that the individual pivots of the divided matrix are unchanged.
+
+The test uses \(P_1=4B\) in the paired case and \(11B\) in the unpaired case. It computes the divided column from the depth factors and exact valuations of the Vandermondes, keeping the required unit parts. The other columns use the determinant routine in \cite{Add}, with extra precision and a check of the loss in each subtraction. At every stage of row reduction, after projecting away unit pivots, one can divide all remaining rows by the common power visible in the residual matrix and lower the available precision by the same amount. The calculation checks both pivot counts.
+\clearpage
+
+\subsection{Checks using different input bases}
+\Lead{Matching tensors}
+The other calculation in \texttt{matching.py} starts from all noncrossing matchings on each proper even subset. In the direct integer test the entire computation is over the integers localized at \(p\). There is no division of a designated column. It covers the two eight-label cuts 1 and 2 at 2, and the six-label cut 0.
+
+For larger inputs the program works with rational matching tensors before inserting depth powers. It performs fraction-free elimination, giving priority to coefficients of lowest degree, and calculates each pivot valuation on the actual lattices. It verifies that the chosen rows have a triangular unit minor on every proper even subset. It retains all ambient coordinates in the product reduction and evaluates the designated column from the integer representatives before truncating it.
+
+To see why \eqref{eq:compress} still works in ambient coordinates, the designated coefficient is primitive on the saturated invariant lattice. Indeed a normalized basic determinant has a unit there, checked directly by \eqref{eq:cost}. Complete this coordinate to a unit minor by choosing \(d-1\) other coordinates on a basis of the invariant lattice. Every full minor of the lower products in ambient coordinates factors through their matrix in that basis. Thus at least one minor of minimum valuation uses the designated column. Dividing that column decreases the minimum by exactly \(L\).
+
+\Lead{The whole ring}
+For the product in \S\ref{sec:example}, the two primes together give \(3{,}962\) local supports of sizes four to twelve. The determinant calculation reduces \(752{,}334\) rows of complementary products. To give additional data beyond the generator counts, the sums of elementary valuations at each prime are
+\[
+\begin{array}{c|rrrrr}
+ p\ \backslash\ m&2&3&4&5&6\\\hline
+ 2&21045601&38638469&20632087&2789202&43700\\
+ 3&9747768&17956181&9591170&1295056&20577 .
+\end{array}
+\]
+These are the exponents in the orders of the finite groups \(\IX^m\). The file \texttt{profiles.json} lists all individual positive valuations by support and also the invariant factors obtained by aligning the two sorted lists at the right. For the unrestricted count the alignment is repeated after combining all the finite degrees. The free rank is kept separate.
+\clearpage
+
+\subsection{Testing a list without Smith reduction}\label{sec:certificate}
+The test in \texttt{residues.py} takes the proposed list as input. It checks both inclusions of lattices by exact integer divisibility and a final rank calculation over \(\F_p\). This avoids the large-column calculation of \eqref{eq:compress} entirely.
+
+\Lead{Coordinates}
+For each basic determinant and each required joined numerator on each nonempty even subset, evaluate every coefficient before normalization. Store the integer with its known red depth power factored out and find the minimum directly. Check that the minimum occurs exactly once. A disjoint product therefore has one unit position, the union of its factors' positions. On each subset choose a product for each distinct position obtained, including the required single blocks. Check that the dimension is the Catalan number.
+
+On the support under test, take the \(D\) proposed linear forms and the remaining \(d-D\) coordinate projections at the other unit positions, \(d=\Cl_m\). For the forms one checks directly that their reductions are distinct single unit coordinates at the \(D\) proposed generators. The resulting map identifies \(H_R(I)\) with \(R^d\), by the unit minor. In these coordinates the proposed lower lattice is
+\[
+               L_0=R^{d-D}\oplus\bigoplus_{j=1}^D p^{e_j}R .
+\]
+
+\Lead{Two directions}
+Evaluate all complementary products of the chosen proper bases. The program clears denominators and sums the signed integers before comparing valuations. It verifies \(\Pi\subseteq L_0\). To check equality, reduce the rows in the basis of \(L_0\) modulo \(p\), extracting one residue after the indicated divisibility check. Each row has precisely one nonzero entry among the first \(d-D\) positions. Normalize it to one. For each such position retain one row and subtract it from the other rows with this position.
+
+Every one of the \(d-D\) positions must occur, and the differences must have rank \(D\) on the last \(D\) columns. These tests give a unit minor in \(L_0\), proving equality. In particular the test does not depend on a numerical upper bound for the largest exponent. It still uses the determinant descriptions, the rational dimension and the formulas for the candidate linear forms.
+
+\clearpage
+\subsection{Reproducible finite checks}
+The two full lists at \(p=2,\ s=3,4\) each have \(124\) other positions and \(D=8\), with \(28{,}182\) products per list. At \(s=4\), \texttt{stress.py} increases the eight proposed exponents separately by one. Each change violates divisibility. Decreasing each separately by one instead leaves rank seven in the final step. This distinguishes the two possible errors even for repeated exponents. The test also compares the pivot routine with integral reduction on \(1{,}024\) small matrices.
+
+For the product of \S\ref{sec:example}, the same test covers \(1{,}893{,}740\) divisibility conditions on all \(3{,}962\) local supports. The sum of the residual ranks is \(4{,}573\). The independent expansion of the pullback minors in \S\ref{sec:generators} checks \(208{,}288\) single exchanges on these \(4{,}573\) active maps. The two local congruences of \eqref{eq:globalU} are checked on every entry of all \(2{,}302\) matrices. Separate tests reject a missing balancing step, a wrong determinant valuation and a wrong proposed order.
+
+In the fourteen-label example of \S9.1 with the cancellation at exponent \(599\), there are \(306{,}306\) products. The calculation gives \(418\) other positions and residual rank eleven, with positive exponents
+\[
+           530,\ 532,\ 533,\ 533,\ 534,\ 536,\ 599,\ 600,\ 600,\ 601,\ 78454 .
+\]
+
+
+The matching calculation at \(m=6,\ p=2,\ s=4,\ c=1\) uses \(611\) binary digits after the specified column division. It verifies \(2{,}046\) proper bases, forms \(28{,}182\) products and recovers the row \(s=4\) of the table, including the exponent \(40{,}326\). This check shares the final pivot routine with the determinant calculation. The direct integer tests use a different Smith routine.
+
+The program \texttt{functionals.py} evaluates the signed forms by taking the common target depth out of each sum and clearing the rational denominators. It compares the order bounds with the unsimplified interpolation valuations. The first run tests 464 lists and \(317{,}989\) sums with at least one nonzero term. It includes 39 instances in which dropping the third term of \eqref{eq:three} fails. Four additional lists with fourteen or sixteen labels test \(751{,}915\) such sums. The program \texttt{regression.py} retains the specific failures described above.
+
+The counting program checks the inequalities of \S\ref{sec:growth} for \(30\le z\le120\). For \(8z=240\) the absolute difference at the top alone is
+\[
+                 1+\binom{117}{31}
+                 =19{,}927{,}853{,}166{,}859{,}757{,}718{,}256{,}882{,}225 .
+\]
+These tests do not verify the unbounded argument. In particular the integral comparison with cycles, the imported combinatorial basis argument, and the simultaneous realization in different supports require mathematical review.
+
+\clearpage
+\subsection{Scope and review}
+The arithmetic file \texttt{Counts.lean} checks twenty statements using Lean 4.20.0. It derives the two rank rows by Pascal recursion, the minimum counts from those rows and the two-row gap identity. It also verifies some integer estimates, including \(\binom nk\ge3^k\) for \(n\ge3k\). The relationship of the rows with Hodge classes is a mathematical input to these checks.
+
+For a short review of the finite result, run \texttt{residues.py --ring} and \texttt{images.py} before the longer matching tests. For the family argument, the key distinctions are the use of every component in \S2.4, the basis count in \S6.2, the third term in \eqref{eq:three} and cancellation in \eqref{eq:wedge}. The last two can be tested on the examples of \S\S7.4 and 9.1.
+
+The quotients here measure generation by lower products. The obstruction to representing integral Hodge classes by algebraic cycles, studied for example by Li~\cite{Li}, is a different quotient. It vanishes on our examples by Theorem~\ref{th:ring}, while \(\IX^m\) can still be large.
+
+\Lead{Provenance}
+OpenAI Codex (GPT-6) developed the draft and its checks from a research prompt. No human scholarly author, independent peer review, journal submission or priority is claimed. These results on generators for special products do not resolve the general Hodge conjecture.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\raggedright\setlength{\itemsep}{4pt}
+\bibitem{DP} C. De Concini and C. Procesi, \emph{A characteristic free approach to invariant theory}, Adv. Math. 21 (1976), 330--354. \href{https://doi.org/10.1016/S0001-8708(76)80003-5}{DOI 10.1016/S0001-8708(76)80003-5}.
+\bibitem{Imai} H. Imai, \emph{On the Hodge groups of some abelian varieties}, Kodai Math. Sem. Rep. 27 (1976), 367--372. \href{https://doi.org/10.2996/kmj/1138847263}{DOI 10.2996/kmj/1138847263}.
+\bibitem{Li} Y. Li, \emph{First Failures of the Integral Hodge Conjecture on Products of Simple Abelian Varieties}, preprint, 22 December 2026. \href{https://hexagonmath.org/2612.05852v1}{Hexagon 2612.05852v1}.
+\bibitem{Liu} Z. Liu, \emph{Integral Hodge lattices of powers of elliptic curves. Unimodular matching bases}, research draft, \href{https://zenodo.org/records/21778251}{Zenodo 21778251}.
+\bibitem{Rudd} T. Rudd, \emph{The integral Hodge conjecture in codimension at most four for products of elliptic curves}, preprint, December 2026. \href{https://github.com/tavisrudd/elliptic-integral-hodge/blob/d0f03d65586e65c07f0572a86d873f6ed57561ff/sections/11-open-problems.tex}{Open problems in the version consulted}. \href{https://doi.org/10.5281/zenodo.24770027}{DOI 10.5281/zenodo.24770027}.
+\bibitem{XI} Weijia Open Studio, \emph{A distance formula for indecomposable integral Hodge classes on products of elliptic curves}, \NoXI, AI-generated research draft (2026).
+\bibitem{XII} Weijia Open Studio, \emph{Exponential growth of integral Hodge ring generators on products of elliptic curves}, \NoXII, AI-generated research draft (2026).
+\bibitem{Add} Weijia Open Studio, \emph{Exact orders of integral Hodge ring generators at every prime}, \Addendum\ to Note XII, AI-generated research draft (2026).
+\end{thebibliography}\endgroup
+\end{document}
