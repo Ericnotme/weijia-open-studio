@@ -1,0 +1,88 @@
+
+>> crossing.py
+Fixed entries and (zero-based ordinary set, threshold, initial exponent)
+([0, 1, 2, 3, 3, 4, 4, 5, 5], [((), 2, 5), ((0,), 2, 6), ((1,), 3, 6), ((2,), 3, 7), ((0, 1), 4, 6)])
+h  sum  pivots for divisor products                       positive pivots for lower products
+0   57  [0, 1, 2, 3, 3, 4, 4, 5, 5, 5, 6, 6, 6, 7]     [1]
+1   57  [0, 1, 2, 3, 3, 4, 4, 5, 5, 5, 6, 6, 6, 7]     [1]
+2   57  [0, 1, 2, 3, 3, 4, 4, 5, 5, 5, 6, 6, 6, 7]     [1]
+3   55  [0, 1, 2, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6, 7]     [1]
+4   51  [0, 1, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6]     [1]
+5   46  [0, 1, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 5]     [1]
+6   41  [0, 1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 5, 5]     [1]
+7   36  [0, 0, 1, 1, 2, 2, 3, 3, 3, 3, 4, 4, 5, 5]     []
+At 4 -> 5 the index drops by 16807
+
+>> layers.py
+h 0 ranks [1, 2, 3, 5, 7, 10, 13, 14] [13, 14] index valuations 57 1
+h 1 ranks [1, 2, 3, 5, 7, 10, 13, 14] [13, 14] index valuations 57 1
+h 2 ranks [1, 2, 3, 5, 7, 10, 13, 14] [13, 14] index valuations 57 1
+h 3 ranks [1, 2, 3, 5, 8, 11, 13, 14] [13, 14] index valuations 55 1
+h 4 ranks [1, 2, 3, 6, 9, 12, 14] [13, 14] index valuations 51 1
+h 5 ranks [1, 2, 4, 7, 10, 14] [13, 14] index valuations 46 1
+h 6 ranks [1, 3, 5, 8, 12, 14] [13, 14] index valuations 41 1
+h 7 ranks [2, 4, 6, 10, 12, 14] [14] index valuations 36 0
+p = 2, tied example, ranks [1, 2, 3, 5, 7, 10, 11, 14] index valuation 59
+
+>> polynomial.py
+Orbit sizes [30, 60, 60, 120, 20, 60, 60, 30, 60, 15]
+Case 1 monomials 0
+Case 2 monomials 372
+Case 3 monomials 442
+Case 4 monomials 442
+Case 5 monomials 228
+Case 6 monomials 794
+Case 7 monomials 0
+Case 8 monomials 0
+Case 9 monomials 0
+Case 10 monomials 144
+
+>> minors.py
+Rejected discount A trial 19 correct 18 list [0, 3, 6, 9, 9, 12, 12, 14, 15, 16, 17, 18, 19, 21]
+Rejected discount B trial 16 correct 19 list [0, 1, 6, 7, 10, 11, 12, 13, 15, 16, 17, 18, 19, 22]
+Affine chart minors 1545
+Star identity slots 4 permuted orders 12
+Star identity slots 6 permuted orders 12
+Star identity slots 8 permuted orders 12
+Star identity slots 10 permuted orders 12
+Star identity slots 12 permuted orders 2
+
+>> orders.py --extended
+m = 2 orders 12 walls 12 moves 5 new 5
+m = 3 orders 80 walls 160 moves 103 new 31
+m = 4 orders 448 walls 1344 moves 2000 new 236
+m = 5 orders 2304 walls 9216 moves 37737 new 2268
+m = 6 orders 11264 walls 56320 moves 693528 new 26344
+Collisions: lower-same=169500 lower-split=496762 upper-same=12610 upper-split=25617
+
+>> stress.py --extended
+p = 2, pins (0, 2, 5) tied-product case needed: {'pure': 60, 'different': 61, 'single': 59}
+p = 2, pins (0, 4, 5) tied-product case needed: {'pure': 60, 'different': 61, 'single': 59}
+All 40320 star orders, best bound 16 true index valuation 15
+Single path, slots 4 lists 120
+Single path, slots 6 lists 250
+Single path, slots 8 lists 420
+Single path, slots 10 lists 110
+Single path, slots 12 lists 12
+Single path, slots 14 lists 2
+Arbitrary eight-slot lists 900 extra pin tests 160
+Minimum attained by ('different',) in 11 tests
+Minimum attained by ('different', 'pure') in 110 tests
+Minimum attained by ('different', 'pure', 'single') in 16 tests
+Minimum attained by ('different', 'single') in 2 tests
+Minimum attained by ('pure',) in 742 tests
+Minimum attained by ('pure', 'single') in 17 tests
+Minimum attained by ('single',) in 2 tests
+
+>> repartition.py
+Two restricted-union predictions 2,2 corrected to 1,1
+Ordinary labels 2 partition and cut choices 6 distinct words with cuts 6
+Ordinary labels 4 partition and cut choices 60 distinct words with cuts 30
+Ordinary labels 6 partition and cut choices 868 distinct words with cuts 140
+Ordinary labels 8 partition and cut choices 17055 distinct words with cuts 630
+Ordinary labels 10 partition and cut choices 432696 distinct words with cuts 2772
+
+>> relabel.py
+Realizations 24 across six primes, rooted trees 192 maximizing triples 384 rerooted tensor reductions 48
+
+All checks passed.

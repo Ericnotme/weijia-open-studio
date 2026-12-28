@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>再走一格，少了多少？ · 霍奇研究第十三篇</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#080f18;--paper:#fff6e9;--dim:#a8bdc6;--line:#30454f;--aqua:#83e5f4;--gold:#ffcf8e;--song:"Songti SC","Noto Serif CJK SC","STSong",serif;--num:Georgia,"Times New Roman",serif}
+body{margin:0;min-height:100vh;color:var(--paper);font-family:"PingFang SC","Microsoft Yahei",system-ui,sans-serif;background:radial-gradient(ellipse 74% 515px at 22% 240px,#10333e91,transparent),radial-gradient(ellipse 48% 420px at 80% 410px,#8c52371f,transparent),var(--ink);-webkit-font-smoothing:antialiased}
+main{max-width:1156px;margin:auto;padding:0 40px 38px}
+header,footer,.row,.readout,.footline,.pair,.controls,.caption,.oneline{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{padding:24px 0 19px;border-bottom:1px solid var(--line);color:#c8dae0;font-size:11px;letter-spacing:2.7px}
+.brand{display:flex;align-items:center;gap:14px}.brand svg{width:38px;height:31px}
+small,.eyebrow,.sub{color:var(--dim);font-size:13px;font-weight:400;letter-spacing:.06em}
+.eyebrow{letter-spacing:.18em;font-size:11px}
+.hero{padding:37px 0 26px;align-items:flex-end}h1,h2,p{margin:0}
+h1,h2,.question{font-family:var(--song);font-weight:500;letter-spacing:.035em}
+h1{font-size:clamp(2rem,4vw,3.35rem);line-height:1.25}h2{font-size:1.55rem}
+.hero p{margin-top:12px;font-size:15px;line-height:1.7;color:#bcd1d9;max-width:44em}
+i,em,.math,.power{font-family:var(--num),var(--song);font-style:normal;font-variant-numeric:tabular-nums}
+em{font-style:italic}i,.warm{color:var(--gold)}.cool{color:var(--aqua)}
+.num{font-feature-settings:"tnum";font-variant-numeric:tabular-nums}
+a{color:#abe8f1;text-underline-offset:4px}
+a:hover{color:#fff}
+button{background:none;color:inherit;font:inherit;cursor:pointer;border:0;padding:0;touch-action:manipulation}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+button:disabled{opacity:.35;cursor:default}
+.tag{font-family:var(--num);font-size:15px;letter-spacing:2px;color:var(--gold);padding-bottom:5px;white-space:nowrap}
+.stage{display:grid;grid-template-columns:40% 60%;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(115deg,#8fe7ef03,#070b1344)}
+.sky,.spectrum{position:relative;min-width:0}
+.sky{border-right:1px solid var(--line);padding:19px 26px 14px 0;display:flex;flex-direction:column}
+.caption{font-size:14px;line-height:1.5;color:#d5e6eb;letter-spacing:.05em}
+.caption .eyebrow{letter-spacing:.1em}.caption b{color:var(--gold);font-size:18px;font-weight:500}
+#tree{width:100%;max-height:324px;margin:auto;display:block;overflow:visible}
+.sky p{font-size:12px;color:var(--dim);line-height:1.7;margin-top:auto}
+.spectrum{padding:19px 0 14px 34px}
+.readout{align-items:center;padding-top:8px;gap:5px;min-height:86px}
+.power{display:inline-block;line-height:1.2;font-size:66px;color:var(--paper);white-space:nowrap}
+.power sup{font-size:.49em;vertical-align:baseline;position:relative;top:-.9em;padding-left:3px;color:var(--gold)}
+.sum{color:var(--dim);font-size:14px;text-align:right;line-height:1.75}
+#delta{font-size:25px;color:var(--paper);letter-spacing:1px;font-family:var(--num)}
+#stacks{height:220px;display:grid;grid-template-columns:repeat(14,minmax(0,1fr));position:relative;padding:18px 0 12px;margin:5px 0 0;align-items:end;background:repeating-linear-gradient(0deg,transparent,transparent 22px,#9dd6e712 22px,#9dd6e712 23px) left bottom 12px/100% 161px no-repeat}
+.bar{height:176px;position:relative;display:block;--tone:var(--aqua);--glow:#a1f2ff44}
+.bar.hot{--tone:var(--gold);--glow:#ffac5755}.bar:hover{background:linear-gradient(0deg,#ddeeff0d,transparent)}
+.bar .val{font:500 20px var(--num);color:var(--tone);bottom:calc(14px + 23px * var(--v));position:absolute;width:100%;left:0;text-align:center;transition:bottom .47s cubic-bezier(.22,.65,.41,1)}
+.bar .disc{position:absolute;left:13%;width:74%;border-radius:50%;border:1px solid var(--tone);height:10px;bottom:calc(23px * var(--j));box-shadow:0 0 12px var(--glow),inset 0 0 7px var(--glow);background:#0d1921;transition:opacity .46s,transform .46s}
+.bar .disc::before{content:"";height:19px;position:absolute;left:-1px;right:-1px;top:50%;border-left:1px solid var(--glow);border-right:1px solid var(--glow);background:linear-gradient(90deg,var(--glow),transparent 35%,transparent 65%,var(--glow));opacity:.65}
+.bar .disc.zero{border-color:#7195a4;box-shadow:0 0 4px var(--glow);height:8px}
+.bar .zero::before{display:none}.disc.off{opacity:0;transform:translateY(-9px) scale(.8)}
+.bar[aria-pressed="true"]::after{content:"";position:absolute;bottom:-11px;width:5px;height:5px;background:var(--tone);border-radius:50%;left:calc(50% - 2.5px)}
+.groups{display:grid;grid-template-columns:9fr 5fr;margin-top:7px;text-align:center;font-size:13px;gap:6px}
+.groups span{padding:8px 0 0;border-top:1px solid #76d8f258}.groups span+span{border-color:#ffc98266}
+#aside{font-size:13px;color:var(--dim);line-height:1.7;margin:16px 0 0;min-height:1.8em}
+.controls{padding:23px 0 26px;align-items:center}
+.stepbox{flex:1;display:flex;align-items:center;gap:16px}
+.slide{flex:1;position:relative;max-width:720px;min-width:0}
+input[type=range]{margin:0;width:100%;display:block;accent-color:var(--gold);cursor:pointer;height:28px}
+#ticks{display:flex;justify-content:space-between;padding:0;line-height:1}
+#ticks button{font:18px var(--num);color:var(--dim);width:16px;padding-top:4px}
+#ticks button[aria-pressed=true]{color:var(--gold);font-weight:700}
+.step{width:41px;height:41px;font-size:26px;border:1px solid #4c636c;border-radius:50%;font-weight:300}
+.step:hover:enabled{border-color:var(--gold);color:var(--gold)}
+.transport{display:flex;gap:14px;align-items:center}
+.cta{background:var(--gold);color:var(--ink);font-size:15px;font-weight:600;letter-spacing:.04em;padding:14px 24px;border-radius:3px;min-width:150px}
+.cta:hover{background:#ffe2af}
+#play{border-bottom:1px solid #56727e;color:#d5e7ed;padding:7px 0;font-size:14px;min-width:72px}
+.comment{border-left:2px solid var(--gold);background:linear-gradient(90deg,#fea65f10,transparent);padding:16px 21px}
+.comment p{font-size:15px;color:#c8d9e1;line-height:1.8}.comment .question{font-size:22px;color:var(--paper);line-height:1.45;margin-bottom:5px}
+.detail{margin:42px auto 24px}.detail .eyebrow,.theory .eyebrow{margin-bottom:9px}
+.scroll{margin-top:19px}
+table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:center}
+th,td{font-size:18px;font-family:var(--num);font-weight:400;border-top:1px solid var(--line);padding:13px 3px}
+th:first-child{font-size:14px;text-align:left;width:22%;font-family:inherit;font-weight:400;color:#cbdee6}
+thead th{padding:0}
+th button{width:100%;font:inherit;padding:13px 0;color:var(--dim)}
+th button:hover{color:#fff}tr:last-child td,tr:last-child th{border-bottom:1px solid var(--line)}
+td.sel,th.sel{background:#faad580e;color:var(--gold)}th.sel button{color:var(--gold);box-shadow:inset 0 2px var(--gold)}
+td sup{font-size:.75em}
+.detail p,.theory p,.explain{font-size:15px;line-height:1.9;color:#adc1cc;max-width:62em;margin-top:17px}
+.theory{margin:38px 0}
+details{border-top:1px solid var(--line);padding:19px 0}details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-family:var(--song);font-size:21px;letter-spacing:.03em;list-style:none;position:relative;padding-right:32px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"＋";position:absolute;right:4px;top:0;color:var(--gold)}details[open] summary:after{content:"−"}
+#trace{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:20px 0 8px}
+#trace button{border:1px solid var(--line);border-radius:3px;font-size:13px;text-align:left;padding:11px;color:var(--dim);line-height:1.7}
+#trace button b{display:block;font:22px var(--num);color:var(--gold);margin-bottom:5px}
+#trace button[aria-pressed=true]{border-color:var(--gold);background:#ffcb780b}
+#calc{font:21px/1.6 var(--num);color:var(--paper);overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);font-size:12px;line-height:1.9;color:var(--dim);padding:22px 0 0;flex-wrap:wrap}
+footer a{margin-left:14px;white-space:nowrap}
+@media(max-width:820px){main{padding:0 24px 24px}.tag{display:none}.spectrum{padding-left:21px}.sky{padding-right:18px}.controls{gap:30px}.cta{min-width:0;padding:13px}.sum{font-size:12px}#trace{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:720px){
+main{padding:0 18px 26px}header{letter-spacing:1.8px;font-size:10px;padding:14px 0;gap:8px}.brand{gap:8px}.brand svg{width:28px;height:25px}header .eyebrow{font-size:10px}.hero{padding:21px 0 16px}h1{font-size:clamp(26px,7.6vw,36px)}.hero p{font-size:13px;margin-top:6px}.stage{display:block}
+.sky{border-right:none;border-bottom:1px solid var(--line);padding:12px 0 5px}#tree{height:174px}.sky p{display:none}.caption{font-size:13px;line-height:1.25}.caption .eyebrow{font-size:10px}.spectrum{padding:13px 0 12px}.power{font-size:50px}.readout{min-height:55px;padding-top:3px}
+#delta{font-size:19px}#stacks{height:153px;margin:0;padding:4px 0 6px;background-size:100% 112px;background-position:left bottom 6px;background-image:repeating-linear-gradient(0deg,transparent,transparent 15px,#9dd6e712 15px,#9dd6e712 16px)}
+.bar{height:136px}.bar .disc{height:7px;bottom:calc(16px * var(--j));left:9%;width:82%}.bar .disc::before{height:14px}.bar .disc.zero{height:6px}.bar .val{font-size:16px;bottom:calc(10px + 16px * var(--v))}
+.bar[aria-pressed="true"]::after{bottom:-8px}.groups{font-size:12px;margin-top:6px}#aside{margin-top:9px;font-size:12px;min-height:0}
+.controls{flex-direction:column;gap:12px;padding:13px 0 17px}.stepbox,.transport{width:100%}.stepbox{gap:11px}.transport{justify-content:space-between;gap:22px}.cta{min-width:49%;font-size:14px}.step{width:36px;height:36px}.comment{padding:13px 14px}.comment .question{font-size:19px}
+#trace{grid-template-columns:repeat(2,1fr)}.detail{margin-top:31px}h2{font-size:22px}.comment p,.detail p,.theory p{font-size:14px}
+th,td{font-size:16px;padding:12px 0}th:first-child{width:25%;font-size:12px}
+thead th{padding:0}summary{font-size:18px}#calc{font-size:18px}.theory{margin:30px 0}footer{gap:8px}footer a{margin-left:0;margin-right:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><svg viewBox="0 0 46 36" aria-hidden="true"><g fill="none" stroke="#ffda9f" stroke-width="1.45"><path d="M4 6 L23 17 L41 6 M23 17 V31 M14 30 L23 24 L32 30"/><circle cx="4" cy="6" r="3"/><circle cx="41" cy="6" r="3"/><circle cx="23" cy="31" r="2.5"/></g></svg>WEIJIA OPEN STUDIO</div><span class="eyebrow">霍奇研究 · XIII</span></header>
+<div class="row hero"><div><h1>再走一格，少了多少？</h1>
+<p>八条椭圆曲线，八条从树根出发的路径。拖动滑块，让金色与青色两条路径多共用一段。</p></div><span class="tag">p = 7　 /　 m = 4</span></div>
+<noscript>互动图需要 JavaScript。第四格到第五格时，五项各减 1，除子乘积的指数从 7 的 51 次方降到 7 的 46 次方。其余九项不变。</noscript>
+<section class="stage" aria-label="两条路径与十四个指数">
+<div class="sky">
+<div class="caption"><span>共用长度 <em>h</em></span><span><b id="level">4</b> <small> / 7 格</small></span></div>
+<svg xmlns="http://www.w3.org/2000/svg" id="tree" viewBox="0 0 406 322" role="img" aria-label="两条路径共走四格">
+<defs>
+<radialGradient id="halo"><stop stop-color="#aaf8ff" stop-opacity=".13"/><stop offset="1" stop-color="#aaf8ff" stop-opacity="0"/></radialGradient>
+<linearGradient id="fusion" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#ffbf64"/><stop offset=".47" stop-color="#fffbf1"/><stop offset="1" stop-color="#6adaed"/></linearGradient>
+<filter id="bloom" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3.2"/></filter>
+</defs>
+<g fill="none" stroke="#6d9baa" stroke-width=".65" opacity=".26"><circle cx="203" cy="159" r="142"/><circle cx="203" cy="159" r="137" stroke-dasharray="1 7"/><path d="M203 11 V35 M203 287 V311 M49 159 H77 M329 159 H357"/></g>
+<circle cx="203" cy="150" r="145" fill="url(#halo)"/>
+<g id="branches"></g><g id="highlight"></g></svg>
+<p>小圆点之间算一格。金色的 α 长 7 格，青色的 β 长 8 格，另六条路径各走各的。图中只记录分叉与格数。</p>
+</div>
+<div class="spectrum">
+<div class="caption"><span>除子乘积的指数 <span class="math">[H : D]</span></span><span class="eyebrow">SMITH · 14 项</span></div>
+<div class="readout">
+<span class="power">7<sup id="total">51</sup></span>
+<div class="sum"><span id="delta">27 + 24 = 51</span><br>每一层都乘上一个 7</div></div>
+<div id="stacks" aria-label="点击每一项查看数值"></div>
+<div class="groups"><span class="cool">固定的九项</span><span class="warm">可变的五项</span></div>
+<p id="aside" aria-live="polite">点选任一列，查看这一项何时开始下降。</p>
+</div>
+</section>
+<section class="controls" aria-label="改变共用长度">
+<div class="stepbox"><button id="prev" aria-label="退一格" class="step">−</button><div class="slide">
+<input id="range" min="0" max="7" step="1" value="4" type="range" aria-label="共用长度，零至七格">
+<div id="ticks"></div></div><button id="next" aria-label="前进一格" class="step">＋</button></div>
+<div class="transport"><button id="play">从头演示</button><button id="beat" class="cta">从 4 走到 5　→</button></div>
+</section>
+<div class="comment" role="status" aria-live="polite" aria-atomic="true"><p class="question" id="headline"></p><p id="insight"></p></div>
+<section class="detail">
+<div class="eyebrow">算例　/　论文第 1 页</div><h2>同一棵树，两种乘积</h2>
+<div class="scroll">
+<table aria-label="不同共用长度下的两个子格的指数">
+<thead><tr id="t-head"><th scope="col">共走格数</th></tr></thead>
+<tbody><tr id="t-d"><th scope="row" class="math">[H : D]</th></tr>
+<tr id="t-p"><th scope="row" class="math">[H : Π]</th></tr></tbody></table>
+</div>
+<p>八条复椭圆曲线两两同源，都没有复乘。把每条曲线的一阶上同调做张量积，其中的整霍奇类构成格 <em>H</em>。用四个除子类的乘积来生成，只能得到子格 <em>D</em>。指数 <span class="math">[H : D]</span> 就是商群 <span class="math">H/D</span> 的元素个数。</p>
+<p>若把余维 1、2、3 的整霍奇类都用来做乘积，得到较大的子格 <em>Π</em>。从第 4 格走到第 5 格，第一行的数缩小到原来的 1/16,807，第二行的数仍是 7。第 7 格，第二行变为 1，表示这些乘积已经生成整个 <em>H</em>。</p>
+</section>
+<section class="theory" aria-label="读懂公式与研究范围">
+<details id="math" open><summary>五项为什么没有同时起步？</summary>
+<p>每一项都有一个门槛 <em>τ</em>。共用长度 <em>h</em> 达到门槛后，再多走一格，这一项才减 1。五个门槛分别是 2、2、3、3、4。选一项看看它的计算。</p>
+<div id="trace"></div>
+<div id="calc" aria-live="polite"></div>
+<p id="scan"></p>
+<p>页面按定理 1 的规则逐次试算门槛。九个固定项之和为 27，五个可变项与它相加，就得到图中 7 的幂次。为了追踪每一项，图中按轨迹排列。把数值从小到大重排，就得到这组 Smith 指数。</p>
+</details>
+<details><summary>门槛如何算出来？</summary>
+<p>先把六个普通深度 1 到 6 排好，选出一组位置 <em>T</em> 标红，其余标蓝。从大到小读，开始时空位和攒下的蓝点都是 0。每遇到一个蓝点就攒起来。遇到红点时，若有空位就用掉一个。若无空位，必须已攒足至少 3 个蓝点。用掉全部 <em>b</em> 个蓝点，打开 <em>b</em> − 2 个空位，再用掉一个。能读完的 <em>T</em> 共有五组。</p>
+<p>再插入值为 7 − <em>λ</em> 的红点 α 和值为 8 + <em>λ</em> 的蓝点 β，按数值重新排序。相等时在从小到大的顺序中把 α 放在普通点之前，β 放在之后。从 <em>λ</em> = 0 逐个整数向上试，第一个能读完的值就是 <em>τ</em>。初值为 <em>T</em> 中的深度之和加 7 再减 <em>τ</em>。</p>
+<p>最后把八个原始深度 1 到 8 先当作普通深度，枚举所有能读完的红点集合，记录各组的深度之和。从这 14 个数里逐一取走五个初值，剩下九项固定。这一步的可行性正是定理的一部分。</p></details>
+<details><summary>这和霍奇猜想有什么关系？</summary>
+<p>在这类曲线乘积上，有理张成的问题已有答案。这里追问的是整系数下，使用指定乘积能够生成多大的子格。指数大于 1 仍有可能用其他代数循环表示这些类。</p>
+<p>第十三篇的定理 1 处理任意偶数个标记，但要求从某个根出发，至多一对路径共用边。定理 2 允许八个标记形成任意树形，给出的是指数的赋值，也就是各项之和。两条结论都没有解决一般霍奇猜想。论文由 AI 生成，未经独立同行评审。</p></details>
+</section>
+<footer><span>WEIJIA OPEN STUDIO　/　研究预印本 v1.0<br>AI 生成　·　未经同行评审　·　可离线运行</span><span><a href="https://github.com/Ericnotme/weijia-open-studio/blob/main/preprints/elliptic-branches/papers/branches.pdf">论文 PDF ↗</a><a href="https://github.com/Ericnotme/weijia-open-studio/tree/main/preprints/elliptic-branches">代码与复核记录 ↗</a></span></footer>
+</main>
+<script>
+'use strict';
+const by=id=>document.getElementById(id), sum=xs=>xs.reduce((a,b)=>a+b,0);
+function accepted(labels){
+  let pending=0,room=0;
+  for (const {red} of labels.slice().reverse()){
+    if(!red)pending++;
+    else if(room)room--;
+    else if(pending>=3){room=pending-3;pending=0}
+    else return false;
+  }
+  return true;
+}
+function star(n){
+  const groups=[];
+  for(let mask=0;mask<2**n;mask++){
+    const list=Array.from({length:n},(_,i)=>({price:i+1,red:!!(mask&(1<<i)),tie:0}));
+    if(accepted(list))groups.push(list.filter(a=>a.red).map(a=>a.price));
+  }
+  return groups;
+}
+const order=(a,b)=>a.price-b.price || a.tie-b.tie;
+function shifted(S,q){
+  const list=Array.from({length:6},(_,k)=>({price:k+1,red:S.includes(k+1),tie:0}));
+  return list.concat([{price:7-q,tie:-1,red:true},{price:8+q,tie:1,red:false}]).sort(order);
+}
+const sets=star(6).map(S=>{
+  let tau=0;
+  while(!accepted(shifted(S,tau))){if(++tau>7)throw Error("门槛超出算例范围")}
+  return {S,tau,start:sum(S)+7-tau,mask:sum(S.map(i=>2**i))};
+}).sort((u,v)=>u.tau-v.tau||u.mask-v.mask);
+const fixed=star(8).map(sum).sort((a,b)=>a-b);
+for (const line of sets){
+  const k=fixed.indexOf(line.start);
+  if(k<0)throw Error("初值没有对应项");
+  fixed.splice(k,1);
+}
+const values=h=>fixed.concat(sets.map(t=>t.start-Math.max(h-t.tau,0)));
+const levels=Array.from({length:8},(_,i)=>i), totals=levels.map(h=>sum(values(h)));
+if(totals.join()!=="57,57,57,55,51,46,41,36"||fixed.length!==9)throw Error("数据与原表不符");
+const label=S=>S.length?'{' + S.join(', ') + '}':'∅';
+const buttons=[], traces=[], tabs=[], rows=[], ticks=[];
+let step=4, chosen=13, timer=null;
+function add(where,t,cls,txt){
+  const node=document.createElement(t);node.className=cls;node.textContent=txt;where.append(node);return node;
+}
+for(const h of levels){
+  const tab=add(by('t-head'),'th','','');tab.scope='col';
+  const b=add(tab,'button','',h), c=add(by('ticks'),'button','',h);
+  const d=add(by('t-d'),'td','',''), p=add(by('t-p'),'td','',h===7?'1':'7');
+  d.innerHTML='7<sup>'+totals[h]+'</sup>';
+  b.onclick=c.onclick=()=>go(h);
+  b.setAttribute('aria-label','查看第 '+h+' 格');c.setAttribute('aria-label','走到第 '+h+' 格');
+  tabs.push(b);ticks.push(c);rows.push([tab,d,p]);
+}
+for(let i=0;i<14;i++){
+  const b=add(by("stacks"),'button','bar'+(i>8?' hot':''),'');
+  for(let j=0;j<=7;j++)add(b,'span','disc'+(j?'':' zero'),'').style.setProperty('--j',j);
+  add(b,'span','val','');
+  b.onclick=()=>{chosen=i;stop();draw(step)};buttons.push(b);
+}
+sets.forEach((t,j)=>{
+  const btn=add(by('trace'),'button','','');
+  add(btn,'b','',label(t.S));add(btn,'span','','初值 '+t.start+'　门槛 '+t.tau);
+  btn.onclick=()=>{chosen=j+9;stop();draw(step)};
+  traces.push(btn);
+});
+function mark(x,y,r,col,alpha=1){
+  return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+col+'" opacity="'+alpha+'"/>';
+}
+function textAt(x,y,word,c,z=18){
+  return '<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+z+'" font-style="italic" font-family="Georgia,serif" text-anchor="middle">'+word+'</text>';
+}
+const golden='#ffd28c',teal='#74e5f4',white='#fdf6e8',silver='#a8c4d6';
+const cx=203,cy=192,unit=20;
+function branch(x,y,dx,dy,count,c,bright=true){
+  let s='',stroke='M'+x+' '+y+' l'+dx*count+' '+dy*count;
+  if(count>0){
+    const w=bright?2.1:1.3;
+    s+='<path d="'+stroke+'" stroke-width="'+w+'" fill="none" stroke="'+c+'" opacity="'+(bright?1:.5)+'"/>';
+    if(bright)s+='<path d="'+stroke+'" stroke-width="5" filter="url(#bloom)" stroke="'+c+'" opacity=".35"/>';
+  }
+  for(let j=1;j<=count;j++){
+    s+=mark(x+dx*j,y+dy*j,bright?6:4.2,c,.12)+mark(x+dx*j,y+dy*j,bright?2.9:2,c,bright?1:.9);
+  }
+  return s;
+}
+function tip(x,y,c,a){
+  return '<g transform="translate('+x+' '+y+') rotate('+a+')" fill="none" stroke="'+c+'"><ellipse rx="12" ry="7" opacity=".28" stroke-width="5" filter="url(#bloom)"/>'+
+  [3,5,7,8.8].map(r=>'<ellipse rx="12" ry="'+r+'" stroke-width=".95" opacity=".85"/>').join('')+'</g>';
+}
+by('branches').innerHTML=[190,152,117,81,46,11].map((a,i)=>{
+  const q=a*Math.PI/180,dx=unit*Math.cos(q),dy=unit*Math.sin(q);
+  return branch(cx,cy,dx,dy,i+1,silver,false)+tip(cx+dx*(i+1),cy+dy*(i+1),silver,a-55);
+}).join('');
+function diagram(h){
+  const sy=cy-h*unit;
+  let s=branch(cx,cy,0,-unit,h,white);
+  for(const [n,dx,c,sym] of [[7,-16,golden,'α'],[8,16,teal,'β']]){
+    const k=n-h,ex=cx+dx*k,ey=sy-12*k;
+    s+=branch(cx,sy,dx,-12,k,c)+tip(ex,ey,c,dx>0?-40:40);
+    s+=textAt(ex+(dx>0?24:-24),ey+6,sym,c,24);
+  }
+  if(h>0)s+=mark(cx,sy,10,white,.13)+mark(cx,sy,4.2,white);
+  s+=mark(cx,cy,14,white,.11)+mark(cx,cy,7,white,.42)+mark(cx,cy,3.7,white);
+  by('highlight').innerHTML=s;
+  by('tree').setAttribute('aria-label','α 长 7 格，β 长 8 格，共走 '+h+' 格。另六条路径互相分开。');
+}
+function pressed(a,b){a.setAttribute('aria-pressed',String(b))}
+function draw(h){
+  step=h;diagram(h);
+  const v=values(h), total=sum(v), j=chosen<9?4:chosen-9, q=sets[j], n=Math.max(0,h-q.tau);
+  by('range').value=h;by('range').setAttribute('aria-valuetext','共用 '+h+' 格');by('level').textContent=h;
+  by('total').textContent=total;by('delta').textContent=sum(fixed)+' + '+(total-sum(fixed))+' = '+total;
+  by('prev').disabled=h===0;by('next').disabled=h===7;
+  by('beat').textContent=(h===4?'从 4 走到 5　→':'重看 4 → 5');
+  rows.forEach((row,i)=>{row.forEach(cell=>cell.classList.toggle('sel',i===h));pressed(tabs[i],h===i);pressed(ticks[i],h===i)});
+  buttons.forEach((b,i)=>{
+    b.style.setProperty('--v',v[i]);b.lastElementChild.textContent=v[i];
+    b.querySelectorAll('.disc').forEach((e,k)=>e.classList.toggle('off',k>v[i]));
+    b.setAttribute('aria-label','第 '+(i+1)+' 项，'+v[i]+' 层，'+(i<9?'固定':'可变，门槛为 '+sets[i-9].tau));
+    pressed(b,chosen===i);
+  });
+  by('aside').textContent=chosen<9?'第 '+(chosen+1)+' 项固定为 '+v[chosen]+'。点金色列可查看门槛。':
+    '第 '+(chosen+1)+' 项从 '+q.start+' 起，超过第 '+q.tau+' 格才下降。现为 '+v[chosen]+'。';
+  traces.forEach((t,k)=>pressed(t,j===k));
+  by('calc').textContent='T = '+label(q.S)+'　 '+q.start+' − max(0, '+h+' − '+q.tau+') = '+v[j+9];
+  by('scan').textContent='这组红点在 λ = '+q.tau+' 时第一次通过扫描。'+(n?'现在超过门槛 '+n+' 格，所以已减去 '+n+'。':h===q.tau?'刚好到达门槛，再走一格就会下降。':'现在还没有到门槛。');
+  const k=h===0?0:totals[h-1]-total;
+  const title=['八条路径在树根处分开。','第一格，14 项都没动。','第二格，仍然没有变化。','第三格，有两项开始下降。','第四格，又有两项加入。','第五格，五项一起下降。','第六格，仍有五项一起下降。','第七格，较短的路径走完了。'];
+  const sentence=['14 项相加等于 57，点击加号试着多走一格。','最早的门槛在第 2 格。走过门槛后，对应的项才开始下降。','两项刚刚到达门槛。再多走一格，才会看到指数第一次缩小。'];
+  by('headline').textContent=title[h];
+  by('insight').textContent=(h<=2?sentence[h]:'和上一步相比，幂次从 '+totals[h-1]+' 降到 '+total+'，指数缩小到原来的 1/'+(7**k).toLocaleString('en-US')+'。')+(h===4?' 最右一列还没动。再走一格看看。':h===5?' 这一步达到了本例单步降幅的上限。':'');
+}
+function stop(){clearInterval(timer);clearTimeout(timer);timer=null;by('play').textContent='从头演示'}
+function go(h){stop();draw(Math.min(7,Math.max(0,h)))}
+by('prev').onclick=()=>go(step-1);by('next').onclick=()=>go(step+1);
+by('range').oninput=e=>go(Number(e.currentTarget.value));
+by('beat').onclick=()=>{
+  if(step===4){go(5);return}
+  go(4);by('play').textContent='暂停';timer=setTimeout(()=>go(5),1400);
+};
+by('play').onclick=()=>{
+  if(timer!==null){stop();return}
+  draw(0);by('play').textContent='暂停';
+  timer=setInterval(()=>{draw(step+1);if(step===7)stop()},1850);
+};
+draw(4);
+</script>
+</body>
+</html>
