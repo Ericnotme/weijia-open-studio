@@ -5,6 +5,8 @@
 
 原创网页工具的清洁源码集合。当前发布 20 个独立项目，另有 2 个部分模块示例；其余源码仍在分批整理与上传，并非全部作品。
 
+**[七场单挑全赢，怎么就选不上？](field-notes/reading-sinya/)**　读李新野的博客与推文，试做六道证据练习。附可改的七张选票、[Python 复算](field-notes/reading-sinya/vote.py)和核对单。
+
 [官网 · 带着问题选作品](https://weijia-lab.com/experiments/field-guide/) · [GitHub 版](field-notes/choose-a-project/README.md) · [鲜唯佳的 WEIJIA LAB 官网](https://weijia-lab.com/)。两个人可以合解一道棋谜，一个人可以做一次 Swing 听辨，或用三行净值核对回撤。
 
 [音乐惊奇度分析器 · Harmonic surprisal](https://weijia-lab.com/research/music-surprisal/?utm_source=github&utm_medium=referral&utm_campaign=lab_entry&utm_content=studio) · 试听八段和弦，比较模型的预期与实际走向。
