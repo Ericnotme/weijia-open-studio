@@ -1,0 +1,14 @@
+{
+  "n_tests": 450,
+  "status_counts": {
+    "DISCOVERY_ONLY": 450
+  },
+  "stage_candidate_count": 0,
+  "degraded_count": 0,
+  "discovery_degraded_count": 0,
+  "validation_degraded_count": 0,
+  "phase": "discovery",
+  "elapsed_seconds": 79.78,
+  "holdout_sealed_read": false,
+  "bootstrap": "non-circular moving blocks over consecutive strategy periods; block length 4/3/2; null-centred one-sided p-value; 2000 CI / 10000 FDR draws"
+}

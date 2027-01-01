@@ -1,0 +1,28 @@
+loaded 10 / 45
+loaded 20 / 45
+loaded 30 / 45
+loaded 40 / 45
+DATA 5a2e10aaf9528999968dcc44c29be0b97460284467d38ff55ee8814fec9bd36e {'snapped': 64956, 'conflict': 0}
+snapshots 100 297
+snapshots 200 297
+cocktail {"tests": 18, "discovery": {"valid": 18, "degraded": 0, "inconclusive": 0, "positive": 18, "ci_positive": 6, "p_lt_05": 6, "q_min": 0.05624437556244375, "q_pass": 6}, "validation": {"valid": 18, "degraded": 0, "inconclusive": 0, "positive": 9, "ci_positive": 0, "p_lt_05": 0, "q_min": 0.8169546681695468, "q_pass": 0}, "stage_candidates": 0}
+tested 50 of 900
+tested 100 of 900
+tested 150 of 900
+tested 200 of 900
+tested 250 of 900
+tested 300 of 900
+tested 350 of 900
+tested 400 of 900
+tested 450 of 900
+tested 500 of 900
+tested 550 of 900
+tested 600 of 900
+tested 650 of 900
+tested 700 of 900
+tested 750 of 900
+tested 800 of 900
+tested 850 of 900
+tested 900 of 900
+all900 {"tests": 900, "discovery": {"valid": 900, "degraded": 0, "inconclusive": 0, "positive": 326, "ci_positive": 15, "p_lt_05": 20, "q_min": 0.977321622676442, "q_pass": 0}, "validation": {"valid": 368, "degraded": 532, "inconclusive": 0, "positive": 157, "ci_positive": 5, "p_lt_05": 20, "q_min": 1.0, "q_pass": 0}, "stage_candidates": 0}
+elapsed 59.8

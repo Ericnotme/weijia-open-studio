@@ -1,0 +1,91 @@
+{
+  "primary_24h": {
+    "d": {
+      "registered": 450,
+      "valid": 450,
+      "degraded": 0,
+      "inconclusive": 0,
+      "positive": 172,
+      "ci_positive": 6,
+      "raw_p_lt_05": 11,
+      "q_min": 0.9741224529070042,
+      "q_pass": 0,
+      "BY_pass": 0
+    },
+    "v": {
+      "registered": 450,
+      "valid": 361,
+      "degraded": 89,
+      "inconclusive": 0,
+      "positive": 138,
+      "ci_positive": 16,
+      "raw_p_lt_05": 24,
+      "q_min": 0.4949752512374382,
+      "q_pass": 0,
+      "BY_pass": 0
+    }
+  },
+  "lag_stress_72h": {
+    "d": {
+      "registered": 450,
+      "valid": 450,
+      "degraded": 0,
+      "inconclusive": 0,
+      "positive": 126,
+      "ci_positive": 2,
+      "raw_p_lt_05": 6,
+      "q_min": 0.9889094234234304,
+      "q_pass": 0,
+      "BY_pass": 0
+    },
+    "v": {
+      "registered": 450,
+      "valid": 360,
+      "degraded": 90,
+      "inconclusive": 0,
+      "positive": 131,
+      "ci_positive": 22,
+      "raw_p_lt_05": 25,
+      "q_min": 0.3993550322483876,
+      "q_pass": 0,
+      "BY_pass": 0
+    }
+  },
+  "cumulative_1350": {
+    "d": {
+      "q_min": 0.9999000099990001,
+      "q_pass": 0,
+      "BY_pass": 0
+    },
+    "v": {
+      "q_min": 1.0,
+      "q_pass": 0,
+      "BY_pass": 0
+    }
+  },
+  "stage_candidates": [],
+  "coverage": {
+    "24": {
+      "signal_snapshots": 297,
+      "min_eligible": 25,
+      "max_eligible": 30,
+      "snapshots_below_8": 0
+    },
+    "72": {
+      "signal_snapshots": 297,
+      "min_eligible": 25,
+      "max_eligible": 30,
+      "snapshots_below_8": 0
+    }
+  },
+  "funding_normalization": {
+    "snapped": 64956,
+    "conflict": 0
+  },
+  "source_manifest_sha256": "5a2e10aaf9528999968dcc44c29be0b97460284467d38ff55ee8814fec9bd36e",
+  "metrics_manifest_sha256": "922798ef9d22d8a491f58176a3f864da235119742d85ef4e329eaf6d1e5d79a6",
+  "old_results_sha256": "22dca81cc08f2b769967ed70b70a0aee0e85e25cff42831b073a27a880f86caf",
+  "runner_sha256": "8e1f1ce31cf5241940d5740f14fcffff0fee16b7e72a27ce8fdf36cd333b110b",
+  "sealed_holdout_read": false,
+  "elapsed_seconds": 31.934507846832275
+}

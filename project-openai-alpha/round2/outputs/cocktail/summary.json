@@ -1,0 +1,24 @@
+{
+  "tests": 18,
+  "discovery": {
+    "valid": 18,
+    "degraded": 0,
+    "inconclusive": 0,
+    "positive": 18,
+    "ci_positive": 6,
+    "p_lt_05": 6,
+    "q_min": 0.05624437556244375,
+    "q_pass": 6
+  },
+  "validation": {
+    "valid": 18,
+    "degraded": 0,
+    "inconclusive": 0,
+    "positive": 9,
+    "ci_positive": 0,
+    "p_lt_05": 0,
+    "q_min": 0.8169546681695468,
+    "q_pass": 0
+  },
+  "stage_candidates": 0
+}

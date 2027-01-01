@@ -1,0 +1,11 @@
+{
+  "n_tests": 450,
+  "status_counts": {
+    "DISCOVERY_ONLY": 450
+  },
+  "stage_candidate_count": 0,
+  "degraded_count": 0,
+  "phase": "discovery",
+  "elapsed_seconds": 58.62,
+  "holdout_sealed_read": false
+}

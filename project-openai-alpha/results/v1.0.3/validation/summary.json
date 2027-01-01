@@ -1,0 +1,15 @@
+{
+  "n_tests": 450,
+  "status_counts": {
+    "KILL_OR_INCONCLUSIVE": 181,
+    "DEGRADED": 269
+  },
+  "stage_candidate_count": 0,
+  "degraded_count": 269,
+  "discovery_degraded_count": 0,
+  "validation_degraded_count": 269,
+  "phase": "validation",
+  "elapsed_seconds": 144.91,
+  "holdout_sealed_read": false,
+  "bootstrap": "non-circular moving blocks over consecutive strategy periods; block length 4/3/2; null-centred one-sided p-value; 2000 CI / 10000 FDR draws"
+}

@@ -1,0 +1,170 @@
+[
+  {
+    "test_id": "IVOL8_H168_U01_CORE15",
+    "split": "d",
+    "n_common": 100,
+    "mean_paired_difference_bp": 1.0254025796242368,
+    "complete_both": true
+  },
+  {
+    "test_id": "IVOL8_H168_U01_CORE15",
+    "split": "v",
+    "n_common": 85,
+    "mean_paired_difference_bp": -0.16372122223278956,
+    "complete_both": true
+  },
+  {
+    "test_id": "CORRPEN8_H168_U01_CORE15",
+    "split": "d",
+    "n_common": 100,
+    "mean_paired_difference_bp": 2.5709505460462605,
+    "complete_both": true
+  },
+  {
+    "test_id": "CORRPEN8_H168_U01_CORE15",
+    "split": "v",
+    "n_common": 85,
+    "mean_paired_difference_bp": -1.5886167011525498,
+    "complete_both": true
+  },
+  {
+    "test_id": "IVOL8_H168_U02_TOP15",
+    "split": "d",
+    "n_common": 100,
+    "mean_paired_difference_bp": 1.07383477520601,
+    "complete_both": true
+  },
+  {
+    "test_id": "IVOL8_H168_U02_TOP15",
+    "split": "v",
+    "n_common": 85,
+    "mean_paired_difference_bp": 1.4293344735112992,
+    "complete_both": true
+  },
+  {
+    "test_id": "CORRPEN8_H168_U02_TOP15",
+    "split": "d",
+    "n_common": 100,
+    "mean_paired_difference_bp": -3.592053435658271,
+    "complete_both": true
+  },
+  {
+    "test_id": "CORRPEN8_H168_U02_TOP15",
+    "split": "v",
+    "n_common": 85,
+    "mean_paired_difference_bp": -2.277819264815403,
+    "complete_both": true
+  },
+  {
+    "test_id": "IVOL8_H240_U01_CORE15",
+    "split": "d",
+    "n_common": 70,
+    "mean_paired_difference_bp": 1.6542735541534634,
+    "complete_both": true
+  },
+  {
+    "test_id": "IVOL8_H240_U01_CORE15",
+    "split": "v",
+    "n_common": 59,
+    "mean_paired_difference_bp": 2.391379550692817,
+    "complete_both": true
+  },
+  {
+    "test_id": "CORRPEN8_H240_U01_CORE15",
+    "split": "d",
+    "n_common": 70,
+    "mean_paired_difference_bp": 2.223528186282056,
+    "complete_both": true
+  },
+  {
+    "test_id": "CORRPEN8_H240_U01_CORE15",
+    "split": "v",
+    "n_common": 59,
+    "mean_paired_difference_bp": 2.721559037671995,
+    "complete_both": true
+  },
+  {
+    "test_id": "IVOL8_H240_U02_TOP15",
+    "split": "d",
+    "n_common": 70,
+    "mean_paired_difference_bp": 2.6618440285410236,
+    "complete_both": true
+  },
+  {
+    "test_id": "IVOL8_H240_U02_TOP15",
+    "split": "v",
+    "n_common": 59,
+    "mean_paired_difference_bp": 14.98419764710867,
+    "complete_both": true
+  },
+  {
+    "test_id": "CORRPEN8_H240_U02_TOP15",
+    "split": "d",
+    "n_common": 70,
+    "mean_paired_difference_bp": 2.5467421730369546,
+    "complete_both": true
+  },
+  {
+    "test_id": "CORRPEN8_H240_U02_TOP15",
+    "split": "v",
+    "n_common": 59,
+    "mean_paired_difference_bp": 23.609776072964074,
+    "complete_both": true
+  },
+  {
+    "test_id": "IVOL8_H336_U01_CORE15",
+    "split": "d",
+    "n_common": 50,
+    "mean_paired_difference_bp": 0.0,
+    "complete_both": true
+  },
+  {
+    "test_id": "IVOL8_H336_U01_CORE15",
+    "split": "v",
+    "n_common": 42,
+    "mean_paired_difference_bp": -4.4664823789784425,
+    "complete_both": true
+  },
+  {
+    "test_id": "CORRPEN8_H336_U01_CORE15",
+    "split": "d",
+    "n_common": 50,
+    "mean_paired_difference_bp": 0.0,
+    "complete_both": true
+  },
+  {
+    "test_id": "CORRPEN8_H336_U01_CORE15",
+    "split": "v",
+    "n_common": 42,
+    "mean_paired_difference_bp": 0.6389430780532779,
+    "complete_both": true
+  },
+  {
+    "test_id": "IVOL8_H336_U02_TOP15",
+    "split": "d",
+    "n_common": 50,
+    "mean_paired_difference_bp": 4.030614951516843,
+    "complete_both": true
+  },
+  {
+    "test_id": "IVOL8_H336_U02_TOP15",
+    "split": "v",
+    "n_common": 42,
+    "mean_paired_difference_bp": 0.9596236484308802,
+    "complete_both": true
+  },
+  {
+    "test_id": "CORRPEN8_H336_U02_TOP15",
+    "split": "d",
+    "n_common": 50,
+    "mean_paired_difference_bp": 1.6480100941311269,
+    "complete_both": true
+  },
+  {
+    "test_id": "CORRPEN8_H336_U02_TOP15",
+    "split": "v",
+    "n_common": 42,
+    "mean_paired_difference_bp": -4.740513753807547,
+    "complete_both": true
+  }
+]

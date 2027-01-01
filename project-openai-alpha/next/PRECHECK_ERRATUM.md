@@ -1,0 +1,3 @@
+# Data precheck erratum — 2026-12-04
+
+The initially hashed Round 2 runner stopped before evaluating any return: raw funding timestamp jitter exceeded its 20 ms tolerance. A metadata-only scan of all 183,684 allowlisted funding CSV rows found 773 rows with absolute offset >20 ms and maximum offset 29 ms. Set tolerance to 30 ms; timestamps are still snapped to their nearest scheduled minute only within that tolerance. No funding rate, hypothesis, portfolio, statistical criterion, or sample split changed. Preserve the failed precheck log and original hash in the audit package. Corrected runner SHA-256: `84e5ec8a064a78b6e8411cf35404bacf87bba72e7f924e30372a1a03755d1154`. Registered before rerunning any outcome computation. The sealed holdout remains untouched.
